@@ -560,7 +560,7 @@
     <div id="app-shell" class="app-shell relative w-full h-full bg-[#070D0A] overflow-hidden flex flex-col justify-between">
       <!-- SPLASH SCREEN -->
       <div id="splash-screen" onclick="enterApp()" class="absolute inset-0 z-50 flex flex-col justify-between cursor-pointer select-none overflow-hidden transition-all duration-500 bg-[#050C08]">
-        <svg class="absolute inset-0 w-full h-full object-cover" viewBox="0 0 400 840" preserveAspectRatio="xMidYMid slice">
+        <svg class="absolute inset-0 w-full h-full object-cover pointer-events-none" viewBox="0 0 400 840" preserveAspectRatio="xMidYMid slice">
           <defs>
             <radialGradient id="moonHalo" cx="50%" cy="46%" r="55%">
               <stop offset="0%" stop-color="#34D399" stop-opacity="0.38"/>
@@ -658,7 +658,7 @@
           <p class="font-serif italic text-[17px] leading-snug text-white/95 drop-shadow mb-6">
             “A better you.<br/>A brighter tomorrow.”
           </p>
-          <button type="button" onclick="enterApp()" class="group flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#10B981]/20 hover:bg-[#28D16C]/30 border border-[#28D16C]/50 backdrop-blur-md text-xs font-semibold tracking-wider uppercase text-[#A7F3D0] transition-all shadow-glow-sm">
+          <button type="button" id="enter-aura-btn" onclick="event.stopPropagation(); enterApp();" class="group flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#10B981]/20 hover:bg-[#28D16C]/30 border border-[#28D16C]/50 backdrop-blur-md text-xs font-semibold tracking-wider uppercase text-[#A7F3D0] transition-all shadow-glow-sm">
             <span>Enter AURA</span>
             <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
@@ -2457,14 +2457,20 @@
       showToast('Note updated & saved');
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    function initApp() {
       applyThemeClass();
       updateBottomNavHighlight();
       renderCurrentScreen();
       if (getCloudConfig().url) {
         pullFromSupabase();
       }
-    });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>

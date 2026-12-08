@@ -114,6 +114,7 @@
     .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
 
     /* Gap & Spacing */
     .gap-1 { gap: 0.25rem; }
@@ -167,6 +168,8 @@
     .pt-2 { padding-top: 0.5rem; }
     .pt-3 { padding-top: 0.75rem; }
     .pt-10 { padding-top: 2.5rem; }
+    .pt-12 { padding-top: 3rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
     .pb-2 { padding-bottom: 0.5rem; }
     .pb-3 { padding-bottom: 0.75rem; }
     .pb-5 { padding-bottom: 1.25rem; }
@@ -174,6 +177,7 @@
     .pb-8 { padding-bottom: 2rem; }
     .pb-14 { padding-bottom: 3.5rem; }
     .pb-28 { padding-bottom: 7rem; }
+    .pb-36 { padding-bottom: 9rem; }
 
     .m-0 { margin: 0; }
     .mx-auto { margin-left: auto; margin-right: auto; }
@@ -243,6 +247,7 @@
     .w-32 { width: 8rem; }
     .w-\[86\%\] { width: 86%; }
     .w-\[90\%\] { width: 90%; }
+    .max-w-\[120px\] { max-width: 120px; }
     .max-w-\[240px\] { max-width: 240px; }
     .max-w-\[300px\] { max-width: 300px; }
     .max-w-\[360px\] { max-width: 360px; }
@@ -274,13 +279,16 @@
     .h-28 { height: 7rem; }
     .h-32 { height: 8rem; }
     .h-\[82px\] { height: 82px; }
+    .max-h-\[55dvh\] { max-height: 55dvh; }
     .min-h-\[54px\] { min-height: 54px; }
     .min-h-\[68px\] { min-height: 68px; }
 
     .overflow-hidden { overflow: hidden; }
     .overflow-visible { overflow: visible; }
+    .overflow-x-auto { overflow-x: auto; }
     .overflow-y-auto { overflow-y: auto; }
     .object-cover { object-fit: cover; }
+    .resize-none { resize: none; }
 
     /* Typography */
     .text-left { text-align: left; }
@@ -310,6 +318,7 @@
     .tracking-wider { letter-spacing: 0.05em; }
     .tracking-\[0\.16em\] { letter-spacing: 0.16em; }
     .tracking-\[0\.24em\] { letter-spacing: 0.24em; }
+    .tracking-\[0\.5em\] { letter-spacing: 0.5em; }
     .leading-none { line-height: 1; }
     .leading-tight { line-height: 1.25; }
     .leading-snug { line-height: 1.375; }
@@ -347,22 +356,6 @@
     .text-cyan-400 { color: #22d3ee; }
     .text-amber-200 { color: #fde68a; }
     .text-rose-200 { color: #fecdd3; }
-    .bg-cyan-500\/15 { background-color: rgba(6, 182, 212, 0.15); }
-    .bg-amber-500\/15 { background-color: rgba(245, 158, 11, 0.15); }
-    .bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.2); }
-    .border-amber-500\/25 { border-color: rgba(245, 158, 11, 0.25); }
-    .border-amber-500\/35 { border-color: rgba(245, 158, 11, 0.35); }
-    .border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.4); }
-    .bg-rose-500 { background-color: #f43f5e; }
-    .bg-rose-500\/15 { background-color: rgba(244, 63, 94, 0.15); }
-    .bg-rose-500\/20 { background-color: rgba(244, 63, 94, 0.2); }
-    .border-rose-500\/35 { border-color: rgba(244, 63, 94, 0.35); }
-    .border-rose-500\/40 { border-color: rgba(244, 63, 94, 0.4); }
-    .border-rose-500\/50 { border-color: rgba(244, 63, 94, 0.5); }
-    .tracking-\[0\.5em\] { letter-spacing: 0.5em; }
-    .max-h-\[55dvh\] { max-height: 55dvh; }
-    .pt-12 { padding-top: 3rem; }
-    .pb-36 { padding-bottom: 9rem; }
 
     .bg-white { background-color: #ffffff; }
     .bg-white\/5 { background-color: rgba(255, 255, 255, 0.05); }
@@ -394,12 +387,19 @@
     .bg-\[\#2AD87F\]\/15 { background-color: rgba(42, 216, 127, 0.15); }
     .bg-\[\#2AD87F\]\/20 { background-color: rgba(42, 216, 127, 0.2); }
     .bg-\[\#2AD87F\]\/55 { background-color: rgba(42, 216, 127, 0.55); }
+    .bg-emerald-500\/10 { background-color: rgba(16, 185, 129, 0.1); }
     .bg-emerald-500\/15 { background-color: rgba(16, 185, 129, 0.15); }
+    .bg-cyan-500\/15 { background-color: rgba(6, 182, 212, 0.15); }
     .bg-orange-500\/15 { background-color: rgba(249, 115, 22, 0.15); }
     .bg-sky-500\/15 { background-color: rgba(14, 165, 233, 0.15); }
     .bg-purple-500\/15 { background-color: rgba(168, 85, 247, 0.15); }
     .bg-amber-400\/15 { background-color: rgba(251, 191, 36, 0.15); }
+    .bg-amber-500\/15 { background-color: rgba(245, 158, 11, 0.15); }
+    .bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.2); }
     .bg-indigo-500\/15 { background-color: rgba(99, 102, 241, 0.15); }
+    .bg-rose-500 { background-color: #f43f5e; }
+    .bg-rose-500\/15 { background-color: rgba(244, 63, 94, 0.15); }
+    .bg-rose-500\/20 { background-color: rgba(244, 63, 94, 0.2); }
 
     /* Gradients */
     .bg-gradient-to-b { background-image: linear-gradient(to bottom, #0e2619, #08160e); }
@@ -410,6 +410,7 @@
     .border { border: 1px solid rgba(255, 255, 255, 0.08); }
     .border-2 { border-width: 2px; border-style: solid; }
     .border-t { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .border-b { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
     .border-dashed { border-style: dashed; }
     .border-white\/5 { border-color: rgba(255, 255, 255, 0.06); }
     .border-white\/10 { border-color: rgba(255, 255, 255, 0.1); }
@@ -431,10 +432,18 @@
     .border-sky-500\/25 { border-color: rgba(14, 165, 233, 0.25); }
     .border-purple-500\/25 { border-color: rgba(168, 85, 247, 0.25); }
     .border-orange-500\/25 { border-color: rgba(249, 115, 22, 0.25); }
+    .border-amber-500\/25 { border-color: rgba(245, 158, 11, 0.25); }
+    .border-amber-500\/35 { border-color: rgba(245, 158, 11, 0.35); }
+    .border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.4); }
+    .border-rose-500\/25 { border-color: rgba(244, 63, 94, 0.25); }
     .border-rose-500\/30 { border-color: rgba(244, 63, 94, 0.3); }
+    .border-rose-500\/35 { border-color: rgba(244, 63, 94, 0.35); }
+    .border-rose-500\/40 { border-color: rgba(244, 63, 94, 0.4); }
+    .border-rose-500\/50 { border-color: rgba(244, 63, 94, 0.5); }
     .ring-2 { box-shadow: 0 0 0 2px #2AD87F; }
     .ring-\[\#2AD87F\] { box-shadow: 0 0 0 2px #2AD87F; }
 
+    .rounded { border-radius: 0.25rem; }
     .rounded-full { border-radius: 9999px; }
     .rounded-md { border-radius: 0.375rem; }
     .rounded-lg { border-radius: 0.5rem; }
@@ -734,7 +743,7 @@
         <button onclick="navigate('tasks')" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/20 hover:text-[#2AD87F] text-left transition border border-white/5">4. Tasks</button>
         <button onclick="navigate('habits')" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/20 hover:text-[#2AD87F] text-left transition border border-white/5">5. Habits</button>
         <button onclick="navigate('notes')" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/20 hover:text-[#2AD87F] text-left transition border border-white/5">6. Notes</button>
-        <button onclick="navigate('insights')" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/20 hover:text-[#2AD87F] text-left transition border border-white/5">7. Insights</button>
+        <button onclick="navigate('ai')" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/20 hover:text-[#2AD87F] text-left transition border border-white/5">7. AURA AI</button>
         <button onclick="navigate('profile')" class="px-2.5 py-2 rounded-xl bg-white/5 hover:bg-emerald-500/20 hover:text-[#2AD87F] text-left transition border border-white/5">8. Profile</button>
       </div>
     </div>
@@ -786,27 +795,22 @@
 
         <!-- Distant Mosque Silhouette -->
         <g fill="#081D13" opacity="0.92">
-          <!-- Main Dome -->
           <path d="M210 575 Q245 520 280 575 Z" />
           <rect x="243" y="532" width="4" height="14" />
-          <!-- Left & Right Smaller Domes -->
           <path d="M172 585 Q190 555 208 585 Z" />
           <path d="M282 585 Q300 555 318 585 Z" />
-          <!-- Minarets -->
           <rect x="158" y="528" width="6" height="67" />
           <path d="M156 528 L161 516 L166 528 Z" />
           <rect x="326" y="524" width="6" height="71" />
           <path d="M324 524 L329 512 L334 524 Z" />
           <rect x="135" y="548" width="5" height="47" />
           <path d="M133 548 L137.5 538 L142 548 Z" />
-          <!-- Base Wall -->
           <rect x="125" y="575" width="235" height="22" />
         </g>
 
         <!-- Calm Lake & Reflection -->
         <rect x="0" y="595" width="390" height="249" fill="url(#lakeGrad)" />
         <ellipse cx="198" cy="645" rx="95" ry="52" fill="url(#waterMoon)" />
-        <!-- Water Ripples -->
         <g stroke="#6EE7B7" stroke-opacity="0.22" stroke-width="1.2" stroke-linecap="round">
           <line x1="168" y1="612" x2="225" y2="612" />
           <line x1="154" y1="624" x2="238" y2="624" />
@@ -829,7 +833,6 @@
         <!-- Foreground Rocky Ledge & Contemplative Figure Silhouette -->
         <path d="M0 645 Q65 642 115 665 Q148 678 132 692 Q90 704 42 715 L0 725 Z" fill="#040B07" />
         <g fill="#030805">
-          <!-- Seated Person Silhouette -->
           <circle cx="95" cy="614" r="8.5" />
           <path d="M84 626 Q95 622 105 628 L109 652 L123 656 Q126 660 120 662 L85 662 Q80 658 82 648 Z" />
         </g>
@@ -837,7 +840,6 @@
 
       <!-- Upper-Center Brand Emblem & Title -->
       <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 text-center pb-8">
-        <!-- Animated Glowing Crescent + A + Leaf Emblem -->
         <div class="relative w-24 h-24 flex items-center justify-center aura-emblem-glow">
           <svg viewBox="0 0 140 140" class="w-full h-full overflow-visible">
             <defs>
@@ -846,13 +848,10 @@
                 <stop offset="100%" stop-color="#19B866" />
               </linearGradient>
             </defs>
-            <!-- Animated Outer Crescent Arc -->
             <g class="aura-ring-spin">
               <path d="M 98 22 A 54 54 0 1 0 112 96 A 48 48 0 1 1 98 22 Z" fill="url(#auraGreen)" opacity="0.92" />
             </g>
-            <!-- Stylized Letter A -->
             <path d="M 70 36 L 44 96 L 56 96 L 70 62 L 84 96 L 96 96 Z" fill="url(#auraGreen)" />
-            <!-- Animated Crossbar Leaf -->
             <path class="aura-leaf-sway" d="M 55 78 Q 76 62 100 66 Q 84 85 55 78 Z" fill="#3EE892" />
           </svg>
         </div>
@@ -882,6 +881,12 @@
     <div id="screen-container" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-36">
       <!-- Dynamic Screen Content Injected Here -->
     </div>
+
+    <!-- Floating Quick-Access AI Assistant Pill (Always reachable on every screen) -->
+    <button id="floating-ai-btn" onclick="navigate('ai')" aria-label="Open AURA AI Assistant" class="fixed bottom-24 right-4 z-30 px-3.5 py-2.5 rounded-full bg-[#112B1E]/95 hover:bg-[#163827] border border-[#2AD87F]/50 text-[#2AD87F] text-xs font-bold shadow-glow backdrop-blur-md flex items-center gap-1.5 active:scale-95 transition">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4.3 10.7l5.8-1.9L12 3z"/><path d="M19 3v3M20.5 4.5h-3"/></svg>
+      <span>Ask AI</span>
+    </button>
 
     <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
     <nav id="bottom-nav" class="relative z-20 bg-[#060D09]/95 backdrop-blur-md border-t border-white/5 px-3 pt-2 pb-3 flex items-center justify-around">
@@ -937,7 +942,7 @@
       <div id="sheet-content"></div>
     </div>
 
-    <!-- Dynamic Form Modal (Add Expense / Task / Habit / Note) -->
+    <!-- Dynamic Form Modal -->
     <div id="form-modal" class="hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[86%] max-w-[360px] bg-[#132019] border border-white/15 rounded-3xl p-5 shadow-2xl">
       <div id="form-modal-content"></div>
     </div>
@@ -997,7 +1002,7 @@
         Forgot PIN?
       </button>
 
-      <!-- Recovery Panel (Hidden until Forgot PIN is tapped) -->
+      <!-- Recovery Panel -->
       <div id="forgot-pin-panel" class="hidden w-full max-w-[300px] mt-4 rounded-2xl bg-[#132019] border border-white/10 p-4 text-left space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-white">Recover PIN</span>
@@ -1020,7 +1025,6 @@
     const STORAGE_KEY = 'aura_app_state_v2';
     const CLOUD_CFG_KEY = 'aura_supabase_cfg_v1';
 
-    // Clean-slate factory (all metrics start at 0)
     function createEmptyState() {
       return {
         currentScreen: 'home',
@@ -1036,7 +1040,7 @@
           fullName: 'Aboobacker Moideen',
           greeting: 'Assalamu Alaikum,',
           motto: 'Dream Big • Be Consistent',
-          avatarType: 'svg', // 'svg' | 'initials' | 'photo'
+          avatarType: 'svg',
           photoData: '',
           currency: '₹',
           accent: '#2AD87F'
@@ -1065,11 +1069,28 @@
         focusStats: {
           minutesToday: 0,
           sessionsToday: 0
-        }
+        },
+        aiTab: 'Day Planner',
+        aiPlanPreview: null,
+        notionPages: [
+          {
+            id: 1,
+            title: 'Weekly Sprint & Life OS',
+            icon: '📋',
+            tag: 'Workspace',
+            updatedAt: 'Today',
+            blocks: [
+              { id: 11, type: 'h2', text: 'Top Priorities This Week' },
+              { id: 12, type: 'todo', text: 'Review monthly category budgets', done: true },
+              { id: 13, type: 'todo', text: 'Complete deep work block before noon', done: false },
+              { id: 14, type: 'callout', text: 'Tip: Use AI Day Planner to auto-convert goals into scheduled AURA tasks.' }
+            ]
+          }
+        ],
+        activeNotionPageId: 1
       };
     }
 
-    // Optional sample preset if user chooses "Load Sample Data"
     function createSampleState() {
       return {
         ...createEmptyState(),
@@ -1113,7 +1134,6 @@
       };
     }
 
-    // Load saved state from localStorage (starts fresh at 0 on first ever visit)
     function loadInitialState() {
       const base = createEmptyState();
       try {
@@ -1136,7 +1156,6 @@
 
     let state = loadInitialState();
 
-    // Load optional Supabase cloud configuration
     function getCloudConfig() {
       try {
         return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || 'null');
@@ -1152,7 +1171,6 @@
       badge.className = `text-[11px] font-medium ${isHighlight ? 'text-amber-300' : 'text-[#2AD87F]'}`;
     }
 
-    // Save to localStorage + auto-push to Supabase if configured
     let cloudSyncTimer = null;
     function saveState() {
       try {
@@ -1275,7 +1293,6 @@
       }
     };
 
-    // Task Date & Smart Folder Helpers
     function getTodayISO() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1357,7 +1374,6 @@
       return t.group === 'Upcoming';
     }
 
-    // Reusable User Avatar (Supports Uploaded Photo, Initials, or Illustrated Portrait)
     function renderAvatar(sizeClass = 'w-11 h-11') {
       const p = state.profile || {};
       if (p.avatarType === 'photo' && p.photoData) {
@@ -1444,7 +1460,8 @@
         profile: 'more',
         goals: 'more',
         focus: 'more',
-        trash: 'more'
+        trash: 'more',
+        ai: 'more'
       };
       const target = activeMap[state.currentScreen] || 'home';
       document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -1481,11 +1498,16 @@
         profile: renderProfileScreen,
         goals: renderGoalsScreen,
         focus: renderFocusScreen,
-        trash: renderTrashScreen
+        trash: renderTrashScreen,
+        ai: renderAiWorkspaceScreen
       };
 
       const renderer = screenMap[state.currentScreen] || renderHomeScreen;
       container.innerHTML = `<div class="screen-enter space-y-4">${renderer()}</div>`;
+      const floatingAi = document.getElementById('floating-ai-btn');
+      if (floatingAi) {
+        floatingAi.classList.toggle('hidden', state.currentScreen === 'ai');
+      }
       updateBottomNav();
     }
 
@@ -1503,7 +1525,6 @@
       const todayDone = todayTasks.filter(t => t.done).length;
       const dailyPct = todayTasks.length > 0 ? Math.round((todayDone / todayTasks.length) * 100) : 0;
 
-      // Dynamic Live Date
       const now = new Date();
       const dayShort = now.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
       const monthShort = now.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
@@ -1512,7 +1533,7 @@
       const alerts = getBudgetAlerts();
 
       return `
-        <!-- Top Greeting Header + Search Button -->
+        <!-- Top Greeting Header + AI & Search Buttons -->
         <header class="flex items-center justify-between pt-1">
           <div>
             <p class="text-xs text-[#849A8E]">${state.profile.greeting || 'Assalamu Alaikum,'}</p>
@@ -1522,6 +1543,10 @@
             </h1>
           </div>
           <div class="flex items-center gap-2">
+            <button onclick="navigate('ai')" aria-label="AURA AI Assistant" class="px-2.5 h-10 rounded-full bg-[#2AD87F]/15 border border-[#2AD87F]/35 flex items-center gap-1.5 text-[#2AD87F] text-xs font-bold active:scale-95 transition">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4.3 10.7l5.8-1.9L12 3z"/><path d="M19 3v3M20.5 4.5h-3"/></svg>
+              <span>AI</span>
+            </button>
             <button onclick="openSearchModal()" aria-label="Search" class="w-10 h-10 rounded-full bg-[#132019] border border-white/10 flex items-center justify-center text-[#849A8E] hover:text-[#2AD87F] active:scale-95 transition">
               <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" stroke-linecap="round" />
@@ -1556,7 +1581,6 @@
         <div class="relative overflow-hidden rounded-3xl p-4 pb-6 bg-gradient-to-b from-[#0E2619] to-[#08160E] border border-[#2AD87F]/30 shadow-lg">
           <div class="hero-aurora pointer-events-none absolute -right-6 -top-6 w-32 h-32 rounded-full bg-[#2AD87F]/15 blur-xl"></div>
 
-          <!-- Top Date Badge, Done Count & Square + Button -->
           <div class="relative z-10 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
               <div class="animate-float w-12 h-12 rounded-2xl bg-[#113120] border border-[#2AD87F]/35 flex flex-col items-center justify-center shrink-0">
@@ -1580,22 +1604,20 @@
             </button>
           </div>
 
-          <!-- Clean Shimmer Progress Bar -->
           <div class="relative z-10 mt-3.5">
             <div class="w-full h-2 rounded-full bg-[#152B1F] overflow-hidden">
               <div class="progress-shimmer h-full rounded-full bg-gradient-to-r from-[#2AD87F] to-[#4ADE80] transition-all duration-500" style="width: ${dailyPct}%"></div>
             </div>
           </div>
 
-          <!-- Interactive Daily Tasks List -->
           <div class="relative z-10 mt-3.5 space-y-2">
             ${todayTasks.length === 0 ? `
               <div class="rounded-2xl bg-[#0B1C13]/80 border border-white/10 p-3 flex items-center justify-between">
                 <div>
                   <div class="text-xs font-medium text-white">No tasks scheduled for ${fullDateLabel}</div>
-                  <div class="text-[11px] text-[#849A8E]">Tap + to plan your day</div>
+                  <div class="text-[11px] text-[#849A8E]">Tap + or AI to plan your day</div>
                 </div>
-                <button onclick="navigate('tasks')" class="text-[11px] font-semibold text-[#2AD87F]">Open ›</button>
+                <button onclick="navigate('ai')" class="text-[11px] font-semibold text-[#2AD87F]">AI Plan ›</button>
               </div>
             ` : `
               ${todayTasks.slice(0, 3).map(t => {
@@ -1653,7 +1675,6 @@
             `}
           </div>
 
-          <!-- Animated Bottom Glowing Momentum Wave -->
           <svg class="hero-wave-anim pointer-events-none absolute bottom-0 left-0 right-0 w-full h-9" viewBox="0 0 360 36" preserveAspectRatio="none">
             <defs>
               <linearGradient id="heroWaveFill" x1="0" y1="0" x2="0" y2="1">
@@ -1703,11 +1724,11 @@
           </div>
 
           <div class="grid grid-cols-4 gap-2">
-            <button onclick="openFormModal('expense')" class="rounded-2xl bg-[#132019] border border-white/5 py-3 px-1.5 flex flex-col items-center gap-2 active:scale-95 transition">
+            <button onclick="navigate('ai')" class="rounded-2xl bg-[#132019] border border-emerald-500/20 py-3 px-1.5 flex flex-col items-center gap-2 active:scale-95 transition">
               <div class="w-8 h-8 rounded-xl bg-emerald-500/15 text-[#2AD87F] flex items-center justify-center">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a3 3 0 013-3h12a3 3 0 013 3v2h-5a3 3 0 000 6h5v2a3 3 0 01-3 3H6a3 3 0 01-3-3V6zm13 5a1 1 0 100 2h5v-2h-5z"/></svg>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4.3 10.7l5.8-1.9L12 3z"/></svg>
               </div>
-              <span class="text-[10px] font-medium text-white/90 text-center leading-tight">Add Expense</span>
+              <span class="text-[10px] font-medium text-white/90 text-center leading-tight">AURA AI</span>
             </button>
 
             <button onclick="openFormModal('task')" class="rounded-2xl bg-[#132019] border border-white/5 py-3 px-1.5 flex flex-col items-center gap-2 active:scale-95 transition">
@@ -1717,18 +1738,18 @@
               <span class="text-[10px] font-medium text-white/90 text-center leading-tight">Add Task</span>
             </button>
 
-            <button onclick="openFormModal('habit')" class="rounded-2xl bg-[#132019] border border-white/5 py-3 px-1.5 flex flex-col items-center gap-2 active:scale-95 transition">
+            <button onclick="openFormModal('expense')" class="rounded-2xl bg-[#132019] border border-white/5 py-3 px-1.5 flex flex-col items-center gap-2 active:scale-95 transition">
               <div class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12a8 8 0 0114.93-4M20 12a8 8 0 01-14.93 4" stroke-linecap="round"/><path d="M19 4v4h-4M5 20v-4h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a3 3 0 013-3h12a3 3 0 013 3v2h-5a3 3 0 000 6h5v2a3 3 0 01-3 3H6a3 3 0 01-3-3V6zm13 5a1 1 0 100 2h5v-2h-5z"/></svg>
               </div>
-              <span class="text-[10px] font-medium text-white/90 text-center leading-tight">Track Habit</span>
+              <span class="text-[10px] font-medium text-white/90 text-center leading-tight">Add Expense</span>
             </button>
 
-            <button onclick="openFormModal('note')" class="rounded-2xl bg-[#132019] border border-white/5 py-3 px-1.5 flex flex-col items-center gap-2 active:scale-95 transition">
+            <button onclick="state.aiTab='Notion Docs'; navigate('ai')" class="rounded-2xl bg-[#132019] border border-white/5 py-3 px-1.5 flex flex-col items-center gap-2 active:scale-95 transition">
               <div class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V4zm4 7h6v1.5H9V11zm0 3.5h4V16H9v-1.5z"/></svg>
               </div>
-              <span class="text-[10px] font-medium text-white/90 text-center leading-tight">Quick Note</span>
+              <span class="text-[10px] font-medium text-white/90 text-center leading-tight">Notion Docs</span>
             </button>
           </div>
         </div>
@@ -1766,7 +1787,6 @@
       const savings = Math.max(0, totalIncomeDisplay - totalSpent);
       const cur = state.profile.currency || '₹';
 
-      // Category breakdowns (Expenses only)
       const cats = ['Food', 'Travel', 'Bills', 'Others'];
       const catTotals = {};
       cats.forEach(c => {
@@ -1774,7 +1794,6 @@
       });
       const topPct = totalSpent > 0 ? Math.round(((catTotals.Food + catTotals.Travel) / totalSpent) * 100) : 0;
 
-      // SVG Donut math
       const radius = 38;
       const circumference = 2 * Math.PI * radius;
       let offsetAcc = 0;
@@ -1794,7 +1813,6 @@
       const alerts = getBudgetAlerts();
 
       return `
-        <!-- Top Header -->
         <header class="flex items-center justify-between pt-1">
           <button onclick="navigate('home')" class="w-8 h-8 rounded-full flex items-center justify-center text-white/90 hover:bg-white/10">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1825,7 +1843,6 @@
           </div>
         ` : ''}
 
-        <!-- Sub-tabs -->
         <div class="grid grid-cols-4 gap-1.5">
           ${['Overview', 'Transactions', 'Budgets', 'Debts & Due'].map(tab => `
             <button onclick="setFinanceTab('${tab}')" class="py-1.5 px-1 rounded-full text-[11px] font-medium transition truncate ${state.financeTab === tab ? 'bg-[#2AD87F] text-[#05120B] font-semibold' : 'bg-[#132019] text-[#849A8E]'}">
@@ -1842,7 +1859,6 @@
           const totalUpcoming = activeItems.filter(x => x.kind === 'upcoming').reduce((s, x) => s + x.amount, 0);
 
           return `
-            <!-- Summary Hero Cards for Credit, Debt & Upcoming Expenses -->
             <div class="grid grid-cols-3 gap-2">
               <div class="rounded-2xl bg-[#132019] border border-emerald-500/25 p-3">
                 <div class="text-[10px] font-semibold text-[#2AD87F] uppercase">To Receive</div>
@@ -1922,7 +1938,6 @@
           const isOverAll = remainingBudget < 0;
 
           return `
-            <!-- Highlighted Remaining Budget Hero Card -->
             <div class="rounded-3xl p-4 bg-gradient-to-br from-[#143724] via-[#0F291B] to-[#0A1C13] border ${isOverAll ? 'border-rose-500/40' : 'border-[#2AD87F]/35'} shadow-lg space-y-3">
               <div class="flex items-start justify-between gap-2">
                 <div>
@@ -1936,12 +1951,16 @@
                     Spent <strong class="text-white">${cur}${totalSpent.toLocaleString()}</strong> of <strong class="text-white">${cur}${totalBudgetLimit.toLocaleString()}</strong> limit
                   </div>
                 </div>
-                <button onclick="openEditBudgetsModal()" class="px-3 py-1.5 rounded-full bg-[#2AD87F] text-[#05120B] text-[11px] font-bold shadow-glow shrink-0">
-                  Edit Limits
-                </button>
+                <div class="flex flex-col gap-1.5 shrink-0">
+                  <button onclick="openEditBudgetsModal()" class="px-3 py-1.5 rounded-full bg-[#2AD87F] text-[#05120B] text-[11px] font-bold shadow-glow">
+                    Edit Limits
+                  </button>
+                  <button onclick="state.aiTab='Budget Planner'; navigate('ai')" class="px-3 py-1 rounded-full bg-white/10 text-[#2AD87F] text-[10px] font-semibold">
+                    AI Budget ✨
+                  </button>
+                </div>
               </div>
 
-              <!-- Overall Utilization Bar -->
               <div>
                 <div class="flex justify-between text-[10px] mb-1">
                   <span class="text-[#849A8E]">Budget Used</span>
@@ -1953,7 +1972,6 @@
               </div>
             </div>
 
-            <!-- Category Breakdown Cards with Remaining Pill -->
             <div class="space-y-2.5">
               <h2 class="text-sm font-semibold text-white">Category Breakdown</h2>
               ${cats.map(c => {
@@ -1986,7 +2004,6 @@
             </div>
           `;
         })() : state.financeTab === 'Transactions' ? `
-          <!-- Full Transactions List -->
           <div class="space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <h2 class="text-sm font-semibold text-white">All Transactions (${state.transactions.length})</h2>
@@ -2006,7 +2023,6 @@
             ` : state.transactions.map(t => renderTransactionRow(t)).join('')}
           </div>
         ` : `
-          <!-- Overview: This Month Spending Card -->
           <div class="rounded-3xl bg-[#132019] border border-white/5 p-4">
             <div class="flex items-center justify-between">
               <p class="text-xs text-[#849A8E]">This Month Spending</p>
@@ -2023,7 +2039,6 @@
               </div>
             </div>
 
-            <!-- 8 Green Rounded Bars -->
             <div class="flex items-end justify-between gap-2 h-20 mt-4 px-1">
               ${state.monthlyBars.map((val, idx) => `
                 <div class="flex-1 flex flex-col items-center justify-end h-full">
@@ -2032,7 +2047,6 @@
               `).join('')}
             </div>
 
-            <!-- Income & Savings Footer -->
             <div class="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-white/5">
               <button onclick="openFormModal('income')" class="flex items-center gap-2 text-left hover:opacity-85 transition">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#2AD87F]"></span>
@@ -2051,11 +2065,9 @@
             </div>
           </div>
 
-          <!-- Expenses by Category -->
           <div>
             <h2 class="text-sm font-semibold text-white mb-2.5">Expenses by Category</h2>
             <div class="rounded-3xl bg-[#132019] border border-white/5 p-4 flex items-center justify-between gap-4">
-              <!-- Donut Ring -->
               <div class="relative w-28 h-28 shrink-0">
                 <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
                   <circle cx="50" cy="50" r="${radius}" fill="transparent" stroke="rgba(255,255,255,0.06)" stroke-width="11" />
@@ -2066,7 +2078,6 @@
                 </div>
               </div>
 
-              <!-- Legend -->
               <div class="flex-1 space-y-2">
                 ${cats.map(c => `
                   <div class="flex items-center justify-between text-xs">
@@ -2081,7 +2092,6 @@
             </div>
           </div>
 
-          <!-- Recent Transactions -->
           <div>
             <div class="flex items-center justify-between mb-2">
               <h2 class="text-sm font-semibold text-white">Recent Transactions</h2>
@@ -2134,7 +2144,6 @@
       }).sort((a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999'));
 
       return `
-        <!-- Header -->
         <header class="flex items-center justify-between pt-1">
           <button onclick="navigate('home')" class="w-8 h-8 rounded-full flex items-center justify-center text-white/90 hover:bg-white/10">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2146,7 +2155,6 @@
           </div>
         </header>
 
-        <!-- Filter Pills -->
         <div class="grid grid-cols-3 gap-2">
           <button onclick="setTaskTab('Today')" class="py-1.5 px-2 rounded-full text-xs font-medium flex items-center justify-center gap-1.5 transition ${state.taskTab === 'Today' ? 'bg-[#2AD87F] text-[#05120B] font-semibold' : 'bg-[#132019] text-[#849A8E]'}">
             <span>Today</span>
@@ -2161,7 +2169,6 @@
           </button>
         </div>
 
-        <!-- Task Items List (Clean Summary Cards; Tap Any Task to Open Steps & Progress) -->
         ${filtered.length === 0 ? `
           <div class="rounded-2xl bg-[#132019] border border-white/5 p-8 text-center">
             <p class="text-xs text-[#849A8E]">No tasks scheduled in ${state.taskTab}.</p>
@@ -2179,7 +2186,6 @@
               return `
               <div onclick="openTaskDetail(${t.id})" class="cursor-pointer rounded-2xl bg-[#132019] hover:bg-[#17271E] border border-white/5 p-3.5 flex items-center justify-between gap-2.5 active:scale-[0.99] transition">
                 <div class="flex items-center gap-2.5 flex-1 min-w-0">
-                  <!-- Completion Check Circle -->
                   <button type="button" onclick="event.stopPropagation(); toggleTask(${t.id})" class="shrink-0">
                     ${t.done ? `
                       <span class="w-5 h-5 rounded-full bg-[#2AD87F] text-[#05120B] flex items-center justify-center">
@@ -2190,13 +2196,11 @@
                     `}
                   </button>
 
-                  <!-- Smart Folder / Call Icon Badge -->
                   <div class="w-9 h-9 rounded-xl ${fMeta.bg} border ${fMeta.border} flex flex-col items-center justify-center shrink-0">
                     ${fMeta.icon}
                     <span class="text-[8px] font-bold uppercase tracking-wide ${fMeta.text} mt-0.5">${fMeta.label}</span>
                   </div>
 
-                  <!-- Task Title, Date Pill & Compact Step Progress -->
                   <div class="min-w-0 flex-1">
                     <div class="text-xs font-semibold truncate ${t.done ? 'line-through text-[#849A8E]' : 'text-white'}">
                       ${t.title}${t.repeat && t.repeat !== 'none' ? ' <span class="text-[#2AD87F]" title="Repeating ' + t.repeat + '">↻</span>' : ''}
@@ -2210,7 +2214,6 @@
                   </div>
                 </div>
 
-                <!-- Priority, Chevron & Delete -->
                 <div class="flex items-center gap-1.5 shrink-0">
                   ${t.badge === 'star' ? `
                     <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
@@ -2226,7 +2229,6 @@
           </div>
         `}
 
-        <!-- Bottom Momentum Banner -->
         <div onclick="navigate('habits')" class="cursor-pointer rounded-2xl p-3.5 bg-gradient-to-r from-[#1A4D31] to-[#266134] border border-emerald-500/25 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-xl bg-amber-400/15 text-amber-300 flex items-center justify-center shrink-0">
@@ -2242,7 +2244,7 @@
       `;
     }
 
-    /* SCREEN 4B: DEDICATED TASK DETAIL VIEW (STEPS, PROGRESS & CALLING) */
+    /* SCREEN 4B: DEDICATED TASK DETAIL VIEW */
     function renderTaskDetailScreen() {
       const t = state.tasks.find(item => item.id === state.selectedTaskId);
       if (!t) {
@@ -2265,7 +2267,6 @@
       const cleanTel = (t.phone || '').replace(/[^+\d]/g, '');
 
       return `
-        <!-- Top Header -->
         <header class="flex items-center justify-between pt-1">
           <button onclick="navigate('tasks')" class="w-8 h-8 rounded-full flex items-center justify-center text-white/90 hover:bg-white/10">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -2274,7 +2275,6 @@
           <button onclick="openEditItemModal('task', ${JSON.stringify(t).replace(/"/g, '&quot;')})" class="px-3 py-1 rounded-full bg-emerald-500/15 text-xs font-semibold text-[#2AD87F]">Edit</button>
         </header>
 
-        <!-- Task Header & Progress Card -->
         <div class="rounded-3xl bg-gradient-to-b from-[#13281D] to-[#0C1912] border border-[#2AD87F]/25 p-4 space-y-3.5">
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-start gap-3 min-w-0 flex-1">
@@ -2301,7 +2301,6 @@
             <p class="text-xs text-[#849A8E] bg-white/5 rounded-xl px-3 py-2 leading-relaxed">${t.note}</p>
           ` : ''}
 
-          <!-- Dedicated Task Progress Bar -->
           <div class="pt-1">
             <div class="flex items-center justify-between text-xs mb-1.5">
               <span class="font-semibold text-white/90">Task Progress</span>
@@ -2313,7 +2312,6 @@
           </div>
         </div>
 
-        <!-- Calling Number Card (Shown if attached) -->
         ${t.phone ? `
           <div class="rounded-2xl bg-[#132019] border border-emerald-500/25 p-3.5 flex items-center justify-between gap-3">
             <div class="flex items-center gap-3 min-w-0">
@@ -2331,7 +2329,6 @@
           </div>
         ` : ''}
 
-        <!-- Step-by-Step Checklist Section -->
         <div class="rounded-3xl bg-[#132019] border border-white/5 p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-bold text-white">Action Steps (${doneSteps}/${steps.length})</h3>
@@ -2359,7 +2356,6 @@
             </div>
           `}
 
-          <!-- Add New Step Input -->
           <form onsubmit="addTaskStepInline(event, ${t.id})" class="flex items-center gap-2 pt-1">
             <input id="inline-step-${t.id}" type="text" placeholder="Add a new step..." class="flex-1 rounded-xl bg-[#0C1812] border border-white/10 px-3 py-2.5 text-xs text-white focus:border-[#2AD87F]" />
             <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold shrink-0">+ Add</button>
@@ -2398,7 +2394,6 @@
           <button onclick="confirmSectionReset('habits')" class="px-2.5 py-1 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-[11px] font-medium text-rose-400">Reset</button>
         </header>
 
-        <!-- Circular Progress Ring -->
         <div class="flex flex-col items-center py-2">
           <div class="relative w-28 h-28">
             <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
@@ -2413,7 +2408,6 @@
           <span class="text-xs text-[#849A8E] mt-1.5">Today's Progress</span>
         </div>
 
-        <!-- Tabs -->
         <div class="grid grid-cols-3 gap-2">
           ${['All', 'Active', 'Completed'].map(tab => `
             <button onclick="setHabitTab('${tab}')" class="py-1.5 rounded-full text-xs font-medium transition ${state.habitTab === tab ? 'bg-[#2AD87F] text-[#05120B] font-semibold' : 'bg-[#132019] text-[#849A8E]'}">
@@ -2422,7 +2416,6 @@
           `).join('')}
         </div>
 
-        <!-- Habit Checklist -->
         ${filtered.length === 0 ? `
           <div class="rounded-2xl bg-[#132019] border border-white/5 p-6 text-center">
             <p class="text-xs text-[#849A8E]">No habits in this view yet.</p>
@@ -2456,7 +2449,6 @@
           </div>
         `}
 
-        <!-- Full-width Add Habit Button -->
         <button onclick="openFormModal('habit')" class="w-full py-3 rounded-2xl bg-[#2AD87F] text-[#05120B] font-semibold text-xs flex items-center justify-center gap-1.5 shadow-glow active:scale-[0.98] transition">
           <span class="text-base leading-none">+</span> Add Habit
         </button>
@@ -2484,7 +2476,6 @@
           </div>
         </header>
 
-        <!-- Category Pills -->
         <div class="grid grid-cols-3 gap-2">
           ${['All', 'Ideas', 'Journal'].map(tab => `
             <button onclick="setNoteTab('${tab}')" class="py-1.5 rounded-full text-xs font-medium transition ${state.noteTab === tab ? 'bg-[#2AD87F] text-[#05120B] font-semibold' : 'bg-[#132019] text-[#849A8E]'}">
@@ -2493,7 +2484,6 @@
           `).join('')}
         </div>
 
-        <!-- Note Cards -->
         ${filtered.length === 0 ? `
           <div class="rounded-2xl bg-[#132019] border border-white/5 p-8 text-center">
             <p class="text-xs text-[#849A8E]">No notes saved yet.</p>
@@ -2517,7 +2507,6 @@
           </div>
         `}
 
-        <!-- Floating Bottom-Right Note Button -->
         <div class="flex justify-end pt-2">
           <button onclick="openFormModal('note')" aria-label="New Note" class="w-11 h-11 rounded-full bg-[#2AD87F] text-[#05120B] flex items-center justify-center shadow-fab active:scale-95 transition">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -2543,7 +2532,7 @@
       const coords = d.points.split(' ').map(pair => pair.split(',').map(Number));
       const tasksDone = state.tasks.filter(t => t.done).length;
       const habitsDone = state.habits.filter(h => h.done).length;
-      const totalSpent = state.transactions.reduce((acc, t) => acc + t.amount, 0);
+      const totalSpent = state.transactions.filter(t => t.type !== 'income').reduce((acc, t) => acc + t.amount, 0);
       const savings = Math.max(0, state.income - totalSpent);
       const topHabit = state.habits[0] || { title: 'No habits yet', rate: 0 };
 
@@ -2556,7 +2545,6 @@
           <button onclick="confirmSectionReset('insights')" class="px-2.5 py-1 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-[11px] font-medium text-rose-400">Reset</button>
         </header>
 
-        <!-- Time Range Selector -->
         <div class="grid grid-cols-4 gap-2">
           ${['7D', '30D', '3M', '1Y'].map(r => `
             <button onclick="setInsightRange('${r}')" class="py-1.5 rounded-full text-xs font-medium transition ${state.insightRange === r ? 'bg-[#2AD87F] text-[#05120B] font-semibold' : 'bg-[#132019] text-[#849A8E]'}">
@@ -2565,7 +2553,6 @@
           `).join('')}
         </div>
 
-        <!-- Overall Progress Line Chart Card -->
         <div class="rounded-3xl bg-[#132019] border border-white/5 p-4">
           <p class="text-xs text-[#849A8E]">Overall Progress</p>
           <div class="flex items-baseline gap-2.5 mt-1">
@@ -2588,7 +2575,6 @@
           </div>
         </div>
 
-        <!-- 2x2 Summary Stats Grid -->
         <div class="grid grid-cols-2 gap-2.5">
           <div class="rounded-2xl bg-[#132019] border border-white/5 p-3.5 flex items-center gap-3">
             <span class="w-8 h-8 rounded-full bg-emerald-500/15 text-[#2AD87F] flex items-center justify-center shrink-0">
@@ -2631,7 +2617,6 @@
           </div>
         </div>
 
-        <!-- Your Top Habit -->
         <div>
           <h2 class="text-xs font-semibold text-[#849A8E] mb-2">Your Top Habit</h2>
           <div class="rounded-2xl bg-[#132019] border border-white/5 p-3.5">
@@ -2662,7 +2647,6 @@
           </button>
         </header>
 
-        <!-- Centered Avatar & Bio -->
         <div class="flex flex-col items-center text-center pb-2">
           <button onclick="openEditProfileModal()" class="relative group active:scale-95 transition">
             ${renderAvatar('w-20 h-20')}
@@ -2674,7 +2658,6 @@
           <p class="text-xs text-[#849A8E] mt-0.5">${state.profile.motto || 'Dream Big • Be Consistent'}</p>
         </div>
 
-        <!-- Settings List -->
         <div class="divide-y divide-white/5 rounded-2xl bg-[#132019] border border-white/5 px-3.5">
           <button onclick="openEditProfileModal()" class="w-full py-3.5 flex items-center justify-between text-left">
             <div class="flex items-center gap-3">
@@ -2770,7 +2753,6 @@
           </button>
         </div>
 
-        <!-- Bottom Quote Sprout Banner -->
         <div class="rounded-2xl p-3.5 bg-gradient-to-r from-[#163620] via-[#244E26] to-[#36642B] border border-emerald-500/20 flex items-center justify-between">
           <div class="text-xs font-semibold text-white leading-snug">
             A better you,<br />A brighter tomorrow.
@@ -2786,10 +2768,501 @@
     }
 
     /* ==========================================================================
-       NEW FEATURE SCREENS: SAVINGS GOALS, FOCUS TIMER, TRASH
+       AURA AI ASSISTANT & NOTION WORKSPACE
        ========================================================================== */
+    let aiRuntime = { loading: false };
 
-    /* BUDGET ALERTS HELPER */
+    function setAiTab(tab) {
+      state.aiTab = tab;
+      saveState();
+      renderScreen();
+    }
+
+    function renderAiWorkspaceScreen() {
+      const tab = state.aiTab || 'Day Planner';
+      const cur = state.profile.currency || '₹';
+
+      return `
+        <header class="flex items-center justify-between pt-1">
+          <button onclick="navigate('home')" class="w-8 h-8 rounded-full flex items-center justify-center text-white/90 hover:bg-white/10">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#2AD87F]"></span>
+            <h1 class="text-base font-bold text-white">AURA AI &amp; Notion</h1>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-[#2AD87F]/15 text-[10px] font-bold text-[#2AD87F]">FREE</span>
+        </header>
+
+        <div class="grid grid-cols-3 gap-2">
+          ${['Day Planner', 'Budget Planner', 'Notion Docs'].map(t => `
+            <button onclick="setAiTab('${t}')" class="py-1.5 px-2 rounded-full text-xs font-medium transition truncate ${tab === t ? 'bg-[#2AD87F] text-[#05120B] font-semibold' : 'bg-[#132019] text-[#849A8E]'}">
+              ${t}
+            </button>
+          `).join('')}
+        </div>
+
+        ${tab === 'Day Planner' ? renderAiDayPlannerTab() : tab === 'Budget Planner' ? renderAiBudgetPlannerTab(cur) : renderNotionWorkspaceTab()}
+      `;
+    }
+
+    function renderAiDayPlannerTab() {
+      const preview = state.aiPlanPreview && state.aiPlanPreview.kind === 'day' ? state.aiPlanPreview : null;
+      return `
+        <div class="rounded-3xl bg-gradient-to-b from-[#13281D] to-[#0C1912] border border-[#2AD87F]/25 p-4 space-y-3">
+          <div>
+            <div class="text-xs font-bold text-white">AI Day Planner</div>
+            <div class="text-[11px] text-[#849A8E]">Describe your goals — AI builds a timed schedule</div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            ${['Productive Workday', 'Study & Revision', 'Business & Calls', 'Balanced Self-Care'].map(preset => `
+              <button type="button" onclick="document.getElementById('ai-day-prompt').value='${preset}: focus blocks, calls, breaks, and review'" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 text-[10px] text-emerald-200 border border-white/10">
+                ${preset}
+              </button>
+            `).join('')}
+          </div>
+
+          <textarea id="ai-day-prompt" rows="3" placeholder="e.g., Wake up at 7 AM, 2 hours coding project, call supplier, 30 min workout, read 20 pages..." class="w-full rounded-2xl bg-[#0C1812] border border-white/10 p-3 text-xs text-white focus:border-[#2AD87F]"></textarea>
+
+          <button type="button" onclick="generateAiDayPlan()" ${aiRuntime.loading ? 'disabled' : ''} class="w-full py-2.5 rounded-2xl bg-[#2AD87F] text-[#05120B] text-xs font-bold shadow-glow active:scale-[0.98] transition">
+            ${aiRuntime.loading ? 'Generating Smart Schedule...' : 'Generate Day Plan'}
+          </button>
+        </div>
+
+        ${preview ? `
+          <div class="rounded-3xl bg-[#132019] border border-white/10 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-white">${preview.title}</div>
+                <div class="text-[10px] text-[#849A8E]">${preview.items.length} time-blocked tasks ready</div>
+              </div>
+              <button onclick="applyAiDayPlanToTasks()" class="px-3 py-1.5 rounded-xl bg-[#2AD87F] text-[#05120B] text-[11px] font-bold shrink-0">
+                + Add All to Tasks
+              </button>
+            </div>
+            <div class="space-y-2">
+              ${preview.items.map(item => `
+                <div class="rounded-2xl bg-[#0C1812] border border-white/5 p-3 flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-xs font-semibold text-white">${item.title}</div>
+                    <div class="text-[10px] text-[#849A8E] mt-0.5">${item.folder} • ${item.steps.length} steps</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-[#2AD87F] text-[10px] font-semibold shrink-0">${item.time}</span>
+                </div>
+              `).join('')}
+            </div>
+            <button onclick="saveAiPlanAsNotionPage()" class="w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-emerald-200 border border-white/10">
+              Save Plan as Notion Page
+            </button>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderAiBudgetPlannerTab(cur) {
+      const preview = state.aiPlanPreview && state.aiPlanPreview.kind === 'budget' ? state.aiPlanPreview : null;
+      return `
+        <div class="rounded-3xl bg-gradient-to-b from-[#13281D] to-[#0C1912] border border-[#2AD87F]/25 p-4 space-y-3">
+          <div>
+            <div class="text-xs font-bold text-white">AI Budget Planner</div>
+            <div class="text-[11px] text-[#849A8E]">Enter monthly income &amp; style for a smart 50/30/20 allocation</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Monthly Income (${cur})</label>
+              <input id="ai-bud-income" type="number" min="100" value="${state.income || 25000}" class="w-full rounded-xl bg-[#0C1812] border border-white/10 px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Goal Priority</label>
+              <select id="ai-bud-style" class="w-full rounded-xl bg-[#0C1812] border border-white/10 px-3 py-2 text-xs text-white">
+                <option value="balanced">Balanced (50/30/20)</option>
+                <option value="saver">Aggressive Saver (40% Save)</option>
+                <option value="lean">Student / Lean Budget</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" onclick="generateAiBudgetPlan()" ${aiRuntime.loading ? 'disabled' : ''} class="w-full py-2.5 rounded-2xl bg-[#2AD87F] text-[#05120B] text-xs font-bold shadow-glow active:scale-[0.98] transition">
+            ${aiRuntime.loading ? 'Calculating Smart Budget...' : 'Generate Budget Plan'}
+          </button>
+        </div>
+
+        ${preview ? `
+          <div class="rounded-3xl bg-[#132019] border border-white/10 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold text-white">${preview.title}</div>
+                <div class="text-[10px] text-[#2AD87F]">Target Monthly Savings: ${cur}${preview.savingsTarget.toLocaleString()}</div>
+              </div>
+              <button onclick="applyAiBudgetLimits()" class="px-3 py-1.5 rounded-xl bg-[#2AD87F] text-[#05120B] text-[11px] font-bold shrink-0">
+                Apply Budgets
+              </button>
+            </div>
+            <div class="space-y-2">
+              ${Object.keys(preview.budgets).map(cat => `
+                <div class="rounded-2xl bg-[#0C1812] border border-white/5 p-3 flex items-center justify-between">
+                  <span class="text-xs font-medium text-white">${cat}</span>
+                  <span class="text-xs font-bold text-[#2AD87F]">${cur}${preview.budgets[cat].toLocaleString()} / mo</span>
+                </div>
+              `).join('')}
+            </div>
+            <p class="text-[11px] text-[#849A8E] leading-relaxed">${preview.advice}</p>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderNotionWorkspaceTab() {
+      const pages = state.notionPages || [];
+      const activePage = pages.find(p => p.id === state.activeNotionPageId) || pages[0];
+
+      return `
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          ${pages.map(p => `
+            <button onclick="selectNotionPage(${p.id})" class="px-3 py-1.5 rounded-xl text-xs font-medium shrink-0 flex items-center gap-1.5 border transition ${activePage && activePage.id === p.id ? 'bg-[#2AD87F]/20 border-[#2AD87F] text-white' : 'bg-[#132019] border-white/10 text-[#849A8E]'}">
+              <span>${p.icon || '📄'}</span>
+              <span class="max-w-[120px] truncate">${p.title}</span>
+            </button>
+          `).join('')}
+          <button onclick="createNewNotionPage()" class="px-3 py-1.5 rounded-xl bg-white/5 border border-dashed border-white/20 text-xs font-semibold text-[#2AD87F] shrink-0">
+            + Page
+          </button>
+        </div>
+
+        ${!activePage ? `
+          <div class="rounded-2xl bg-[#132019] border border-white/5 p-8 text-center">
+            <p class="text-xs text-[#849A8E]">Create your first Notion-style page to organize tasks, notes, and plans.</p>
+            <button onclick="createNewNotionPage()" class="mt-3 px-4 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">+ New Notion Page</button>
+          </div>
+        ` : `
+          <div class="rounded-3xl bg-[#132019] border border-white/10 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-white/5 pb-3">
+              <div class="flex items-center gap-2 flex-1 min-w-0">
+                <span class="text-xl">${activePage.icon || '📄'}</span>
+                <input type="text" value="${activePage.title.replace(/"/g, '&quot;')}" onchange="renameNotionPage(${activePage.id}, this.value)" class="flex-1 bg-transparent text-sm font-bold text-white focus:outline-none" />
+              </div>
+              <button onclick="syncNotionTodosToTasks(${activePage.id})" title="Send unchecked to-do blocks to Tasks" class="px-2.5 py-1 rounded-lg bg-[#2AD87F]/15 text-[#2AD87F] text-[10px] font-bold shrink-0">
+                Sync → Tasks
+              </button>
+            </div>
+
+            <div class="space-y-2">
+              ${(activePage.blocks || []).map(b => {
+                if (b.type === 'h2') {
+                  return `
+                    <div class="flex items-center gap-2 pt-1">
+                      <input type="text" value="${b.text.replace(/"/g, '&quot;')}" onchange="updateNotionBlock(${activePage.id}, ${b.id}, this.value)" class="flex-1 bg-transparent text-xs font-bold uppercase tracking-wider text-[#2AD87F]" />
+                      <button onclick="deleteNotionBlock(${activePage.id}, ${b.id})" class="text-zinc-600 hover:text-rose-400 text-xs">✕</button>
+                    </div>
+                  `;
+                }
+                if (b.type === 'todo') {
+                  return `
+                    <div class="flex items-center gap-2 rounded-xl bg-[#0C1812] border border-white/5 px-3 py-2">
+                      <button type="button" onclick="toggleNotionTodo(${activePage.id}, ${b.id})" class="shrink-0">
+                        ${b.done ? `<span class="w-4 h-4 rounded bg-[#2AD87F] text-[#05120B] flex items-center justify-center text-[10px] font-bold">✓</span>` : `<span class="w-4 h-4 rounded border border-zinc-500 block"></span>`}
+                      </button>
+                      <input type="text" value="${b.text.replace(/"/g, '&quot;')}" onchange="updateNotionBlock(${activePage.id}, ${b.id}, this.value)" class="flex-1 bg-transparent text-xs ${b.done ? 'line-through text-[#849A8E]' : 'text-white'}" />
+                      <button onclick="deleteNotionBlock(${activePage.id}, ${b.id})" class="text-zinc-600 hover:text-rose-400 text-xs">✕</button>
+                    </div>
+                  `;
+                }
+                if (b.type === 'callout') {
+                  return `
+                    <div class="flex items-start gap-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 p-3">
+                      <span class="text-xs">💡</span>
+                      <textarea rows="2" onchange="updateNotionBlock(${activePage.id}, ${b.id}, this.value)" class="flex-1 bg-transparent text-[11px] text-emerald-100 leading-relaxed resize-none">${b.text}</textarea>
+                      <button onclick="deleteNotionBlock(${activePage.id}, ${b.id})" class="text-zinc-500 hover:text-rose-400 text-xs">✕</button>
+                    </div>
+                  `;
+                }
+                return `
+                  <div class="flex items-start gap-2 px-1">
+                    <textarea rows="2" onchange="updateNotionBlock(${activePage.id}, ${b.id}, this.value)" class="flex-1 bg-transparent text-xs text-white/90 leading-relaxed resize-none">${b.text}</textarea>
+                    <button onclick="deleteNotionBlock(${activePage.id}, ${b.id})" class="text-zinc-600 hover:text-rose-400 text-xs">✕</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5 pt-2 border-t border-white/5">
+              <button type="button" onclick="addNotionBlock(${activePage.id}, 'todo')" class="py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-[10px] font-semibold text-white">+ To-Do</button>
+              <button type="button" onclick="addNotionBlock(${activePage.id}, 'h2')" class="py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-[10px] font-semibold text-[#2AD87F]">+ Heading</button>
+              <button type="button" onclick="addNotionBlock(${activePage.id}, 'text')" class="py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-[10px] font-semibold text-white">+ Text</button>
+              <button type="button" onclick="addNotionBlock(${activePage.id}, 'callout')" class="py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-[10px] font-semibold text-amber-300">+ Callout</button>
+            </div>
+          </div>
+        `}
+      `;
+    }
+
+    async function callGeminiFreeAssistant(promptText) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: promptText }] }],
+        generationConfig: { responseMimeType: "application/json" }
+      };
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('API unavailable');
+          const data = await res.json();
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (raw) return JSON.parse(raw);
+        } catch (err) {
+          if (attempt === delays.length) return null;
+          await new Promise(r => setTimeout(r, delays[attempt]));
+        }
+      }
+      return null;
+    }
+
+    async function generateAiDayPlan() {
+      const promptInput = (document.getElementById('ai-day-prompt')?.value || '').trim() || 'Productive balanced day';
+      aiRuntime.loading = true;
+      renderScreen();
+
+      const aiJson = await callGeminiFreeAssistant(
+        `Create a realistic daily schedule for: "${promptInput}". Return JSON: {"title":"string","items":[{"title":"string","time":"09:00 AM","folder":"Work|Call|Study|Personal|Errands","steps":["step 1","step 2"]}]}`
+      );
+
+      if (aiJson && Array.isArray(aiJson.items) && aiJson.items.length > 0) {
+        state.aiPlanPreview = {
+          kind: 'day',
+          title: aiJson.title || 'AI Custom Day Plan',
+          items: aiJson.items.map(it => ({
+            title: it.title || 'Scheduled Focus Block',
+            time: it.time || '09:00 AM',
+            folder: taskFolderMeta[it.folder] ? it.folder : 'Work',
+            steps: Array.isArray(it.steps) ? it.steps : []
+          }))
+        };
+      } else {
+        const lower = promptInput.toLowerCase();
+        const items = [
+          { title: 'Morning Priority Deep Work', time: '08:30 AM', folder: 'Work', steps: ['Silence notifications for 60m', 'Complete main deliverable'] },
+          { title: lower.includes('call') ? 'Follow-up Calls & Messages' : 'Communications & Quick Replies', time: '11:00 AM', folder: 'Call', steps: ['Review priority contacts', 'Log key takeaways'] },
+          { title: lower.includes('study') || lower.includes('read') ? 'Focused Study & Notes Session' : 'Skill Growth & Reading (25m)', time: '03:00 PM', folder: 'Study', steps: ['Read key chapter', 'Summarize 3 bullet points'] },
+          { title: lower.includes('workout') || lower.includes('exercise') ? 'Evening Workout & Walk' : 'Daily Movement & Reset', time: '06:00 PM', folder: 'Personal', steps: ['20 min active exercise', 'Hydrate & plan tomorrow'] }
+        ];
+        state.aiPlanPreview = { kind: 'day', title: 'Smart AI Day Plan', items };
+      }
+
+      aiRuntime.loading = false;
+      saveState();
+      renderScreen();
+      showToast('Day plan generated!');
+    }
+
+    function applyAiDayPlanToTasks() {
+      const preview = state.aiPlanPreview;
+      if (!preview || preview.kind !== 'day') return;
+      const todayISO = getTodayISO();
+      preview.items.slice().reverse().forEach((it, idx) => {
+        state.tasks.unshift({
+          id: Date.now() + idx + 1,
+          title: it.title,
+          folder: it.folder || 'Work',
+          phone: '',
+          steps: (it.steps || []).map((st, sIdx) => ({ id: Date.now() + idx * 10 + sIdx, text: st, done: false })),
+          dueDate: todayISO,
+          time: it.time || '09:00 AM',
+          done: false,
+          badge: 'star',
+          group: 'Today',
+          repeat: 'none',
+          note: 'Generated by AURA AI Day Planner'
+        });
+      });
+      state.taskTab = 'Today';
+      saveState();
+      navigate('tasks');
+      showToast(`Added ${preview.items.length} tasks to Today!`);
+    }
+
+    async function generateAiBudgetPlan() {
+      const incomeVal = Math.max(100, Number(document.getElementById('ai-bud-income')?.value) || state.income || 25000);
+      const style = document.getElementById('ai-bud-style')?.value || 'balanced';
+      aiRuntime.loading = true;
+      renderScreen();
+
+      const ratios = style === 'saver'
+        ? { Food: 0.22, Travel: 0.10, Bills: 0.20, Others: 0.08, save: 0.40 }
+        : style === 'lean'
+          ? { Food: 0.30, Travel: 0.12, Bills: 0.25, Others: 0.13, save: 0.20 }
+          : { Food: 0.25, Travel: 0.12, Bills: 0.28, Others: 0.15, save: 0.20 };
+
+      const budgets = {
+        Food: Math.round(incomeVal * ratios.Food),
+        Travel: Math.round(incomeVal * ratios.Travel),
+        Bills: Math.round(incomeVal * ratios.Bills),
+        Others: Math.round(incomeVal * ratios.Others)
+      };
+      const savingsTarget = Math.round(incomeVal * ratios.save);
+
+      state.aiPlanPreview = {
+        kind: 'budget',
+        title: `${style === 'saver' ? 'High-Savings' : style === 'lean' ? 'Lean Student' : 'Balanced 50/30/20'} Budget`,
+        incomeVal,
+        budgets,
+        savingsTarget,
+        advice: `Based on ${state.profile.currency || '₹'}${incomeVal.toLocaleString()} monthly income, setting aside ${state.profile.currency || '₹'}${savingsTarget.toLocaleString()} first keeps spending safe across all 4 categories.`
+      };
+
+      aiRuntime.loading = false;
+      saveState();
+      renderScreen();
+      showToast('Smart budget ready!');
+    }
+
+    function applyAiBudgetLimits() {
+      const preview = state.aiPlanPreview;
+      if (!preview || preview.kind !== 'budget') return;
+      state.categoryBudgets = { ...preview.budgets };
+      if (!state.income) state.income = preview.incomeVal;
+      saveState();
+      state.financeTab = 'Budgets';
+      navigate('finance');
+      showToast('AI budget limits applied!');
+    }
+
+    function saveAiPlanAsNotionPage() {
+      const preview = state.aiPlanPreview;
+      if (!preview || preview.kind !== 'day') return;
+      const newPage = {
+        id: Date.now(),
+        title: preview.title,
+        icon: '✨',
+        tag: 'AI Plan',
+        updatedAt: 'Just now',
+        blocks: [
+          { id: Date.now() + 1, type: 'h2', text: 'AI Generated Schedule' },
+          ...preview.items.map((it, i) => ({
+            id: Date.now() + 10 + i,
+            type: 'todo',
+            text: `${it.time} — ${it.title}`,
+            done: false
+          }))
+        ]
+      };
+      state.notionPages = state.notionPages || [];
+      state.notionPages.unshift(newPage);
+      state.activeNotionPageId = newPage.id;
+      state.aiTab = 'Notion Docs';
+      saveState();
+      renderScreen();
+      showToast('Saved to Notion Docs!');
+    }
+
+    function selectNotionPage(id) {
+      state.activeNotionPageId = id;
+      saveState();
+      renderScreen();
+    }
+
+    function createNewNotionPage() {
+      state.notionPages = state.notionPages || [];
+      const newPage = {
+        id: Date.now(),
+        title: `Untitled Page ${state.notionPages.length + 1}`,
+        icon: '📝',
+        tag: 'Workspace',
+        updatedAt: 'Just now',
+        blocks: [
+          { id: Date.now() + 1, type: 'h2', text: 'Action Items' },
+          { id: Date.now() + 2, type: 'todo', text: 'First task item', done: false }
+        ]
+      };
+      state.notionPages.unshift(newPage);
+      state.activeNotionPageId = newPage.id;
+      saveState();
+      renderScreen();
+    }
+
+    function renameNotionPage(pageId, newTitle) {
+      const p = (state.notionPages || []).find(x => x.id === pageId);
+      if (p && newTitle.trim()) {
+        p.title = newTitle.trim();
+        saveState();
+      }
+    }
+
+    function addNotionBlock(pageId, type) {
+      const p = (state.notionPages || []).find(x => x.id === pageId);
+      if (!p) return;
+      p.blocks = p.blocks || [];
+      const defaults = { todo: 'New action item', h2: 'New Section', text: 'Write your notes here...', callout: 'Key highlight or reminder' };
+      p.blocks.push({ id: Date.now(), type, text: defaults[type] || '', done: false });
+      saveState();
+      renderScreen();
+    }
+
+    function updateNotionBlock(pageId, blockId, text) {
+      const p = (state.notionPages || []).find(x => x.id === pageId);
+      const b = p && (p.blocks || []).find(x => x.id === blockId);
+      if (b) {
+        b.text = text;
+        saveState();
+      }
+    }
+
+    function toggleNotionTodo(pageId, blockId) {
+      const p = (state.notionPages || []).find(x => x.id === pageId);
+      const b = p && (p.blocks || []).find(x => x.id === blockId);
+      if (b) {
+        b.done = !b.done;
+        saveState();
+        renderScreen();
+      }
+    }
+
+    function deleteNotionBlock(pageId, blockId) {
+      const p = (state.notionPages || []).find(x => x.id === pageId);
+      if (p) {
+        p.blocks = (p.blocks || []).filter(x => x.id !== blockId);
+        saveState();
+        renderScreen();
+      }
+    }
+
+    function syncNotionTodosToTasks(pageId) {
+      const p = (state.notionPages || []).find(x => x.id === pageId);
+      if (!p) return;
+      const todos = (p.blocks || []).filter(b => b.type === 'todo' && !b.done && b.text.trim());
+      if (todos.length === 0) return showToast('No unchecked to-dos on this page');
+      const todayISO = getTodayISO();
+      todos.slice().reverse().forEach((td, i) => {
+        state.tasks.unshift({
+          id: Date.now() + i + 1,
+          title: td.text.trim(),
+          folder: 'Work',
+          phone: '',
+          steps: [],
+          dueDate: todayISO,
+          time: '10:00 AM',
+          done: false,
+          badge: 'star',
+          group: 'Today',
+          repeat: 'none',
+          note: `From Notion: ${p.title}`
+        });
+      });
+      saveState();
+      navigate('tasks');
+      showToast(`Synced ${todos.length} Notion to-dos to Tasks!`);
+    }
+
+    /* ==========================================================================
+       SAVINGS GOALS, FOCUS TIMER & TRASH
+       ========================================================================== */
     function getBudgetAlerts() {
       const budgets = state.categoryBudgets || { Food: 3000, Travel: 2000, Bills: 2500, Others: 1500 };
       const alerts = [];
@@ -2805,7 +3278,6 @@
       return alerts;
     }
 
-    /* SCREEN 9: SAVINGS GOALS */
     function renderGoalsScreen() {
       const cur = state.profile.currency || '₹';
       const goals = state.goals || [];
@@ -2871,7 +3343,6 @@
       showToast(`Added ${state.profile.currency || '₹'}${amount} toward ${g.title}!`);
     }
 
-    /* SCREEN 10: FOCUS TIMER (15 / 25 / 45 MIN) */
     let focusRuntime = {
       durationMin: 25,
       secondsLeft: 25 * 60,
@@ -2900,7 +3371,6 @@
           <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-[11px] font-semibold text-[#2AD87F]">${minsToday}m today</span>
         </header>
 
-        <!-- Session Presets -->
         <div class="grid grid-cols-3 gap-2">
           ${[15, 25, 45].map(m => `
             <button onclick="setFocusDuration(${m})" class="py-2 rounded-full text-xs font-semibold transition ${focusRuntime.durationMin === m ? 'bg-[#2AD87F] text-[#05120B]' : 'bg-[#132019] text-[#849A8E]'}">
@@ -2909,7 +3379,6 @@
           `).join('')}
         </div>
 
-        <!-- Circular Countdown -->
         <div class="rounded-3xl bg-[#132019] border border-white/10 p-6 flex flex-col items-center">
           <div class="relative" style="width:168px;height:168px;">
             <svg viewBox="0 0 150 150" class="w-full h-full -rotate-90">
@@ -2923,7 +3392,6 @@
             </div>
           </div>
 
-          <!-- Optional Task Picker -->
           <div class="w-full mt-4">
             <label class="text-[11px] text-[#849A8E] block mb-1">Complete task when timer finishes (optional)</label>
             <select onchange="focusRuntime.selectedTaskId = this.value" class="w-full rounded-xl bg-[#0C1812] border border-white/10 px-3 py-2 text-xs text-white">
@@ -2932,7 +3400,6 @@
             </select>
           </div>
 
-          <!-- Controls -->
           <div class="flex gap-2.5 w-full mt-4">
             <button onclick="toggleFocusTimer()" class="flex-1 py-3 rounded-2xl bg-[#2AD87F] text-[#05120B] text-xs font-bold shadow-glow">
               ${focusRuntime.running ? 'Pause' : 'Start Session'}
@@ -2996,7 +3463,6 @@
       renderScreen();
     }
 
-    /* SCREEN 11: TRASH & RESTORE */
     function renderTrashScreen() {
       const trash = state.trash || [];
       return `
@@ -3037,7 +3503,12 @@
       if (entry.type === 'task') state.tasks.unshift(entry.item);
       if (entry.type === 'expense') {
         state.transactions.unshift(entry.item);
-        state.balance = Math.max(0, state.balance - entry.item.amount);
+        if (entry.item.type === 'income') {
+          state.balance += entry.item.amount;
+          state.income += entry.item.amount;
+        } else {
+          state.balance = Math.max(0, state.balance - entry.item.amount);
+        }
       }
       if (entry.type === 'habit') state.habits.push(entry.item);
       if (entry.type === 'note') state.notes.unshift(entry.item);
@@ -3092,7 +3563,7 @@
       });
       state.transactions.forEach(e => {
         if (!q || e.title.toLowerCase().includes(q) || e.category.toLowerCase().includes(q)) {
-          results.push({ type: 'expense', label: 'Expense', title: e.title, sub: `${state.profile.currency || '₹'}${e.amount} • ${e.category}`, item: e });
+          results.push({ type: 'expense', label: e.type === 'income' ? 'Income' : 'Expense', title: e.title, sub: `${state.profile.currency || '₹'}${e.amount} • ${e.category}`, item: e });
         }
       });
 
@@ -3117,7 +3588,6 @@
       const modal = document.getElementById('form-modal');
       modal.classList.remove('hidden');
       const box = document.getElementById('form-modal-content');
-      const cur = state.profile.currency || '₹';
 
       if (type === 'task') {
         const currentFolder = detectTaskFolder(item);
@@ -3148,17 +3618,15 @@
               <input id="edit-folder" type="hidden" value="${currentFolder}" />
             </div>
 
-            <!-- Calling Number Inside Task -->
             <div>
               <label class="text-[10px] text-[#849A8E] block mb-1">Calling Number (adds direct Call button)</label>
               <input id="edit-phone" type="tel" value="${item.phone || ''}" placeholder="e.g., +91 98765 43210" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:border-[#2AD87F]" />
             </div>
 
-            <!-- Multi-Step Checklist Inside Task -->
             <div>
               <label class="text-[10px] text-[#849A8E] block mb-1">Steps Inside Task</label>
               <div id="edit-steps-list" class="space-y-1.5 mb-2">
-                ${existingSteps.map((s, idx) => `
+                ${existingSteps.map(s => `
                   <div class="flex items-center gap-1.5">
                     <input type="text" data-step-done="${s.done ? '1' : '0'}" value="${s.text.replace(/"/g, '&quot;')}" class="edit-step-input flex-1 rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-xs text-white" />
                     <button type="button" onclick="this.parentElement.remove()" class="px-2 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 text-xs">✕</button>
@@ -3628,7 +4096,6 @@
       renderScreen();
     }
 
-    // Delete item -> move to Trash + show 6-second Undo toast
     let lastDeletedEntry = null;
     let undoToastTimer = null;
 
@@ -3694,7 +4161,6 @@
       lastDeletedEntry = null;
     }
 
-    // Per-section & master reset confirmation modal
     function confirmSectionReset(section) {
       const labels = {
         finance: 'Reset Finance (Balance, Income & Transactions) to ₹0?',
@@ -3763,7 +4229,6 @@
       showToast('Sample demo data loaded');
     }
 
-    // Edit Starting Balance & Monthly Income in Finance
     function openBudgetEditModal() {
       openBackdrop();
       const modal = document.getElementById('form-modal');
@@ -3818,6 +4283,14 @@
       document.getElementById('sheet-content').innerHTML = `
         <div class="text-xs font-semibold text-white/90 mb-3 text-center">Quick Create</div>
         <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="state.aiTab='Day Planner'; navigate('ai')" class="p-3 rounded-2xl bg-[#2AD87F]/15 border border-[#2AD87F]/35 hover:bg-[#2AD87F]/20 flex items-center gap-2.5 text-left">
+            <span class="w-8 h-8 rounded-xl bg-[#2AD87F] text-[#05120B] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4.3 10.7l5.8-1.9L12 3z"/></svg></span>
+            <div><div class="text-xs font-bold text-white">AI Day Plan</div><div class="text-[10px] text-emerald-200/80">Auto schedule</div></div>
+          </button>
+          <button onclick="state.aiTab='Budget Planner'; navigate('ai')" class="p-3 rounded-2xl bg-[#2AD87F]/15 border border-[#2AD87F]/35 hover:bg-[#2AD87F]/20 flex items-center gap-2.5 text-left">
+            <span class="w-8 h-8 rounded-xl bg-[#2AD87F] text-[#05120B] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M16 13h2"/></svg></span>
+            <div><div class="text-xs font-bold text-white">AI Budget</div><div class="text-[10px] text-emerald-200/80">Smart limits</div></div>
+          </button>
           <button onclick="openFormModal('income')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
             <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-[#2AD87F] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
             <div><div class="text-xs font-semibold text-white">Income</div><div class="text-[10px] text-[#849A8E]">Add earnings</div></div>
@@ -3845,6 +4318,53 @@
           <button onclick="openFormModal('debtCredit')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left col-span-2">
             <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
             <div><div class="text-xs font-semibold text-white">Debt / Credit / Upcoming Expense</div><div class="text-[10px] text-[#849A8E]">Track borrowed, lent &amp; future bills</div></div>
+          </button>
+        </div>
+      `;
+    }
+
+    function openMoreMenu() {
+      openBackdrop();
+      const sheet = document.getElementById('quick-add-sheet');
+      sheet.classList.remove('hidden');
+      document.getElementById('sheet-content').innerHTML = `
+        <div class="text-xs font-semibold text-white/90 mb-3 text-center">Explore AURA</div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="navigate('ai')" class="p-3 rounded-2xl bg-[#2AD87F]/15 border border-[#2AD87F]/30 hover:bg-[#2AD87F]/20 flex items-center gap-2.5 text-left col-span-2">
+            <span class="w-8 h-8 rounded-xl bg-[#2AD87F] text-[#05120B] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4.3 10.7l5.8-1.9L12 3z"/></svg></span>
+            <div><div class="text-xs font-bold text-white">AURA AI &amp; Notion Workspace</div><div class="text-[10px] text-emerald-200/80">Free Day Planner, Budget Planner &amp; Notion Blocks</div></div>
+          </button>
+          <button onclick="navigate('habits')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
+            <span class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12a8 8 0 0114.93-4M20 12a8 8 0 01-14.93 4" stroke-linecap="round"/><path d="M19 4v4h-4M5 20v-4h4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><div class="text-xs font-semibold text-white">Habits</div><div class="text-[10px] text-[#849A8E]">Daily streaks</div></div>
+          </button>
+          <button onclick="navigate('notes')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
+            <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V4zm4 7h6v1.5H9V11zm0 3.5h4V16H9v-1.5z"/></svg></span>
+            <div><div class="text-xs font-semibold text-white">Notes</div><div class="text-[10px] text-[#849A8E]">Ideas &amp; journal</div></div>
+          </button>
+          <button onclick="navigate('goals')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
+            <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-[#2AD87F] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
+            <div><div class="text-xs font-semibold text-white">Goals</div><div class="text-[10px] text-[#849A8E]">Savings targets</div></div>
+          </button>
+          <button onclick="navigate('focus')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
+            <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg></span>
+            <div><div class="text-xs font-semibold text-white">Focus Timer</div><div class="text-[10px] text-[#849A8E]">15/25/45m</div></div>
+          </button>
+          <button onclick="navigate('insights')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
+            <span class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></span>
+            <div><div class="text-xs font-semibold text-white">Insights</div><div class="text-[10px] text-[#849A8E]">Progress analytics</div></div>
+          </button>
+          <button onclick="navigate('trash')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
+            <span class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></span>
+            <div><div class="text-xs font-semibold text-white">Trash</div><div class="text-[10px] text-[#849A8E]">${(state.trash || []).length} deleted</div></div>
+          </button>
+          <button onclick="openPinSettingsModal()" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
+            <span class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>
+            <div><div class="text-xs font-semibold text-white">PIN Lock</div><div class="text-[10px] text-[#849A8E]">${state.pinCode ? 'Active' : 'Set code'}</div></div>
+          </button>
+          <button onclick="navigate('profile')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
+            <span class="w-8 h-8 rounded-full bg-emerald-500/15 text-[#2AD87F] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0114 0"/></svg></span>
+            <div><div class="text-xs font-semibold text-white">Profile</div><div class="text-[10px] text-[#849A8E]">Settings &amp; goals</div></div>
           </button>
         </div>
       `;
@@ -3949,7 +4469,6 @@
               <input id="task-title" type="text" required placeholder="e.g., Call client or Submit report" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
             </div>
 
-            <!-- Folder / Category Icon Selector -->
             <div>
               <label class="text-[10px] text-[#849A8E] block mb-1">Assign Folder Badge</label>
               <div class="grid grid-cols-5 gap-1.5">
@@ -3967,13 +4486,11 @@
               <input id="task-folder" type="hidden" value="Call" />
             </div>
 
-            <!-- Calling Number Inside Task -->
             <div>
               <label class="text-[10px] text-[#849A8E] block mb-1">Calling Number (adds direct Call button)</label>
               <input id="task-phone" type="tel" placeholder="e.g., +91 98765 43210" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
             </div>
 
-            <!-- Multi-Step Checklist Inside Task -->
             <div>
               <label class="text-[10px] text-[#849A8E] block mb-1">Steps Inside Task</label>
               <div id="add-steps-list" class="space-y-1.5 mb-2">
@@ -3987,7 +4504,6 @@
               </button>
             </div>
 
-            <!-- Quick Date Chips + Calendar Picker -->
             <div>
               <div class="flex items-center justify-between mb-1">
                 <label class="text-[10px] text-[#849A8E]">Assign Date</label>
@@ -4274,7 +4790,6 @@
         </div>
 
         <form onsubmit="saveProfileSettings(event)" class="space-y-4">
-          <!-- Tap-to-Change Avatar -->
           <div class="flex flex-col items-center text-center">
             <label for="prof-photo-file" class="cursor-pointer relative group">
               <div id="live-profile-avatar">${renderAvatar('w-20 h-20')}</div>
@@ -4290,19 +4805,16 @@
             </div>
           </div>
 
-          <!-- Full Name -->
           <div>
             <label class="text-[11px] font-medium text-[#849A8E] block mb-1">Full Name</label>
             <input id="prof-full-name" type="text" required oninput="updateProfileDraft()" value="${draftProfile.fullName || ''}" placeholder="Enter your name" class="w-full rounded-xl bg-[#0C1812] border border-white/10 px-3.5 py-2.5 text-sm text-white focus:border-[#2AD87F]" />
           </div>
 
-          <!-- Bio / Motto -->
           <div>
             <label class="text-[11px] font-medium text-[#849A8E] block mb-1">Bio / Motto</label>
             <input id="prof-motto" type="text" oninput="updateProfileDraft()" value="${draftProfile.motto || ''}" placeholder="Dream Big • Be Consistent" class="w-full rounded-xl bg-[#0C1812] border border-white/10 px-3.5 py-2.5 text-sm text-white focus:border-[#2AD87F]" />
           </div>
 
-          <!-- Save & Cancel -->
           <div class="flex gap-2.5 pt-1">
             <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-white/5 text-xs font-medium text-[#849A8E]">Cancel</button>
             <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold shadow-glow">Save Profile</button>

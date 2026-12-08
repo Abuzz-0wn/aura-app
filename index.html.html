@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070D0A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>AURA — Plan • Focus • Grow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            aura: {
+              bg: '#070D0A',
+              surface: '#111C16',
+              elevated: '#1A2B22',
+              border: '#21362B',
+              emerald: '#28D16C',
+              emeraldDark: '#10B981',
+              sage: '#8FA899',
+              muted: '#5D7366',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #030705;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(40, 209, 108, 0.08) 0%, transparent 50%);
+      color: #F3F8F5;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+    }
+
+    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+    .shadow-glow { box-shadow: 0 0 24px rgba(40, 209, 108, 0.35); }
+    .shadow-glow-sm { box-shadow: 0 0 12px rgba(40, 209, 108, 0.25); }
+    .shadow-phone {
+      box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(40, 209, 108, 0.18);
+    }
+
+    #phone-wrapper {
+      width: 100%;
+      height: 100dvh;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      background: #070D0A;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 16px;
+      }
+      #phone-wrapper {
+        width: min(430px, 94vw);
+        height: min(860px, 94dvh);
+        border-radius: 44px;
+        padding: 10px;
+        background: linear-gradient(180deg, #23362C 0%, #131F19 50%, #1D2E25 100%);
+      }
+      #app-shell {
+        border-radius: 35px;
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .no-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(40, 209, 108, 0.25);
+      border-radius: 999px;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-screen {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { filter: drop-shadow(0 0 12px rgba(40, 209, 108, 0.55)); }
+      50% { filter: drop-shadow(0 0 22px rgba(40, 209, 108, 0.85)); }
+    }
+    .logo-glow {
+      animation: pulseGlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    .theme-light {
+      --bg-main: #F2F7F4;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #E6F0EA;
+      --border-subtle: #CFE0D6;
+      --text-primary: #0D1F16;
+      --text-secondary: #4A6656;
+    }
+    .theme-light .app-shell {
+      background-color: var(--bg-main) !important;
+      color: var(--text-primary) !important;
+    }
+    .theme-light .card-surface {
+      background-color: var(--bg-surface) !important;
+      border-color: var(--border-subtle) !important;
+      color: var(--text-primary) !important;
+      box-shadow: 0 2px 10px rgba(13, 31, 22, 0.05);
+    }
+    .theme-light .card-elevated {
+      background-color: var(--bg-elevated) !important;
+      border-color: var(--border-subtle) !important;
+      color: var(--text-primary) !important;
+    }
+    .theme-light .text-sage {
+      color: var(--text-secondary) !important;
+    }
+    .theme-light .bottom-nav {
+      background-color: rgba(255, 255, 255, 0.96) !important;
+      border-color: var(--border-subtle) !important;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-[#28D16C]/30 selection:text-white">
+
+  <!-- Outer Desktop Presentation Controls -->
+  <div class="hidden xl:flex flex-col fixed left-8 top-1/2 -translate-y-1/2 gap-2.5 z-40 max-w-[215px]">
+    <div class="px-3.5 py-3 rounded-2xl bg-[#0D1712]/90 border border-[#1E3328] backdrop-blur-md">
+      <div class="flex items-center justify-between mb-1.5">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-[#28D16C] animate-pulse"></span>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#28D16C]">Screen Jump</span>
+        </div>
+        <span id="desktop-sync-badge" class="text-[10px] text-[#8FA899]">Local</span>
+      </div>
+      <p class="text-[11px] text-[#8FA899] leading-relaxed mb-3">Preview any screen directly or navigate inside the app UI.</p>
+      <div class="grid grid-cols-2 gap-1.5 text-xs">
+        <button onclick="openSplash()" class="px-2.5 py-1.5 rounded-lg bg-[#15241C] hover:bg-[#1F362A] text-left text-gray-200 transition border border-[#22382C]">1. Splash</button>
+        <button onclick="navigateTo('home')" class="px-2.5 py-1.5 rounded-lg bg-[#15241C] hover:bg-[#1F362A] text-left text-gray-200 transition border border-[#22382C]">2. Home</button>
+        <button onclick="navigateTo('finance')" class="px-2.5 py-1.5 rounded-lg bg-[#15241C] hover:bg-[#1F362A] text-left text-gray-200 transition border border-[#22382C]">3. Finance</button>
+        <button onclick="navigateTo('tasks')" class="px-2.5 py-1.5 rounded-lg bg-[#15241C] hover:bg-[#1F362A] text-left text-gray-200 transition border border-[#22382C]">4. Tasks</button>
+        <button onclick="navigateTo('habits')" class="px-2.5 py-1.5 rounded-lg bg-[#15241C] hover:bg-[#1F362A] text-left text-gray-200 transition border border-[#22382C]">5. Habits</button>
+        <button onclick="navigateTo('notes')" class="px-2.5 py-1.5 rounded-lg bg-[#15241C] hover:bg-[#1F362A] text-left text-gray-200 transition border border-[#22382C]">6. Notes</button>
+        <button onclick="navigateTo('insights')" class="px-2.5 py-1.5 rounded-lg bg-[#15241C] hover:bg-[#1F362A] text-left text-gray-200 transition border border-[#22382C]">7. Insights</button>
+        <button onclick="navigateTo('profile')" class="px-2.5 py-1.5 rounded-lg bg-[#15241C] hover:bg-[#1F362A] text-left text-gray-200 transition border border-[#22382C]">8. Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Responsive Mobile/Desktop App Frame -->
+  <div id="phone-wrapper" class="shadow-phone transition-all duration-300">
+    <div class="hidden sm:block absolute -left-[3px] top-28 w-[3px] h-8 bg-[#2A3F34] rounded-l"></div>
+    <div class="hidden sm:block absolute -left-[3px] top-40 w-[3px] h-14 bg-[#2A3F34] rounded-l"></div>
+    <div class="hidden sm:block absolute -left-[3px] top-56 w-[3px] h-14 bg-[#2A3F34] rounded-l"></div>
+    <div class="hidden sm:block absolute -right-[3px] top-44 w-[3px] h-20 bg-[#2A3F34] rounded-r"></div>
+
+    <div id="app-shell" class="app-shell relative w-full h-full bg-[#070D0A] overflow-hidden flex flex-col justify-between">
+      <!-- SPLASH SCREEN -->
+      <div id="splash-screen" onclick="enterApp()" class="absolute inset-0 z-50 flex flex-col justify-between cursor-pointer select-none overflow-hidden transition-all duration-500 bg-[#050C08]">
+        <svg class="absolute inset-0 w-full h-full object-cover" viewBox="0 0 400 840" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="moonHalo" cx="50%" cy="46%" r="55%">
+              <stop offset="0%" stop-color="#34D399" stop-opacity="0.38"/>
+              <stop offset="35%" stop-color="#10B981" stop-opacity="0.18"/>
+              <stop offset="70%" stop-color="#06281A" stop-opacity="0.65"/>
+              <stop offset="100%" stop-color="#040907" stop-opacity="0.98"/>
+            </radialGradient>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#040907"/>
+              <stop offset="45%" stop-color="#0B291C"/>
+              <stop offset="68%" stop-color="#144530"/>
+              <stop offset="100%" stop-color="#040A07"/>
+            </linearGradient>
+            <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#164E36" stop-opacity="0.85"/>
+              <stop offset="40%" stop-color="#0B2A1D" stop-opacity="0.95"/>
+              <stop offset="100%" stop-color="#040907" stop-opacity="1"/>
+            </linearGradient>
+            <linearGradient id="shimmerGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="840" fill="url(#skyGrad)"/>
+          <rect width="400" height="840" fill="url(#moonHalo)"/>
+          <g fill="#A7F3D0" opacity="0.55">
+            <circle cx="62" cy="115" r="1.2"/><circle cx="335" cy="95" r="1.4"/><circle cx="290" cy="165" r="1"/>
+            <circle cx="95" cy="215" r="1.1"/><circle cx="348" cy="240" r="1.2"/><circle cx="52" cy="310" r="1.3"/>
+          </g>
+          <circle cx="195" cy="445" r="44" fill="#D1FAE5" opacity="0.16"/>
+          <path d="M206 410 A36 36 0 1 0 225 474 A29 29 0 1 1 206 410 Z" fill="#ECFDF5" opacity="0.88"/>
+          <path d="M0 515 Q85 468 175 505 T340 485 L400 498 L400 545 L0 545 Z" fill="#092217" opacity="0.85"/>
+          <g fill="#061710">
+            <path d="M215 525 L215 495 Q215 462 245 452 Q275 462 275 495 L275 525 Z"/>
+            <rect x="243.5" y="440" width="3" height="14"/><circle cx="245" cy="439" r="2.5"/>
+            <path d="M182 525 L182 504 Q182 486 198 481 Q214 486 214 504 L214 525 Z"/>
+            <path d="M276 525 L276 504 Q276 486 292 481 Q308 486 308 504 L308 525 Z"/>
+            <rect x="168" y="446" width="6" height="82"/><path d="M167 446 Q171 434 175 446 Z"/>
+            <rect x="316" y="442" width="6.5" height="86"/><path d="M315 442 Q319.2 429 323.5 442 Z"/>
+            <rect x="155" y="514" width="210" height="18"/>
+          </g>
+          <rect x="0" y="530" width="400" height="310" fill="url(#waterGrad)"/>
+          <ellipse cx="220" cy="595" rx="75" ry="62" fill="url(#shimmerGrad)" opacity="0.5"/>
+          <g stroke="#6EE7B7" stroke-linecap="round" opacity="0.32">
+            <line x1="175" y1="548" x2="265" y2="548" stroke-width="1.5"/>
+            <line x1="160" y1="562" x2="280" y2="562" stroke-width="2"/>
+            <line x1="185" y1="578" x2="255" y2="578" stroke-width="1.5"/>
+          </g>
+          <path d="M0 535 Q45 545 85 575 L155 582 Q168 588 150 598 L95 612 L135 638 L0 665 Z" fill="#040B08"/>
+          <g fill="#030806" transform="translate(88, 526)">
+            <circle cx="16" cy="8" r="7.5"/>
+            <path d="M6 20 Q16 16 25 22 L30 44 L22 54 L6 54 L2 40 Z"/>
+            <path d="M22 44 L36 52 L32 57 L16 54 Z"/>
+          </g>
+          <g fill="#040B08">
+            <path d="M0 440 Q25 460 32 545 L0 545 Z"/>
+            <path d="M18 455 Q-10 435 -25 452 Q-5 446 18 462 Z"/>
+            <path d="M18 455 Q35 425 62 435 Q38 438 20 460 Z"/>
+            <path d="M400 420 Q372 465 365 560 L400 560 Z"/>
+            <path d="M382 445 Q352 422 330 436 Q356 436 380 452 Z"/>
+          </g>
+        </svg>
+
+        <div class="relative z-10 h-14"></div>
+
+        <div class="relative z-10 flex flex-col items-center px-6 -mt-14 text-center">
+          <div class="relative w-36 h-36 flex items-center justify-center mb-3 float-slow">
+            <svg class="w-36 h-36 logo-glow" viewBox="0 0 140 140" fill="none">
+              <defs>
+                <linearGradient id="auraRing" x1="20" y1="15" x2="120" y2="115" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6EE7B7"/>
+                  <stop offset="55%" stop-color="#28D16C"/>
+                  <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="letterA" x1="42" y1="34" x2="94" y2="102" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#6EE7B7"/>
+                  <stop offset="100%" stop-color="#10B981"/>
+                </linearGradient>
+                <linearGradient id="leafGrad" x1="65" y1="54" x2="108" y2="78" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#A7F3D0"/>
+                  <stop offset="100%" stop-color="#28D16C"/>
+                </linearGradient>
+              </defs>
+              <path d="M24 94 A52 52 0 1 1 118 84" stroke="url(#auraRing)" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M43 102 L67 36 C68.5 32 73.5 32 75 36 L98 102 H86.5 L71 55 L54.5 102 H43 Z" fill="url(#letterA)"/>
+              <path d="M55 78 C68 62 92 55 107 58 C99 74 79 83 55 78 Z" fill="url(#leafGrad)"/>
+              <path d="M58 77 C73 71 89 65 102 60" stroke="#064E3B" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+            </svg>
+          </div>
+          <h1 class="text-[40px] font-light tracking-[0.26em] text-white drop-shadow-md pl-2">AURA</h1>
+          <p class="text-[13px] font-medium tracking-[0.14em] text-[#D1FAE5]/90 mt-1">Plan &nbsp;•&nbsp; Focus &nbsp;•&nbsp; Grow</p>
+        </div>
+
+        <div class="relative z-10 flex flex-col items-center px-8 pb-8 text-center">
+          <p class="font-serif italic text-[17px] leading-snug text-white/95 drop-shadow mb-6">
+            “A better you.<br/>A brighter tomorrow.”
+          </p>
+          <button onclick="enterApp()" class="group flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#10B981]/20 hover:bg-[#28D16C]/30 border border-[#28D16C]/50 backdrop-blur-md text-xs font-semibold tracking-wider uppercase text-[#A7F3D0] transition-all shadow-glow-sm">
+            <span>Enter AURA</span>
+            <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+            </svg>
+          </button>
+          <div class="w-28 h-1 rounded-full bg-[#28D16C]/70 mt-5"></div>
+        </div>
+      </div>
+
+      <!-- MAIN SCROLLABLE CONTENT VIEWPORT -->
+      <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar px-5 pt-3 pb-24"></main>
+
+      <!-- PERSISTENT BOTTOM NAVIGATION BAR -->
+      <nav id="bottom-nav" class="bottom-nav relative z-30 bg-[#0A130F]/95 backdrop-blur-xl border-t border-[#1A2B22] px-3 pt-2 pb-5 sm:pb-4 shrink-0">
+        <div class="flex items-center justify-around relative">
+          <button onclick="navigateTo('home')" data-nav="home" class="nav-item flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-colors text-[#28D16C]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11.47 3.84a.75.75 0 011.06 0l8.69 8.69a.75.75 0 101.06-1.06l-8.689-8.69a2.25 2.25 0 00-3.182 0l-8.69 8.69a.75.75 0 001.061 1.06l8.69-8.69z"/>
+              <path d="M12 5.432l8.159 8.159c.03.03.06.058.091.086v6.198c0 1.035-.84 1.875-1.875 1.875H15a.75.75 0 01-.75-.75v-4.5a.75.75 0 00-.75-.75h-3a.75.75 0 00-.75.75V21a.75.75 0 01-.75.75H5.625a1.875 1.875 0 01-1.875-1.875v-6.198a2.29 2.29 0 00.091-.086L12 5.43z"/>
+            </svg>
+            <span class="text-[10px] font-medium">Home</span>
+          </button>
+
+          <button onclick="navigateTo('finance')" data-nav="finance" class="nav-item flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-colors text-[#7C9486]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a2.25 2.25 0 00-2.25-2.25H15a3 3 0 11-6 0H5.25A2.25 2.25 0 003 12m18 0v6a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 18v-6m18 0V9M3 12V9m18 0a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 9m18 0V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v3"/>
+            </svg>
+            <span class="text-[10px] font-medium">Finance</span>
+          </button>
+
+          <button onclick="toggleQuickAddSheet()" aria-label="Quick Add" class="relative -top-2.5 w-12 h-12 rounded-full bg-gradient-to-tr from-[#10B981] to-[#34D399] text-[#04140B] flex items-center justify-center shadow-glow hover:scale-105 active:scale-95 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+            </svg>
+          </button>
+
+          <button onclick="navigateTo('tasks')" data-nav="tasks" class="nav-item flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-colors text-[#7C9486]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span class="text-[10px] font-medium">Tasks</span>
+          </button>
+
+          <button onclick="navigateTo('more')" data-nav="more" class="nav-item flex flex-col items-center gap-1 py-1 px-3 rounded-xl transition-colors text-[#7C9486]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+            </svg>
+            <span class="text-[10px] font-medium">More</span>
+          </button>
+        </div>
+        <div class="w-28 h-1 rounded-full bg-white/20 mx-auto mt-2"></div>
+      </nav>
+
+      <!-- MODALS & SHEETS -->
+      <div id="modal-backdrop" onclick="closeAllModals()" class="hidden absolute inset-0 z-40 bg-black/70 backdrop-blur-sm transition-opacity"></div>
+
+      <div id="quick-add-sheet" class="hidden absolute bottom-20 left-4 right-4 z-50 bg-[#111C16] border border-[#243B2E] rounded-3xl p-4 shadow-2xl animate-screen">
+        <div class="flex items-center justify-between mb-3 px-1">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#28D16C]">Quick Create</span>
+          <button onclick="closeAllModals()" class="text-xs text-[#8FA899] hover:text-white">Close</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="openCreateModal('expense')" class="flex items-center gap-3 p-3 rounded-2xl bg-[#18281F] hover:bg-[#203529] border border-[#253D30] text-left transition">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-[#28D16C] flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-white">Add Expense</div>
+              <div class="text-[10px] text-[#8FA899]">Log spending</div>
+            </div>
+          </button>
+
+          <button onclick="openCreateModal('task')" class="flex items-center gap-3 p-3 rounded-2xl bg-[#18281F] hover:bg-[#203529] border border-[#253D30] text-left transition">
+            <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-white">Add Task</div>
+              <div class="text-[10px] text-[#8FA899]">Plan your day</div>
+            </div>
+          </button>
+
+          <button onclick="openCreateModal('habit')" class="flex items-center gap-3 p-3 rounded-2xl bg-[#18281F] hover:bg-[#203529] border border-[#253D30] text-left transition">
+            <div class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-white">Add Habit</div>
+              <div class="text-[10px] text-[#8FA899]">Build routine</div>
+            </div>
+          </button>
+
+          <button onclick="openCreateModal('note')" class="flex items-center gap-3 p-3 rounded-2xl bg-[#18281F] hover:bg-[#203529] border border-[#253D30] text-left transition">
+            <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931z"/></svg>
+            </div>
+            <div>
+              <div class="text-xs font-semibold text-white">Add Note</div>
+              <div class="text-[10px] text-[#8FA899]">Capture idea</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div id="form-modal" class="hidden absolute inset-x-4 top-1/2 -translate-y-1/2 z-50 bg-[#111C16] border border-[#274032] rounded-3xl p-5 shadow-2xl animate-screen max-h-[85%] overflow-y-auto no-scrollbar"></div>
+
+      <div id="toast" class="pointer-events-none opacity-0 transition-all duration-300 absolute top-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#16291F] border border-[#28D16C]/50 text-xs font-medium text-[#A7F3D0] shadow-lg whitespace-nowrap">
+        Saved!
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. DEFAULT STATE & PERSISTENCE ENGINE
+    // ==========================================
+    const STORAGE_KEY = 'aura_superapp_state_v1';
+    const CLOUD_CONFIG_KEY = 'aura_cloud_config_v1';
+
+    const defaultState = {
+      currentScreen: 'home',
+      darkMode: true,
+      financeTab: 'overview',
+      taskFilter: 'today',
+      taskSearchOpen: false,
+      taskSearchQuery: '',
+      habitFilter: 'all',
+      noteFilter: 'all',
+      noteSearchOpen: false,
+      noteSearchQuery: '',
+      insightsRange: '30D',
+
+      balance: 2450,
+      monthlyIncome: 15000,
+      transactions: [
+        { id: 1, title: 'Lunch', category: 'Food', amount: 120, time: 'Today • 1:12 PM', icon: 'utensils', color: 'amber' },
+        { id: 2, title: 'Bus Travel', category: 'Travel', amount: 40, time: 'Today • 8:30 AM', icon: 'bus', color: 'sky' },
+        { id: 3, title: 'Electricity & Wi-Fi', category: 'Bills', amount: 1000, time: 'Yesterday • 6:15 PM', icon: 'bolt', color: 'emerald' },
+        { id: 4, title: 'Groceries & Fruits', category: 'Food', amount: 680, time: 'Dec 5 • 5:40 PM', icon: 'utensils', color: 'amber' },
+        { id: 5, title: 'Books & Stationery', category: 'Others', amount: 450, time: 'Dec 3 • 2:10 PM', icon: 'bag', color: 'purple' }
+      ],
+      categoryBase: { Food: 2330, Travel: 1210, Bills: 0, Others: 600 },
+      budgets: [
+        { category: 'Food', limit: 3500, color: '#F59E0B' },
+        { category: 'Travel', limit: 2000, color: '#38BDF8' },
+        { category: 'Bills', limit: 1500, color: '#28D16C' },
+        { category: 'Others', limit: 1800, color: '#A855F7' }
+      ],
+      tasks: [
+        { id: 1, title: 'Exercise for 15 min', time: '08:00 AM', completed: true, bucket: 'today', priority: 'none' },
+        { id: 2, title: 'Read 20 pages', time: '10:00 AM', completed: false, bucket: 'today', priority: 'star' },
+        { id: 3, title: 'Finish project draft', time: '01:00 PM', completed: false, bucket: 'today', priority: 'urgent' },
+        { id: 4, title: 'Drink 2L water', time: '04:30 PM', completed: true, bucket: 'today', priority: 'none' },
+        { id: 5, title: 'Plan next week', time: '07:00 PM', completed: false, bucket: 'today', priority: 'none' },
+        { id: 6, title: 'Review monthly savings goal', time: 'Tomorrow • 09:30 AM', completed: false, bucket: 'upcoming', priority: 'star' },
+        { id: 7, title: 'Prototype Malayalam toy audio module', time: 'Thu • 11:00 AM', completed: false, bucket: 'upcoming', priority: 'urgent' }
+      ],
+      habits: [
+        { id: 1, title: 'Exercise 15 min', streakDays: 7, targetDays: 7, completedToday: true, icon: 'dumbbell', color: 'sky', consistency: 92 },
+        { id: 2, title: 'Read Book', streakDays: 5, targetDays: 7, completedToday: false, icon: 'book', color: 'blue', consistency: 78 },
+        { id: 3, title: 'Drink 2L Water', streakDays: 7, targetDays: 7, completedToday: true, icon: 'droplet', color: 'cyan', consistency: 89 },
+        { id: 4, title: 'Meditate', streakDays: 3, targetDays: 7, completedToday: true, icon: 'lotus', color: 'amber', consistency: 68 }
+      ],
+      notes: [
+        { id: 1, title: 'Business Ideas', preview: 'Create a Malayalam learning toy for kids with interactive voice pronunciation & stories.', category: 'ideas', date: 'Today • 4:20 PM', icon: 'bulb' },
+        { id: 2, title: 'Study Notes', preview: 'Islamic theology & AI — key points to explore around ethics, intention, and knowledge.', category: 'ideas', date: 'Yesterday', icon: 'book' },
+        { id: 3, title: 'Personal', preview: "Be consistent. That's the key. Small steps every single morning compound into big changes.", category: 'journal', date: 'Nov 30', icon: 'pencil' }
+      ],
+      insightsData: {
+        '7D': { score: '79%', delta: '+6%', tasksDone: 21, streak: '7 days', notesAdded: 6, points: [55, 62, 60, 71, 68, 76, 79] },
+        '30D': { score: '82%', delta: '+12%', tasksDone: 78, streak: '7 days', notesAdded: 24, points: [42, 54, 52, 68, 63, 78, 82] },
+        '3M': { score: '86%', delta: '+18%', tasksDone: 214, streak: '14 days', notesAdded: 58, points: [38, 49, 58, 64, 72, 81, 86] },
+        '1Y': { score: '91%', delta: '+27%', tasksDone: 840, streak: '21 days', notesAdded: 192, points: [30, 44, 53, 66, 75, 84, 91] }
+      }
+    };
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(defaultState), ...parsed };
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function getCloudConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(CLOUD_CONFIG_KEY)) || { url: '', key: '', syncId: 'aboobacker-main' };
+      } catch (e) {
+        return { url: '', key: '', syncId: 'aboobacker-main' };
+      }
+    }
+
+    let appState = loadLocalState();
+    let cloudStatus = getCloudConfig().url ? 'Cloud Ready' : 'Local Storage';
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Local storage write failed', e);
+      }
+      pushToSupabaseSilently();
+    }
+
+    // Optional Supabase Backend Sync (REST API - zero external SDK required)
+    async function pushToSupabaseSilently() {
+      const cfg = getCloudConfig();
+      if (!cfg.url || !cfg.key || !cfg.syncId) return;
+      try {
+        updateSyncBadge('Syncing...');
+        const cleanUrl = cfg.url.replace(/\/$/, '');
+        const res = await fetch(`${cleanUrl}/rest/v1/aura_user_state`, {
+          method: 'POST',
+          headers: {
+            'apikey': cfg.key,
+            'Authorization': `Bearer ${cfg.key}`,
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates'
+          },
+          body: JSON.stringify({
+            user_id: cfg.syncId,
+            state_json: appState,
+            updated_at: new Date().toISOString()
+          })
+        });
+        if (res.ok) {
+          cloudStatus = 'Cloud Synced';
+          updateSyncBadge('Cloud Synced');
+        } else {
+          cloudStatus = 'Sync Error';
+          updateSyncBadge('Sync Error');
+        }
+      } catch (err) {
+        cloudStatus = 'Offline (Local)';
+        updateSyncBadge('Offline');
+      }
+    }
+
+    async function pullFromSupabase() {
+      const cfg = getCloudConfig();
+      if (!cfg.url || !cfg.key || !cfg.syncId) return false;
+      try {
+        const cleanUrl = cfg.url.replace(/\/$/, '');
+        const res = await fetch(`${cleanUrl}/rest/v1/aura_user_state?user_id=eq.${encodeURIComponent(cfg.syncId)}&select=state_json`, {
+          headers: {
+            'apikey': cfg.key,
+            'Authorization': `Bearer ${cfg.key}`
+          }
+        });
+        if (!res.ok) return false;
+        const rows = await res.json();
+        if (rows && rows.length > 0 && rows[0].state_json) {
+          appState = { ...structuredClone(defaultState), ...rows[0].state_json };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          applyThemeClass();
+          renderCurrentScreen();
+          cloudStatus = 'Cloud Synced';
+          updateSyncBadge('Cloud Synced');
+          return true;
+        }
+        return false;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function updateSyncBadge(text) {
+      const el = document.getElementById('desktop-sync-badge');
+      if (el) el.textContent = text;
+    }
+
+    // ==========================================
+    // 2. COMPUTED HELPERS & SVG ICONS
+    // ==========================================
+    function getExpenseTotals() {
+      const totals = {
+        Food: appState.categoryBase.Food,
+        Travel: appState.categoryBase.Travel,
+        Bills: appState.categoryBase.Bills,
+        Others: appState.categoryBase.Others
+      };
+      appState.transactions.forEach(t => {
+        if (totals[t.category] !== undefined) {
+          totals[t.category] += Number(t.amount);
+        } else {
+          totals.Others += Number(t.amount);
+        }
+      });
+      const totalSpending = Object.values(totals).reduce((a, b) => a + b, 0);
+      const savings = Math.max(0, appState.monthlyIncome - totalSpending);
+      return { totals, totalSpending, savings };
+    }
+
+    function getHabitCompletionPct() {
+      if (!appState.habits.length) return 0;
+      const done = appState.habits.filter(h => h.completedToday).length;
+      return Math.round((done / appState.habits.length) * 100);
+    }
+
+    function getAvatarSVG(sizeClass = "w-10 h-10") {
+      return `
+        <div class="${sizeClass} rounded-full overflow-hidden border-2 border-[#28D16C]/70 bg-gradient-to-b from-[#1F3A2C] to-[#0D1A13] flex items-center justify-center shrink-0 shadow-glow-sm">
+          <svg viewBox="0 0 80 80" class="w-full h-full">
+            <defs>
+              <linearGradient id="bgAv" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#223E30"/>
+                <stop offset="100%" stop-color="#0E1C15"/>
+              </linearGradient>
+            </defs>
+            <rect width="80" height="80" fill="url(#bgAv)"/>
+            <path d="M14 80 C16 60 28 54 40 54 C52 54 64 60 66 80 Z" fill="#131B17"/>
+            <path d="M32 54 L40 67 L48 54 Z" fill="#E5EFE9"/>
+            <rect x="34" y="44" width="12" height="13" rx="5" fill="#C99674"/>
+            <path d="M27 31 C27 19 53 19 53 31 C53 43 47 49 40 49 C33 49 27 43 27 31 Z" fill="#D6A27E"/>
+            <path d="M26 30 C25 16 36 12 46 14 C54 16 55 24 53 31 C51 23 45 21 37 22 C31 23 28 26 26 30 Z" fill="#151917"/>
+            <path d="M27 34 C28 44 33 49 40 49 C47 49 52 44 53 34 C51 40 46 43 40 43 C34 43 29 40 27 34 Z" fill="#1A1F1D" opacity="0.88"/>
+            <circle cx="35" cy="31" r="1.6" fill="#161A18"/>
+            <circle cx="45" cy="31" r="1.6" fill="#161A18"/>
+            <path d="M36 39 Q40 41.5 44 39" stroke="#8C583A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0', '-translate-y-1');
+      el.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100', 'translate-y-0');
+        el.classList.add('opacity-0', '-translate-y-1');
+      }, 2200);
+    }
+
+    // ==========================================
+    // 3. NAVIGATION & SPLASH TRANSITIONS
+    // ==========================================
+    function enterApp() {
+      const splash = document.getElementById('splash-screen');
+      splash.style.opacity = '0';
+      splash.style.transform = 'scale(1.04)';
+      splash.style.pointerEvents = 'none';
+      setTimeout(() => {
+        splash.classList.add('hidden');
+      }, 450);
+    }
+
+    function openSplash() {
+      const splash = document.getElementById('splash-screen');
+      splash.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        splash.style.opacity = '1';
+        splash.style.transform = 'scale(1)';
+        splash.style.pointerEvents = 'auto';
+      });
+    }
+
+    function navigateTo(screen) {
+      closeAllModals();
+      appState.currentScreen = screen;
+      persistState();
+      updateBottomNavHighlight();
+      renderCurrentScreen();
+      document.getElementById('main-content').scrollTop = 0;
+    }
+
+    function updateBottomNavHighlight() {
+      const activeTab = ['habits', 'notes', 'insights', 'profile', 'more'].includes(appState.currentScreen)
+        ? 'more'
+        : appState.currentScreen;
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const key = btn.getAttribute('data-nav');
+        if (key === activeTab) {
+          btn.classList.remove('text-[#7C9486]');
+          btn.classList.add('text-[#28D16C]');
+        } else {
+          btn.classList.remove('text-[#28D16C]');
+          btn.classList.add('text-[#7C9486]');
+        }
+      });
+    }
+
+    // ==========================================
+    // 4. SCREEN RENDERERS
+    // ==========================================
+    function renderCurrentScreen() {
+      const container = document.getElementById('main-content');
+      switch (appState.currentScreen) {
+        case 'home': container.innerHTML = renderHomeScreen(); break;
+        case 'finance': container.innerHTML = renderFinanceScreen(); break;
+        case 'tasks': container.innerHTML = renderTasksScreen(); break;
+        case 'habits': container.innerHTML = renderHabitsScreen(); break;
+        case 'notes': container.innerHTML = renderNotesScreen(); break;
+        case 'insights': container.innerHTML = renderInsightsScreen(); break;
+        case 'profile': container.innerHTML = renderProfileScreen(); break;
+        case 'more': container.innerHTML = renderMoreHubScreen(); break;
+      }
+    }
+
+    function renderHomeScreen() {
+      const completedTasksCount = appState.tasks.filter(t => t.completed).length;
+      const totalTasksCount = appState.tasks.length;
+      const focusTask = appState.tasks[0];
+
+      return `
+        <div class="animate-screen space-y-4 pb-3">
+          <div class="flex items-center justify-between pt-1">
+            <div>
+              <p class="text-[12px] text-sage text-[#8FA899]">Assalamu Alaikum,</p>
+              <h1 class="text-[20px] font-bold tracking-tight flex items-center gap-1.5">
+                <span>Aboobacker</span>
+                <span class="text-lg">👋</span>
+              </h1>
+            </div>
+            <button onclick="navigateTo('profile')" title="View Profile" class="hover:scale-105 transition-transform">
+              ${getAvatarSVG('w-10 h-10')}
+            </button>
+          </div>
+
+          <div onclick="navigateTo('finance')" class="card-surface relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#12261B] via-[#0F1E16] to-[#0B1510] border border-[#233E30] p-4 cursor-pointer group">
+            <div class="flex items-start justify-between relative z-10">
+              <div>
+                <p class="text-[12px] font-medium text-[#A3BDB0]">Today's Balance</p>
+                <div class="flex items-baseline gap-2.5 mt-1">
+                  <span class="text-[28px] font-bold tracking-tight text-white">₹${appState.balance.toLocaleString('en-IN')}</span>
+                  <span class="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#28D16C]">↑ +12%</span>
+                </div>
+              </div>
+              <div class="w-9 h-9 rounded-xl bg-[#28D16C] text-[#05180D] flex items-center justify-center shadow-glow-sm group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M2.273 5.625A4.483 4.483 0 015.25 4.5h13.5c1.141 0 2.183.425 2.977 1.125A3 3 0 0018.75 3H5.25a3 3 0 00-2.977 2.625zM2.273 8.625A4.483 4.483 0 015.25 7.5h13.5c1.141 0 2.183.425 2.977 1.125A3 3 0 0018.75 6H5.25a3 3 0 00-2.977 2.625zM5.25 9a3 3 0 00-3 3v6a3 3 0 003 3h13.5a3 3 0 003-3v-6a3 3 0 00-3-3H15a.75.75 0 00-.75.75 2.25 2.25 0 01-4.5 0A.75.75 0 009 9H5.25z"/>
+                </svg>
+              </div>
+            </div>
+            <div class="mt-2 -mx-4 -mb-4 h-14 relative">
+              <svg viewBox="0 0 320 60" preserveAspectRatio="none" class="w-full h-full">
+                <defs>
+                  <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#28D16C" stop-opacity="0.38"/>
+                    <stop offset="100%" stop-color="#28D16C" stop-opacity="0.0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 52 C35 50, 55 44, 90 46 C125 48, 145 35, 175 37 C205 39, 225 24, 255 26 C280 28, 298 11, 320 9 L320 60 L0 60 Z" fill="url(#sparkFill)"/>
+                <path d="M0 52 C35 50, 55 44, 90 46 C125 48, 145 35, 175 37 C205 39, 225 24, 255 26 C280 28, 298 11, 320 9" fill="none" stroke="#28D16C" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5">
+            <button onclick="navigateTo('tasks')" class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] hover:border-[#28D16C]/50 p-3 flex flex-col items-center text-center transition">
+              <div class="w-7 h-7 rounded-full bg-[#28D16C]/15 text-[#28D16C] flex items-center justify-center mb-1.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <div class="text-[14px] font-bold">${completedTasksCount}/${totalTasksCount}</div>
+              <div class="text-[10px] text-sage text-[#8FA899]">Tasks</div>
+            </button>
+
+            <button onclick="navigateTo('habits')" class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] hover:border-amber-400/50 p-3 flex flex-col items-center text-center transition">
+              <div class="w-7 h-7 rounded-full bg-orange-500/15 text-orange-400 flex items-center justify-center mb-1.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177A7.547 7.547 0 016.648 6.61a.75.75 0 00-1.152-.082A9 9 0 1015.68 4.534a7.46 7.46 0 01-2.717-2.248zM15.75 14.25a3.75 3.75 0 11-7.313-1.172c.628.465 1.35.81 2.133 1a5.99 5.99 0 011.925-3.545 3.75 3.75 0 013.255 3.717z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <div class="text-[14px] font-bold">7</div>
+              <div class="text-[10px] text-sage text-[#8FA899]">Day Streak</div>
+            </button>
+
+            <button onclick="navigateTo('insights')" class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] hover:border-sky-400/50 p-3 flex flex-col items-center text-center transition">
+              <div class="w-7 h-7 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center mb-1.5">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.75 12.75a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM7.5 15.75a.75.75 0 100-1.5.75.75 0 000 1.5zM8.25 17.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM9.75 15.75a.75.75 0 100-1.5.75.75 0 000 1.5zM10.5 17.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM12 15.75a.75.75 0 100-1.5.75.75 0 000 1.5zM12.75 17.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM14.25 15.75a.75.75 0 100-1.5.75.75 0 000 1.5zM15 17.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM16.5 15.75a.75.75 0 100-1.5.75.75 0 000 1.5zM15 12.75a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM16.5 13.5a.75.75 0 100-1.5.75.75 0 000 1.5z"/>
+                  <path fill-rule="evenodd" d="M6.75 2.25A.75.75 0 017.5 3v1.5h9V3A.75.75 0 0118 3v1.5h.75a3 3 0 013 3v11.25a3 3 0 01-3 3H5.25a3 3 0 01-3-3V7.5a3 3 0 013-3H6V3a.75.75 0 01.75-.75zm13.5 9a1.5 1.5 0 00-1.5-1.5H5.25a1.5 1.5 0 00-1.5 1.5v7.5a1.5 1.5 0 001.5 1.5h13.5a1.5 1.5 0 001.5-1.5v-7.5z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <div class="text-[14px] font-bold">2</div>
+              <div class="text-[10px] text-sage text-[#8FA899]">This Week</div>
+            </button>
+          </div>
+
+          <div onclick="navigateTo('habits')" class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#122D1E] via-[#274B27] to-[#466B2C] border border-[#346134] px-4 py-3.5 flex items-center justify-between cursor-pointer group">
+            <div class="relative z-10">
+              <p class="text-[13px] font-semibold text-white leading-snug">
+                <span class="text-[#86EFAC] font-serif text-base mr-0.5">“</span>Small steps...<br/>
+                <span class="pl-2">Big changes!</span>
+              </p>
+            </div>
+            <div class="flex items-center gap-2 relative z-10">
+              <svg class="w-16 h-12" viewBox="0 0 80 56" fill="none">
+                <ellipse cx="42" cy="52" rx="28" ry="6" fill="#2A1D12"/>
+                <path d="M42 50 C42 38, 41 28, 42 18" stroke="#4ADE80" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M42 26 C32 14, 16 15, 14 24 C22 29, 34 29, 42 26 Z" fill="#22C55E"/>
+                <path d="M42 22 C52 10, 68 11, 70 20 C62 26, 50 26, 42 22 Z" fill="#86EFAC"/>
+              </svg>
+              <svg class="w-4 h-4 text-white/80 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+              </svg>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2.5">
+              <h2 class="text-[14px] font-semibold">Quick Access</h2>
+              <button onclick="navigateTo('more')" class="text-[11px] font-medium text-[#28D16C] hover:underline flex items-center gap-0.5">
+                See All <span>→</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-4 gap-2">
+              <button onclick="openCreateModal('expense')" class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] hover:border-[#28D16C]/50 py-3 px-1.5 flex flex-col items-center text-center transition group">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-[#28D16C] flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M2.273 5.625A4.483 4.483 0 015.25 4.5h13.5c1.141 0 2.183.425 2.977 1.125A3 3 0 0018.75 3H5.25a3 3 0 00-2.977 2.625zM2.273 8.625A4.483 4.483 0 015.25 7.5h13.5c1.141 0 2.183.425 2.977 1.125A3 3 0 0018.75 6H5.25a3 3 0 00-2.977 2.625zM5.25 9a3 3 0 00-3 3v6a3 3 0 003 3h13.5a3 3 0 003-3v-6a3 3 0 00-3-3H15a.75.75 0 00-.75.75 2.25 2.25 0 01-4.5 0A.75.75 0 009 9H5.25z"/>
+                  </svg>
+                </div>
+                <span class="text-[10px] font-medium leading-tight">Add<br/>Expense</span>
+              </button>
+
+              <button onclick="openCreateModal('task')" class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] hover:border-sky-400/50 py-3 px-1.5 flex flex-col items-center text-center transition group">
+                <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/>
+                  </svg>
+                </div>
+                <span class="text-[10px] font-medium leading-tight">Add<br/>Task</span>
+              </button>
+
+              <button onclick="openCreateModal('habit')" class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] hover:border-purple-400/50 py-3 px-1.5 flex flex-col items-center text-center transition group">
+                <div class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/>
+                  </svg>
+                </div>
+                <span class="text-[10px] font-medium leading-tight">Add<br/>Habit</span>
+              </button>
+
+              <button onclick="openCreateModal('note')" class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] hover:border-amber-400/50 py-3 px-1.5 flex flex-col items-center text-center transition group">
+                <div class="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-1.5 group-hover:scale-105 transition-transform">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21.731 2.269a2.625 2.625 0 00-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 000-3.712zM19.513 8.199l-3.712-3.712-8.4 8.4a5.25 5.25 0 00-1.32 2.214l-.8 2.685a.75.75 0 00.933.933l2.685-.8a5.25 5.25 0 002.214-1.32l8.4-8.4z"/>
+                    <path d="M5.25 5.25a3 3 0 00-3 3v10.5a3 3 0 003 3h10.5a3 3 0 003-3V13.5a.75.75 0 00-1.5 0v5.25a1.5 1.5 0 01-1.5 1.5H5.25a1.5 1.5 0 01-1.5-1.5V8.25a1.5 1.5 0 011.5-1.5h5.25a.75.75 0 000-1.5H5.25z"/>
+                  </svg>
+                </div>
+                <span class="text-[10px] font-medium leading-tight">Add<br/>Note</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <h2 class="text-[14px] font-semibold mb-2">Today's Focus</h2>
+            ${focusTask ? `
+              <div class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] px-3.5 py-3 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <button onclick="toggleTask(${focusTask.id})" class="w-5 h-5 rounded-full flex items-center justify-center transition ${focusTask.completed ? 'bg-[#28D16C] text-[#05180D]' : 'border-2 border-[#4B6356]'}">
+                    ${focusTask.completed ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>` : ''}
+                  </button>
+                  <span onclick="toggleTask(${focusTask.id})" class="text-[13px] cursor-pointer ${focusTask.completed ? 'line-through text-sage text-[#8FA899]' : 'font-medium'}">${focusTask.title}</span>
+                </div>
+                <button onclick="navigateTo('tasks')" class="text-[#8FA899] hover:text-white p-1">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFinanceScreen() {
+      const { totals, totalSpending, savings } = getExpenseTotals();
+      const cats = [
+        { name: 'Food', amount: totals.Food, color: '#F59E0B' },
+        { name: 'Travel', amount: totals.Travel, color: '#38BDF8' },
+        { name: 'Bills', amount: totals.Bills, color: '#28D16C' },
+        { name: 'Others', amount: totals.Others, color: '#A855F7' }
+      ];
+
+      const C = 226.2;
+      let cumulativeOffset = 0;
+      const donutSegments = cats.map(c => {
+        const pct = totalSpending > 0 ? c.amount / totalSpending : 0.25;
+        const dash = pct * C;
+        const seg = `<circle cx="50" cy="50" r="36" fill="transparent" stroke="${c.color}" stroke-width="11" stroke-dasharray="${dash.toFixed(1)} ${C}" stroke-dashoffset="${(-cumulativeOffset).toFixed(1)}" />`;
+        cumulativeOffset += dash;
+        return seg;
+      }).join('');
+
+      const bars = [26, 36, 40, 46, 52, 62, 74, 88];
+
+      return `
+        <div class="animate-screen space-y-4 pb-3">
+          <div class="flex items-center justify-between pt-1">
+            <button onclick="navigateTo('home')" class="p-1.5 -ml-1.5 rounded-xl hover:bg-white/5 text-white/90">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+            </button>
+            <h1 class="text-[17px] font-bold">Finance</h1>
+            <button onclick="navigateTo('insights')" class="p-1.5 rounded-xl hover:bg-white/5 text-[#28D16C]" title="Analytics">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="4" y="13" width="3.2" height="7" rx="1"/>
+                <rect x="10.4" y="9" width="3.2" height="11" rx="1"/>
+                <rect x="16.8" y="5" width="3.2" height="15" rx="1"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            ${['overview', 'transactions', 'budgets'].map(tab => `
+              <button onclick="setFinanceTab('${tab}')" class="py-2 px-3 rounded-full text-[12px] font-semibold capitalize transition ${appState.financeTab === tab ? 'bg-[#28D16C] text-[#05180D] shadow-glow-sm' : 'card-surface bg-[#111C16] text-sage text-[#8FA899] border border-[#1E3127]'}">
+                ${tab}
+              </button>
+            `).join('')}
+          </div>
+
+          ${appState.financeTab === 'overview' ? `
+            <div class="card-surface rounded-3xl bg-[#111C16] border border-[#1E3127] p-4">
+              <p class="text-[12px] text-sage text-[#8FA899]">This Month Spending</p>
+              <div class="flex items-baseline gap-2.5 mt-1">
+                <span class="text-[28px] font-bold tracking-tight">₹${totalSpending.toLocaleString('en-IN')}</span>
+                <span class="text-[12px] font-semibold text-[#28D16C]">↓ 8%</span>
+              </div>
+
+              <div class="flex items-end justify-between gap-2 h-20 mt-4 px-1">
+                ${bars.map((h, i) => `
+                  <div class="flex-1 flex flex-col items-center h-full justify-end">
+                    <div style="height: ${h}%" class="w-full max-w-[16px] rounded-t-md bg-gradient-to-t from-[#0D7A43] to-[#2EE577] transition-all duration-500"></div>
+                  </div>
+                `).join('')}
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 pt-3.5 mt-3.5 border-t border-[#1E3127]">
+                <div class="flex items-start gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#28D16C] mt-1 shrink-0"></span>
+                  <div>
+                    <p class="text-[11px] text-sage text-[#8FA899]">Income</p>
+                    <p class="text-[14px] font-bold">₹${appState.monthlyIncome.toLocaleString('en-IN')}</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-purple-400 mt-1 shrink-0"></span>
+                  <div>
+                    <p class="text-[11px] text-sage text-[#8FA899]">Savings</p>
+                    <p class="text-[14px] font-bold">₹${savings.toLocaleString('en-IN')}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h2 class="text-[14px] font-semibold mb-2">Expenses by Category</h2>
+              <div class="card-surface rounded-3xl bg-[#111C16] border border-[#1E3127] p-4 flex items-center justify-between gap-4">
+                <div class="relative w-28 h-28 shrink-0">
+                  <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">${donutSegments}</svg>
+                  <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="text-[16px] font-bold">62%</span>
+                  </div>
+                </div>
+                <div class="flex-1 space-y-2">
+                  ${cats.map(c => `
+                    <div class="flex items-center justify-between text-[12px]">
+                      <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full" style="background:${c.color}"></span>
+                        <span class="text-sage text-[#A7BDB0]">${c.name}</span>
+                      </div>
+                      <span class="font-semibold">₹${c.amount.toLocaleString('en-IN')}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="text-[14px] font-semibold">Recent Transactions</h2>
+                <button onclick="setFinanceTab('transactions')" class="text-[11px] font-medium text-[#28D16C]">See All →</button>
+              </div>
+              <div class="space-y-2">
+                ${appState.transactions.slice(0, 3).map(tx => renderTransactionRow(tx)).join('')}
+              </div>
+            </div>
+          ` : appState.financeTab === 'transactions' ? `
+            <div class="flex items-center justify-between">
+              <h2 class="text-[14px] font-semibold">All Transactions (${appState.transactions.length})</h2>
+              <button onclick="openCreateModal('expense')" class="px-3 py-1.5 rounded-full bg-[#28D16C] text-[#05180D] text-[11px] font-bold">+ Add Expense</button>
+            </div>
+            <div class="space-y-2">
+              ${appState.transactions.map(tx => renderTransactionRow(tx)).join('')}
+            </div>
+          ` : `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <h2 class="text-[14px] font-semibold">Monthly Category Budgets</h2>
+                <span class="text-[11px] text-[#28D16C] font-medium">On Track</span>
+              </div>
+              ${appState.budgets.map(b => {
+                const spent = totals[b.category] || 0;
+                const pct = Math.min(100, Math.round((spent / b.limit) * 100));
+                return `
+                  <div class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] p-3.5">
+                    <div class="flex items-center justify-between text-[13px] mb-1.5">
+                      <span class="font-semibold">${b.category}</span>
+                      <span class="text-xs text-sage text-[#8FA899]"><strong>₹${spent.toLocaleString('en-IN')}</strong> / ₹${b.limit.toLocaleString('en-IN')}</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-[#1C2E24] overflow-hidden">
+                      <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background:${b.color}"></div>
+                    </div>
+                    <div class="flex justify-between text-[10px] text-sage text-[#8FA899] mt-1.5">
+                      <span>${pct}% used</span>
+                      <span>₹${Math.max(0, b.limit - spent).toLocaleString('en-IN')} left</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function renderTransactionRow(tx) {
+      const badgeStyles = {
+        amber: 'bg-amber-500/20 text-amber-400',
+        sky: 'bg-sky-500/20 text-sky-400',
+        emerald: 'bg-emerald-500/20 text-emerald-400',
+        purple: 'bg-purple-500/20 text-purple-400'
+      };
+      const iconSVG = tx.icon === 'bus'
+        ? `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 17h8M6 17H5a1 1 0 01-1-1V7a3 3 0 013-3h10a3 3 0 013 3v9a1 1 0 01-1 1h-1m-10 0a2 2 0 104 0m4 0a2 2 0 104 0"/></svg>`
+        : `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33"/></svg>`;
+
+      return `
+        <div class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] px-3.5 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full ${badgeStyles[tx.color] || badgeStyles.amber} flex items-center justify-center shrink-0">${iconSVG}</div>
+            <div>
+              <p class="text-[13px] font-semibold">${tx.title}</p>
+              <p class="text-[10px] text-sage text-[#8FA899]">${tx.time}</p>
+            </div>
+          </div>
+          <span class="text-[13px] font-bold text-rose-400">- ₹${tx.amount}</span>
+        </div>
+      `;
+    }
+
+    function renderTasksScreen() {
+      const todayCount = appState.tasks.filter(t => t.bucket === 'today').length;
+      const filtered = appState.tasks.filter(t => {
+        const matchesTab = appState.taskFilter === 'all' ? true : t.bucket === appState.taskFilter;
+        const matchesQuery = t.title.toLowerCase().includes(appState.taskSearchQuery.toLowerCase());
+        return matchesTab && matchesQuery;
+      });
+
+      return `
+        <div class="animate-screen space-y-4 pb-3">
+          <div class="flex items-center justify-between pt-1">
+            <div class="w-8"></div>
+            <h1 class="text-[17px] font-bold">Tasks</h1>
+            <div class="flex items-center gap-1">
+              <button onclick="toggleTaskSearch()" class="p-1.5 rounded-xl hover:bg-white/5 text-white/85" title="Search Tasks">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+              </button>
+              <button onclick="openCreateModal('task')" class="p-1.5 rounded-xl hover:bg-white/5 text-white/85" title="New Task">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 6.75a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 6.75a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 6.75a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          ${appState.taskSearchOpen ? `
+            <input type="text" value="${appState.taskSearchQuery}" oninput="updateTaskSearch(this.value)" placeholder="Search tasks..." class="w-full rounded-2xl bg-[#111C16] border border-[#28D16C]/50 px-4 py-2 text-xs text-white placeholder-[#7C9486] focus:outline-none" autofocus />
+          ` : ''}
+
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setTaskFilter('today')" class="py-2 px-3 rounded-full text-[12px] font-semibold flex items-center justify-center gap-1.5 transition ${appState.taskFilter === 'today' ? 'bg-[#28D16C] text-[#05180D] shadow-glow-sm' : 'card-surface bg-[#111C16] text-sage text-[#8FA899] border border-[#1E3127]'}">
+              <span>Today</span>
+              <span class="w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center ${appState.taskFilter === 'today' ? 'bg-[#05180D] text-[#28D16C]' : 'bg-[#1D2F25] text-white'}">${todayCount}</span>
+            </button>
+            <button onclick="setTaskFilter('upcoming')" class="py-2 px-3 rounded-full text-[12px] font-semibold transition ${appState.taskFilter === 'upcoming' ? 'bg-[#28D16C] text-[#05180D] shadow-glow-sm' : 'card-surface bg-[#111C16] text-sage text-[#8FA899] border border-[#1E3127]'}">
+              Upcoming
+            </button>
+            <button onclick="setTaskFilter('all')" class="py-2 px-3 rounded-full text-[12px] font-semibold transition ${appState.taskFilter === 'all' ? 'bg-[#28D16C] text-[#05180D] shadow-glow-sm' : 'card-surface bg-[#111C16] text-sage text-[#8FA899] border border-[#1E3127]'}">
+              All
+            </button>
+          </div>
+
+          <div class="divide-y divide-[#18281F]">
+            ${filtered.length ? filtered.map(task => `
+              <div class="py-3 flex items-center justify-between gap-3 group">
+                <div class="flex items-center gap-3.5 flex-1 min-w-0">
+                  <button onclick="toggleTask(${task.id})" class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition ${task.completed ? 'bg-[#28D16C] text-[#05180D]' : 'border-2 border-[#486053] hover:border-[#28D16C]'}">
+                    ${task.completed ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>` : ''}
+                  </button>
+                  <div onclick="toggleTask(${task.id})" class="cursor-pointer min-w-0 flex-1">
+                    <p class="text-[13.5px] truncate transition ${task.completed ? 'line-through text-sage text-[#7D9487]' : 'font-medium'}">${task.title}</p>
+                    <p class="text-[11px] text-sage text-[#7D9487] mt-0.5">${task.time}</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  ${task.priority === 'star' ? `<svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z" clip-rule="evenodd"/></svg>` : task.priority === 'urgent' ? `<span class="text-rose-500 font-extrabold text-base px-1">!</span>` : ''}
+                  <button onclick="deleteTask(${task.id})" title="Delete task" class="opacity-0 group-hover:opacity-100 text-[#688072] hover:text-rose-400 p-1 transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                  </button>
+                </div>
+              </div>
+            `).join('') : `<div class="py-10 text-center text-xs text-[#8FA899]">No tasks in this view. Tap + to add one!</div>`}
+          </div>
+
+          <div onclick="navigateTo('habits')" class="rounded-2xl bg-gradient-to-r from-[#1A3B28] via-[#264E30] to-[#325E34] border border-[#3B6E3E] p-3.5 flex items-center justify-between cursor-pointer group mt-2">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-2xl bg-amber-400/15 flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7 text-amber-400 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" d="M5.166 2.621v.858c-1.035.148-2.059.33-3.071.543a.75.75 0 00-.584.859 6.753 6.753 0 006.138 5.6 6.73 6.73 0 002.743 1.346A6.707 6.707 0 019.279 15H8.54c-1.036 0-1.875.84-1.875 1.875V19.5h-.75a2.25 2.25 0 00-2.25 2.25c0 .414.336.75.75.75h15a.75.75 0 00.75-.75 2.25 2.25 0 00-2.25-2.25h-.75v-2.625c0-1.036-.84-1.875-1.875-1.875h-.739a6.706 6.706 0 01-1.112-3.173 6.73 6.73 0 002.743-1.347 6.753 6.753 0 006.139-5.6.75.75 0 00-.585-.858 47.077 47.077 0 00-3.07-.543V2.62a.75.75 0 00-.658-.744 49.22 49.22 0 00-6.093-.377c-2.063 0-4.096.128-6.093.377a.75.75 0 00-.657.744zm0 2.629c0 1.196.312 2.32.857 3.294A5.266 5.266 0 013.16 5.337a45.6 45.6 0 012.006-.343v.256zm13.5 0v-.256c.674.1 1.343.214 2.006.343a5.265 5.265 0 01-2.863 3.207 6.72 6.72 0 00.857-3.294z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+              <div>
+                <p class="text-[14px] font-bold text-white">7 Day Streak</p>
+                <p class="text-[11px] text-[#B7E4C7]">Keep going!</p>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-white/80 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHabitsScreen() {
+      const pct = getHabitCompletionPct();
+      const C = 276.46;
+      const offset = C - (pct / 100) * C;
+
+      const filteredHabits = appState.habits.filter(h => {
+        if (appState.habitFilter === 'active') return !h.completedToday;
+        if (appState.habitFilter === 'completed') return h.completedToday;
+        return true;
+      });
+
+      const iconMap = {
+        dumbbell: `<svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5v11m11-11v11M4 8.5v7m16-7v7M6.5 12h11"/></svg>`,
+        book: `<svg class="w-5 h-5 text-blue-400" viewBox="0 0 24 24" fill="currentColor"><path d="M11.25 4.533A9.707 9.707 0 006 3a9.735 9.735 0 00-3.25.555.75.75 0 00-.5.707v14.25a.75.75 0 001 .707A8.237 8.237 0 016 18.75c1.995 0 3.823.707 5.25 1.886V4.533zM12.75 20.636A8.214 8.214 0 0118 18.75c.966 0 1.89.166 2.75.47a.75.75 0 001-.708V4.262a.75.75 0 00-.5-.707A9.735 9.735 0 0018 3a9.707 9.707 0 00-5.25 1.533v16.103z"/></svg>`,
+        droplet: `<svg class="w-5 h-5 text-cyan-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.25c-5.385 6.135-7.5 9.81-7.5 12.75a7.5 7.5 0 0015 0c0-2.94-2.115-6.615-7.5-12.75z"/></svg>`,
+        lotus: `<svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="2.5"/><path d="M7 15.5c0-2.5 2.2-4.5 5-4.5s5 2 5 4.5v1.5H7v-1.5zm-2 2.5h14a1 1 0 110 2H5a1 1 0 110-2z"/></svg>`
+      };
+
+      return `
+        <div class="animate-screen space-y-4 pb-3">
+          <div class="flex items-center justify-between pt-1">
+            <button onclick="navigateTo('home')" class="p-1.5 -ml-1.5 rounded-xl hover:bg-white/5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+            </button>
+            <h1 class="text-[17px] font-bold">Habits</h1>
+            <button onclick="navigateTo('insights')" class="p-1.5 rounded-xl hover:bg-white/5 text-[#28D16C]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="4" y="13" width="3.2" height="7" rx="1"/>
+                <rect x="10.4" y="9" width="3.2" height="11" rx="1"/>
+                <rect x="16.8" y="5" width="3.2" height="15" rx="1"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="flex flex-col items-center py-1">
+            <div class="relative w-28 h-28">
+              <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
+                <circle cx="50" cy="50" r="44" fill="none" stroke="#182A20" stroke-width="7"/>
+                <circle cx="50" cy="50" r="44" fill="none" stroke="#28D16C" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${offset.toFixed(1)}" class="transition-all duration-500"/>
+              </svg>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span class="text-[22px] font-bold">${pct}%</span>
+              </div>
+            </div>
+            <p class="text-[11px] text-sage text-[#8FA899] mt-2">Today's Progress</p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            ${['all', 'active', 'completed'].map(f => `
+              <button onclick="setHabitFilter('${f}')" class="py-1.5 px-3 rounded-full text-[12px] font-semibold capitalize transition ${appState.habitFilter === f ? 'bg-[#28D16C] text-[#05180D] shadow-glow-sm' : 'card-surface bg-[#111C16] text-sage text-[#8FA899] border border-[#1E3127]'}">
+                ${f}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="divide-y divide-[#18281F]">
+            ${filteredHabits.map(h => `
+              <div class="py-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-xl card-elevated bg-[#13221A] border border-[#203529] flex items-center justify-center shrink-0">
+                    ${iconMap[h.icon] || iconMap.lotus}
+                  </div>
+                  <div>
+                    <p class="text-[13.5px] font-semibold">${h.title}</p>
+                    <p class="text-[11px] text-sage text-[#8FA899]">${h.streakDays}/${h.targetDays} days</p>
+                  </div>
+                </div>
+                <button onclick="toggleHabit(${h.id})" class="w-6 h-6 rounded-full flex items-center justify-center transition ${h.completedToday ? 'bg-[#28D16C] text-[#05180D]' : 'border-2 border-[#486053] hover:border-[#28D16C]'}">
+                  ${h.completedToday ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>` : ''}
+                </button>
+              </div>
+            `).join('')}
+          </div>
+
+          <button onclick="openCreateModal('habit')" class="w-full py-3 rounded-2xl bg-[#28D16C] hover:bg-[#22BD60] text-[#05180D] font-bold text-[13.5px] flex items-center justify-center gap-1.5 shadow-glow-sm transition">
+            <span class="text-base leading-none">+</span> Add Habit
+          </button>
+        </div>
+      `;
+    }
+
+    function renderNotesScreen() {
+      const filteredNotes = appState.notes.filter(n => {
+        const matchesCat = appState.noteFilter === 'all' ? true : n.category === appState.noteFilter;
+        const q = appState.noteSearchQuery.toLowerCase();
+        const matchesSearch = n.title.toLowerCase().includes(q) || n.preview.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      const noteIcon = (type) => {
+        if (type === 'bulb') return `<svg class="w-9 h-9 text-amber-400 drop-shadow" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 00-4 12.74V17a1 1 0 001 1h6a1 1 0 001-1v-2.26A7 7 0 0012 2zm-2 18a1 1 0 001 1h2a1 1 0 001-1v-1h-4v1z"/></svg>`;
+        if (type === 'book') return `<svg class="w-9 h-9 text-sky-400" viewBox="0 0 24 24" fill="currentColor"><path d="M11.25 4.533A9.707 9.707 0 006 3a9.735 9.735 0 00-3.25.555.75.75 0 00-.5.707v14.25a.75.75 0 001 .707A8.237 8.237 0 016 18.75c1.995 0 3.823.707 5.25 1.886V4.533zM12.75 20.636A8.214 8.214 0 0118 18.75c.966 0 1.89.166 2.75.47a.75.75 0 001-.708V4.262a.75.75 0 00-.5-.707A9.735 9.735 0 0018 3a9.707 9.707 0 00-5.25 1.533v16.103z"/></svg>`;
+        return `<svg class="w-9 h-9 text-amber-300" viewBox="0 0 24 24" fill="currentColor"><path d="M21.731 2.269a2.625 2.625 0 00-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 000-3.712zM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 00-1.32 2.214l-.8 2.685a.75.75 0 00.933.933l2.685-.8a5.25 5.25 0 002.214-1.32L19.513 8.2z"/></svg>`;
+      };
+
+      return `
+        <div class="animate-screen space-y-4 pb-14 relative min-h-full">
+          <div class="flex items-center justify-between pt-1">
+            <button onclick="navigateTo('home')" class="p-1.5 -ml-1.5 rounded-xl hover:bg-white/5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+            </button>
+            <h1 class="text-[17px] font-bold">Notes</h1>
+            <div class="flex items-center gap-1">
+              <button onclick="toggleNoteSearch()" class="p-1.5 rounded-xl hover:bg-white/5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+              </button>
+              <button onclick="openCreateModal('note')" class="p-1.5 rounded-xl hover:bg-white/5">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 6.75a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 6.75a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 6.75a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>
+              </button>
+            </div>
+          </div>
+
+          ${appState.noteSearchOpen ? `
+            <input type="text" value="${appState.noteSearchQuery}" oninput="updateNoteSearch(this.value)" placeholder="Search notes & ideas..." class="w-full rounded-2xl bg-[#111C16] border border-[#28D16C]/50 px-4 py-2 text-xs text-white placeholder-[#7C9486] focus:outline-none" autofocus />
+          ` : ''}
+
+          <div class="grid grid-cols-3 gap-2">
+            ${['all', 'ideas', 'journal'].map(cat => `
+              <button onclick="setNoteFilter('${cat}')" class="py-1.5 px-3 rounded-full text-[12px] font-semibold capitalize transition ${appState.noteFilter === cat ? 'bg-[#28D16C] text-[#05180D] shadow-glow-sm' : 'card-surface bg-[#111C16] text-sage text-[#8FA899] border border-[#1E3127]'}">
+                ${cat}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="space-y-3">
+            ${filteredNotes.map(note => `
+              <div onclick="openEditNoteModal(${note.id})" class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] hover:border-[#28D16C]/40 p-3.5 flex items-center gap-3.5 cursor-pointer transition">
+                <div class="w-16 h-16 rounded-2xl card-elevated bg-[#17261E] border border-[#23392D] flex items-center justify-center shrink-0">
+                  ${noteIcon(note.icon)}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-[14px] font-bold truncate">${note.title}</h3>
+                  <p class="text-[11.5px] text-sage text-[#A5BBAE] line-clamp-2 leading-snug mt-0.5">${note.preview}</p>
+                  <p class="text-[10px] text-[#6D8577] mt-1.5">${note.date}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <button onclick="openCreateModal('note')" title="New Note" class="absolute bottom-4 right-1 w-12 h-12 rounded-full bg-[#28D16C] hover:bg-[#22BD60] text-[#05180D] flex items-center justify-center shadow-glow hover:scale-105 transition z-20">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderInsightsScreen() {
+      const data = appState.insightsData[appState.insightsRange];
+      const { savings } = getExpenseTotals();
+      const topHabit = [...appState.habits].sort((a, b) => (b.consistency || 80) - (a.consistency || 80))[0];
+
+      const pts = data.points;
+      const stepX = 280 / (pts.length - 1);
+      const coords = pts.map((val, idx) => ({
+        x: 10 + idx * stepX,
+        y: 80 - (val / 100) * 68
+      }));
+      const polyPoints = coords.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const areaPath = `M${coords[0].x.toFixed(1)},82 L${coords.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' L')} L${coords[coords.length - 1].x.toFixed(1)},82 Z`;
+
+      return `
+        <div class="animate-screen space-y-4 pb-3">
+          <div class="flex items-center justify-between pt-1">
+            <button onclick="navigateTo('home')" class="p-1.5 -ml-1.5 rounded-xl hover:bg-white/5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+            </button>
+            <h1 class="text-[17px] font-bold">Insights</h1>
+            <div class="p-1.5 text-[#28D16C]">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="4" y="13" width="3.2" height="7" rx="1"/>
+                <rect x="10.4" y="9" width="3.2" height="11" rx="1"/>
+                <rect x="16.8" y="5" width="3.2" height="15" rx="1"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-4 gap-2">
+            ${['7D', '30D', '3M', '1Y'].map(tf => `
+              <button onclick="setInsightsRange('${tf}')" class="py-1.5 rounded-full text-[12px] font-semibold transition ${appState.insightsRange === tf ? 'bg-[#28D16C] text-[#05180D] shadow-glow-sm' : 'card-surface bg-[#111C16] text-sage text-[#8FA899] border border-[#1E3127]'}">
+                ${tf}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="card-surface rounded-3xl bg-[#111C16] border border-[#1E3127] p-4">
+            <p class="text-[12px] text-sage text-[#8FA899]">Overall Progress</p>
+            <div class="flex items-center justify-between mt-1">
+              <span class="text-[28px] font-bold">${data.score}</span>
+              <span class="text-[12px] font-semibold text-[#28D16C]">↑ ${data.delta.replace('+', '')}</span>
+            </div>
+
+            <div class="mt-3 h-24">
+              <svg viewBox="0 0 300 86" class="w-full h-full overflow-visible">
+                <defs>
+                  <linearGradient id="insightArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#28D16C" stop-opacity="0.32"/>
+                    <stop offset="100%" stop-color="#28D16C" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="${areaPath}" fill="url(#insightArea)"/>
+                <polyline fill="none" stroke="#28D16C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polyPoints}"/>
+                ${coords.map((p, idx) => `
+                  <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${idx === coords.length - 1 ? 4 : 3}" fill="${idx === coords.length - 1 ? '#6EE7B7' : '#28D16C'}" stroke="#0B1610" stroke-width="1.5"/>
+                `).join('')}
+              </svg>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div onclick="navigateTo('tasks')" class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] p-3.5 flex items-center gap-3 cursor-pointer">
+              <div class="w-9 h-9 rounded-full bg-[#28D16C]/15 text-[#28D16C] flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="text-[10.5px] text-sage text-[#8FA899]">Tasks Done</p>
+                <p class="text-[16px] font-bold">${data.tasksDone}</p>
+              </div>
+            </div>
+
+            <div onclick="navigateTo('habits')" class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] p-3.5 flex items-center gap-3 cursor-pointer">
+              <div class="w-9 h-9 rounded-full bg-orange-500/15 text-orange-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177A7.547 7.547 0 016.648 6.61a.75.75 0 00-1.152-.082A9 9 0 1015.68 4.534a7.46 7.46 0 01-2.717-2.248z" clip-rule="evenodd"/></svg>
+              </div>
+              <div>
+                <p class="text-[10.5px] text-sage text-[#8FA899]">Habits Streak</p>
+                <p class="text-[16px] font-bold">${data.streak}</p>
+              </div>
+            </div>
+
+            <div onclick="navigateTo('finance')" class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] p-3.5 flex items-center gap-3 cursor-pointer">
+              <div class="w-9 h-9 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M2.273 5.625A4.483 4.483 0 015.25 4.5h13.5c1.141 0 2.183.425 2.977 1.125A3 3 0 0018.75 3H5.25a3 3 0 00-2.977 2.625zM5.25 9a3 3 0 00-3 3v6a3 3 0 003 3h13.5a3 3 0 003-3v-6a3 3 0 00-3-3H5.25z"/></svg>
+              </div>
+              <div>
+                <p class="text-[10.5px] text-sage text-[#8FA899]">Money Saved</p>
+                <p class="text-[16px] font-bold">₹${savings.toLocaleString('en-IN')}</p>
+              </div>
+            </div>
+
+            <div onclick="navigateTo('notes')" class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] p-3.5 flex items-center gap-3 cursor-pointer">
+              <div class="w-9 h-9 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M21.731 2.269a2.625 2.625 0 00-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 000-3.712zM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 00-1.32 2.214l-.8 2.685a.75.75 0 00.933.933l2.685-.8a5.25 5.25 0 002.214-1.32L19.513 8.2z"/></svg>
+              </div>
+              <div>
+                <p class="text-[10.5px] text-sage text-[#8FA899]">Notes Added</p>
+                <p class="text-[16px] font-bold">${data.notesAdded}</p>
+              </div>
+            </div>
+          </div>
+
+          ${topHabit ? `
+            <div onclick="navigateTo('habits')" class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] p-3.5 cursor-pointer">
+              <p class="text-[11px] text-sage text-[#8FA899] mb-2">Your Top Habit</p>
+              <div class="flex items-center justify-between text-[13px] mb-2">
+                <div class="flex items-center gap-2">
+                  <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.007 5.404.433c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.433 2.082-5.006z" clip-rule="evenodd"/></svg>
+                  <span class="font-semibold">${topHabit.title}</span>
+                </div>
+                <span class="font-bold">${topHabit.consistency || 92}%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-[#1B2D23] overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-[#10B981] to-[#34D399]" style="width:${topHabit.consistency || 92}%"></div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function renderProfileScreen() {
+      const cfg = getCloudConfig();
+      const isCloudConnected = Boolean(cfg.url && cfg.key);
+
+      return `
+        <div class="animate-screen space-y-4 pb-3">
+          <div class="flex items-center justify-between pt-1">
+            <button onclick="navigateTo('more')" class="text-xs text-[#28D16C] font-medium flex items-center gap-1">
+              <span>←</span> All Modules
+            </button>
+            <button onclick="openCloudSyncModal()" class="p-1.5 rounded-xl hover:bg-white/5 text-white/80" title="Backend Cloud Settings">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </button>
+          </div>
+
+          <div class="flex flex-col items-center text-center">
+            ${getAvatarSVG('w-20 h-20')}
+            <h1 class="text-[17px] font-bold mt-2.5">Aboobacker Moideen</h1>
+            <p class="text-[11.5px] text-sage text-[#8FA899] mt-0.5">Dream Big • Be Consistent</p>
+          </div>
+
+          <div class="card-surface rounded-3xl bg-[#111C16] border border-[#1E3127] divide-y divide-[#1A2B22] overflow-hidden">
+            <button onclick="navigateTo('insights')" class="w-full px-4 py-3 flex items-center justify-between hover:bg-white/[0.02] transition text-left">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0-4.5a4.5 4.5 0 100-9 4.5 4.5 0 000 9zm0-3a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
+                </div>
+                <div>
+                  <p class="text-[13px] font-semibold">Goals</p>
+                  <p class="text-[10.5px] text-sage text-[#8FA899]">Set your goals</p>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-[#6F8779]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            </button>
+
+            <!-- Cloud Backend & Backup -->
+            <button onclick="openCloudSyncModal()" class="w-full px-4 py-3 flex items-center justify-between hover:bg-white/[0.02] transition text-left">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"/></svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <p class="text-[13px] font-semibold">Backup & Cloud Sync</p>
+                    <span class="px-1.5 py-0.5 rounded-full text-[9px] font-bold ${isCloudConnected ? 'bg-[#28D16C]/20 text-[#28D16C]' : 'bg-white/10 text-[#8FA899]'}">${isCloudConnected ? 'Supabase' : 'Local'}</span>
+                  </div>
+                  <p class="text-[10.5px] text-sage text-[#8FA899]">${isCloudConnected ? 'Connected to PostgreSQL backend' : 'Tap to connect Supabase backend'}</p>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-[#6F8779]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            </button>
+
+            <div onclick="toggleAppearance()" class="w-full px-4 py-3 flex items-center justify-between cursor-pointer hover:bg-white/[0.02] transition">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-indigo-500/15 text-indigo-400 flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 003.463-.69.75.75 0 01.981.98 10.503 10.503 0 01-9.694 6.46c-5.799 0-10.5-4.701-10.5-10.5 0-4.368 2.667-8.112 6.46-9.694a.75.75 0 01.818.162z" clip-rule="evenodd"/></svg>
+                </div>
+                <div>
+                  <p class="text-[13px] font-semibold">Appearance</p>
+                  <p class="text-[10.5px] text-sage text-[#8FA899]">${appState.darkMode ? 'Dark Mode' : 'Light Sage Mode'}</p>
+                </div>
+              </div>
+              <div class="w-11 h-6 rounded-full p-0.5 transition-colors ${appState.darkMode ? 'bg-[#28D16C]' : 'bg-gray-400'}">
+                <div class="w-5 h-5 rounded-full bg-white shadow transform transition-transform ${appState.darkMode ? 'translate-x-5' : 'translate-x-0'}"></div>
+              </div>
+            </div>
+
+            <button onclick="openSplash()" class="w-full px-4 py-3 flex items-center justify-between hover:bg-white/[0.02] transition text-left">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm8.706-1.442c1.146-.573 2.437.463 2.126 1.706l-.709 2.836.042-.02a.75.75 0 01.67 1.34l-.04.022c-1.147.573-2.438-.463-2.127-1.706l.71-2.836-.042.02a.75.75 0 11-.671-1.34l.041-.022zM12 9a.75.75 0 100-1.5.75.75 0 000 1.5z" clip-rule="evenodd"/></svg>
+                </div>
+                <div>
+                  <p class="text-[13px] font-semibold">About AURA</p>
+                  <p class="text-[10.5px] text-sage text-[#8FA899]">Version 1.0.0 • View Splash</p>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-[#6F8779]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            </button>
+
+            <button onclick="resetDemoData()" class="w-full px-4 py-3 flex items-center justify-between hover:bg-white/[0.02] transition text-left">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-purple-500/15 text-purple-400 flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm11.378-3.917c-.89-.777-2.366-.777-3.255 0a.75.75 0 01-.988-1.129c1.454-1.272 3.776-1.272 5.23 0 1.513 1.324 1.513 3.518 0 4.842a3.75 3.75 0 01-.837.552c-.676.328-1.028.774-1.028 1.152v.75a.75.75 0 01-1.5 0v-.75c0-1.279 1.06-2.107 1.875-2.502.182-.088.351-.199.503-.331.83-.727.83-1.857 0-2.584zM12 18a.75.75 0 100-1.5.75.75 0 000 1.5z" clip-rule="evenodd"/></svg>
+                </div>
+                <div>
+                  <p class="text-[13px] font-semibold">Reset Default Data</p>
+                  <p class="text-[10.5px] text-sage text-[#8FA899]">Restore original starter items</p>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-[#6F8779]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-r from-[#112A1C] via-[#1E4425] to-[#3B5E28] border border-[#2F5931] px-4 py-3 flex items-center justify-between">
+            <p class="text-[12.5px] font-semibold text-white leading-snug">
+              A better you,<br/>A brighter tomorrow.
+            </p>
+            <svg class="w-16 h-11" viewBox="0 0 80 56" fill="none">
+              <ellipse cx="44" cy="52" rx="26" ry="5" fill="#2A1D12"/>
+              <path d="M44 50 C44 38, 43 28, 44 18" stroke="#4ADE80" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M44 26 C34 14, 18 15, 16 24 C24 29, 36 29, 44 26 Z" fill="#22C55E"/>
+              <path d="M44 22 C54 10, 70 11, 72 20 C64 26, 52 26, 44 22 Z" fill="#86EFAC"/>
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMoreHubScreen() {
+      const habitPct = getHabitCompletionPct();
+      return `
+        <div class="animate-screen space-y-4 pb-3">
+          <div class="flex items-center justify-between pt-1">
+            <div>
+              <h1 class="text-[19px] font-bold">AURA Workspace</h1>
+              <p class="text-[11.5px] text-sage text-[#8FA899]">Plan • Focus • Grow</p>
+            </div>
+            <button onclick="navigateTo('profile')">${getAvatarSVG('w-10 h-10')}</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="navigateTo('habits')" class="card-surface rounded-3xl bg-[#111C16] border border-[#1E3127] hover:border-[#28D16C]/50 p-4 text-left transition group">
+              <div class="w-10 h-10 rounded-2xl bg-[#28D16C]/15 text-[#28D16C] flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+              </div>
+              <p class="text-[15px] font-bold">Habits</p>
+              <p class="text-[11px] text-[#28D16C] font-medium mt-0.5">${habitPct}% Today</p>
+            </button>
+
+            <button onclick="navigateTo('notes')" class="card-surface rounded-3xl bg-[#111C16] border border-[#1E3127] hover:border-amber-400/50 p-4 text-left transition group">
+              <div class="w-10 h-10 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M21.731 2.269a2.625 2.625 0 00-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 000-3.712zM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 00-1.32 2.214l-.8 2.685a.75.75 0 00.933.933l2.685-.8a5.25 5.25 0 002.214-1.32L19.513 8.2z"/></svg>
+              </div>
+              <p class="text-[15px] font-bold">Notes</p>
+              <p class="text-[11px] text-sage text-[#8FA899] mt-0.5">${appState.notes.length} Saved</p>
+            </button>
+
+            <button onclick="navigateTo('insights')" class="card-surface rounded-3xl bg-[#111C16] border border-[#1E3127] hover:border-sky-400/50 p-4 text-left transition group">
+              <div class="w-10 h-10 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="13" width="3.2" height="7" rx="1"/><rect x="10.4" y="9" width="3.2" height="11" rx="1"/><rect x="16.8" y="5" width="3.2" height="15" rx="1"/></svg>
+              </div>
+              <p class="text-[15px] font-bold">Insights</p>
+              <p class="text-[11px] text-[#28D16C] font-medium mt-0.5">82% Overall ↑</p>
+            </button>
+
+            <button onclick="navigateTo('profile')" class="card-surface rounded-3xl bg-[#111C16] border border-[#1E3127] hover:border-purple-400/50 p-4 text-left transition group">
+              <div class="w-10 h-10 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-3 group-hover:scale-105 transition-transform">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" clip-rule="evenodd"/></svg>
+              </div>
+              <p class="text-[15px] font-bold">Profile</p>
+              <p class="text-[11px] text-sage text-[#8FA899] mt-0.5">Cloud & Settings</p>
+            </button>
+          </div>
+
+          <div onclick="openSplash()" class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] p-3.5 flex items-center justify-between cursor-pointer hover:border-[#28D16C]/40 transition">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-[#28D16C]/15 text-[#28D16C] flex items-center justify-center font-bold">A</div>
+              <div>
+                <p class="text-[13px] font-semibold">View AURA Welcome Screen</p>
+                <p class="text-[10.5px] text-sage text-[#8FA899]">Preview atmospheric splash screen</p>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-[#8FA899]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 5. INTERACTIVE ACTIONS & STATE MUTATIONS
+    // ==========================================
+    function setFinanceTab(tab) {
+      appState.financeTab = tab;
+      persistState();
+      renderCurrentScreen();
+    }
+
+    function setTaskFilter(filter) {
+      appState.taskFilter = filter;
+      persistState();
+      renderCurrentScreen();
+    }
+
+    function toggleTaskSearch() {
+      appState.taskSearchOpen = !appState.taskSearchOpen;
+      if (!appState.taskSearchOpen) appState.taskSearchQuery = '';
+      renderCurrentScreen();
+    }
+
+    function updateTaskSearch(val) {
+      appState.taskSearchQuery = val;
+      renderCurrentScreen();
+    }
+
+    function toggleTask(id) {
+      const task = appState.tasks.find(t => t.id === id);
+      if (task) {
+        task.completed = !task.completed;
+        persistState();
+        renderCurrentScreen();
+        showToast(task.completed ? 'Task completed & saved!' : 'Task marked active');
+      }
+    }
+
+    function deleteTask(id) {
+      appState.tasks = appState.tasks.filter(t => t.id !== id);
+      persistState();
+      renderCurrentScreen();
+      showToast('Task removed');
+    }
+
+    function setHabitFilter(filter) {
+      appState.habitFilter = filter;
+      renderCurrentScreen();
+    }
+
+    function toggleHabit(id) {
+      const habit = appState.habits.find(h => h.id === id);
+      if (habit) {
+        habit.completedToday = !habit.completedToday;
+        if (habit.completedToday && habit.streakDays < habit.targetDays) {
+          habit.streakDays += 1;
+        } else if (!habit.completedToday && habit.streakDays > 0) {
+          habit.streakDays -= 1;
+        }
+        persistState();
+        renderCurrentScreen();
+        showToast(habit.completedToday ? `Saved! ${habit.title} checked` : `${habit.title} unchecked`);
+      }
+    }
+
+    function setNoteFilter(filter) {
+      appState.noteFilter = filter;
+      renderCurrentScreen();
+    }
+
+    function toggleNoteSearch() {
+      appState.noteSearchOpen = !appState.noteSearchOpen;
+      if (!appState.noteSearchOpen) appState.noteSearchQuery = '';
+      renderCurrentScreen();
+    }
+
+    function updateNoteSearch(val) {
+      appState.noteSearchQuery = val;
+      renderCurrentScreen();
+    }
+
+    function setInsightsRange(range) {
+      appState.insightsRange = range;
+      persistState();
+      renderCurrentScreen();
+    }
+
+    function applyThemeClass() {
+      const wrapper = document.getElementById('phone-wrapper');
+      if (appState.darkMode) {
+        wrapper.classList.remove('theme-light');
+      } else {
+        wrapper.classList.add('theme-light');
+      }
+    }
+
+    function toggleAppearance() {
+      appState.darkMode = !appState.darkMode;
+      applyThemeClass();
+      persistState();
+      renderCurrentScreen();
+    }
+
+    function resetDemoData() {
+      appState = structuredClone(defaultState);
+      persistState();
+      applyThemeClass();
+      renderCurrentScreen();
+      showToast('Default AURA data restored');
+    }
+
+    // ==========================================
+    // 6. QUICK-ADD SHEET, CLOUD SYNC & MODALS
+    // ==========================================
+    function toggleQuickAddSheet() {
+      const sheet = document.getElementById('quick-add-sheet');
+      const backdrop = document.getElementById('modal-backdrop');
+      const isOpen = !sheet.classList.contains('hidden');
+      closeAllModals();
+      if (!isOpen) {
+        backdrop.classList.remove('hidden');
+        sheet.classList.remove('hidden');
+      }
+    }
+
+    function closeAllModals() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+      document.getElementById('quick-add-sheet').classList.add('hidden');
+      document.getElementById('form-modal').classList.add('hidden');
+    }
+
+    function openCloudSyncModal() {
+      closeAllModals();
+      const cfg = getCloudConfig();
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      const modal = document.getElementById('form-modal');
+      modal.classList.remove('hidden');
+      modal.innerHTML = `
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-[16px] font-bold">Supabase Cloud Backend</h3>
+          <span class="px-2 py-0.5 rounded-full bg-[#28D16C]/15 text-[#28D16C] text-[10px] font-semibold">PostgreSQL</span>
+        </div>
+        <p class="text-[11px] text-[#8FA899] mb-3 leading-relaxed">
+          Your data is already saved automatically on this device. Add your free Supabase URL & Anon Key to sync across phone and desktop.
+        </p>
+        <form onsubmit="saveCloudConfig(event)" class="space-y-3">
+          <div>
+            <label class="block text-[11px] text-[#8FA899] mb-1">Supabase Project URL</label>
+            <input id="sb-url" value="${cfg.url}" placeholder="https://your-project.supabase.co" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none"/>
+          </div>
+          <div>
+            <label class="block text-[11px] text-[#8FA899] mb-1">Anon Public API Key</label>
+            <input id="sb-key" value="${cfg.key}" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none"/>
+          </div>
+          <div>
+            <label class="block text-[11px] text-[#8FA899] mb-1">Personal Sync ID</label>
+            <input id="sb-id" value="${cfg.syncId}" required placeholder="aboobacker-main" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none"/>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-[#192920] text-xs font-semibold text-[#8FA899]">Cancel</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#28D16C] text-xs font-bold text-[#05180D]">Save & Sync</button>
+          </div>
+        </form>
+      `;
+    }
+
+    async function saveCloudConfig(e) {
+      e.preventDefault();
+      const url = document.getElementById('sb-url').value.trim();
+      const key = document.getElementById('sb-key').value.trim();
+      const syncId = document.getElementById('sb-id').value.trim() || 'aboobacker-main';
+      localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify({ url, key, syncId }));
+      closeAllModals();
+      if (url && key) {
+        showToast('Connecting to Supabase...');
+        const pulled = await pullFromSupabase();
+        if (!pulled) {
+          await pushToSupabaseSilently();
+        }
+        renderCurrentScreen();
+        showToast('Cloud sync active!');
+      } else {
+        cloudStatus = 'Local Storage';
+        updateSyncBadge('Local');
+        renderCurrentScreen();
+        showToast('Switched to Local Storage mode');
+      }
+    }
+
+    function openCreateModal(type) {
+      closeAllModals();
+      const backdrop = document.getElementById('modal-backdrop');
+      const modal = document.getElementById('form-modal');
+      backdrop.classList.remove('hidden');
+      modal.classList.remove('hidden');
+
+      if (type === 'expense') {
+        modal.innerHTML = `
+          <h3 class="text-[16px] font-bold mb-3">Add Expense</h3>
+          <form onsubmit="submitExpense(event)" class="space-y-3">
+            <div>
+              <label class="block text-[11px] text-[#8FA899] mb-1">Title</label>
+              <input id="exp-title" required placeholder="e.g., Evening Chai & Snacks" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none"/>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-[#8FA899] mb-1">Amount (₹)</label>
+                <input id="exp-amount" type="number" min="1" required placeholder="150" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none"/>
+              </div>
+              <div>
+                <label class="block text-[11px] text-[#8FA899] mb-1">Category</label>
+                <select id="exp-cat" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none">
+                  <option value="Food">Food</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Bills">Bills</option>
+                  <option value="Others">Others</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-[#192920] text-xs font-semibold text-[#8FA899]">Cancel</button>
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#28D16C] text-xs font-bold text-[#05180D]">Save Expense</button>
+            </div>
+          </form>
+        `;
+      } else if (type === 'task') {
+        modal.innerHTML = `
+          <h3 class="text-[16px] font-bold mb-3">New Task</h3>
+          <form onsubmit="submitTask(event)" class="space-y-3">
+            <div>
+              <label class="block text-[11px] text-[#8FA899] mb-1">Task Description</label>
+              <input id="task-title" required placeholder="e.g., Review Quran & Hadith notes" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none"/>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] text-[#8FA899] mb-1">Time</label>
+                <input id="task-time" value="05:30 PM" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none"/>
+              </div>
+              <div>
+                <label class="block text-[11px] text-[#8FA899] mb-1">Priority</label>
+                <select id="task-prio" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none">
+                  <option value="none">Normal</option>
+                  <option value="star">Starred</option>
+                  <option value="urgent">High (!)</option>
+                </select>
+              </div>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-[#192920] text-xs font-semibold text-[#8FA899]">Cancel</button>
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#28D16C] text-xs font-bold text-[#05180D]">Add Task</button>
+            </div>
+          </form>
+        `;
+      } else if (type === 'habit') {
+        modal.innerHTML = `
+          <h3 class="text-[16px] font-bold mb-3">Create Habit</h3>
+          <form onsubmit="submitHabit(event)" class="space-y-3">
+            <div>
+              <label class="block text-[11px] text-[#8FA899] mb-1">Habit Name</label>
+              <input id="habit-title" required placeholder="e.g., Morning Dhikr & Reflection" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none"/>
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#8FA899] mb-1">Icon Theme</label>
+              <select id="habit-icon" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none">
+                <option value="lotus">Mindfulness / Meditation</option>
+                <option value="book">Reading / Study</option>
+                <option value="dumbbell">Fitness / Exercise</option>
+                <option value="droplet">Hydration / Health</option>
+              </select>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-[#192920] text-xs font-semibold text-[#8FA899]">Cancel</button>
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#28D16C] text-xs font-bold text-[#05180D]">Start Habit</button>
+            </div>
+          </form>
+        `;
+      } else if (type === 'note') {
+        modal.innerHTML = `
+          <h3 class="text-[16px] font-bold mb-3">New Note</h3>
+          <form onsubmit="submitNote(event)" class="space-y-3">
+            <div>
+              <label class="block text-[11px] text-[#8FA899] mb-1">Title</label>
+              <input id="note-title" required placeholder="e.g., Weekend Sprint Plan" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none"/>
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#8FA899] mb-1">Category</label>
+              <select id="note-cat" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none">
+                <option value="ideas">Ideas</option>
+                <option value="journal">Journal</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#8FA899] mb-1">Content</label>
+              <textarea id="note-body" rows="3" required placeholder="Write your thoughts..." class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none"></textarea>
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-[#192920] text-xs font-semibold text-[#8FA899]">Cancel</button>
+              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#28D16C] text-xs font-bold text-[#05180D]">Save Note</button>
+            </div>
+          </form>
+        `;
+      }
+    }
+
+    function openEditNoteModal(id) {
+      const note = appState.notes.find(n => n.id === id);
+      if (!note) return;
+      closeAllModals();
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      const modal = document.getElementById('form-modal');
+      modal.classList.remove('hidden');
+      modal.innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#28D16C]">${note.category}</span>
+          <span class="text-[11px] text-[#8FA899]">${note.date}</span>
+        </div>
+        <form onsubmit="updateNote(event, ${note.id})" class="space-y-3">
+          <input id="edit-note-title" value="${note.title.replace(/"/g, '&quot;')}" required class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-sm font-bold text-white focus:border-[#28D16C] focus:outline-none"/>
+          <textarea id="edit-note-body" rows="4" required class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs leading-relaxed text-white focus:border-[#28D16C] focus:outline-none">${note.preview}</textarea>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-[#192920] text-xs font-semibold text-[#8FA899]">Close</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#28D16C] text-xs font-bold text-[#05180D]">Update Note</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function submitExpense(e) {
+      e.preventDefault();
+      const title = document.getElementById('exp-title').value.trim();
+      const amount = Number(document.getElementById('exp-amount').value);
+      const category = document.getElementById('exp-cat').value;
+      const colorMap = { Food: 'amber', Travel: 'sky', Bills: 'emerald', Others: 'purple' };
+      const iconMap = { Food: 'utensils', Travel: 'bus', Bills: 'bolt', Others: 'bag' };
+
+      appState.transactions.unshift({
+        id: Date.now(),
+        title,
+        category,
+        amount,
+        time: 'Just now',
+        icon: iconMap[category] || 'utensils',
+        color: colorMap[category] || 'amber'
+      });
+      appState.balance = Math.max(0, appState.balance - amount);
+      persistState();
+      closeAllModals();
+      navigateTo('finance');
+      showToast(`Saved ₹${amount} for ${title}`);
+    }
+
+    function submitTask(e) {
+      e.preventDefault();
+      const title = document.getElementById('task-title').value.trim();
+      const time = document.getElementById('task-time').value.trim() || 'Today';
+      const priority = document.getElementById('task-prio').value;
+      appState.tasks.unshift({
+        id: Date.now(),
+        title,
+        time,
+        completed: false,
+        bucket: 'today',
+        priority
+      });
+      persistState();
+      closeAllModals();
+      navigateTo('tasks');
+      showToast('New task saved!');
+    }
+
+    function submitHabit(e) {
+      e.preventDefault();
+      const title = document.getElementById('habit-title').value.trim();
+      const icon = document.getElementById('habit-icon').value;
+      appState.habits.push({
+        id: Date.now(),
+        title,
+        streakDays: 1,
+        targetDays: 7,
+        completedToday: false,
+        icon,
+        consistency: 75
+      });
+      persistState();
+      closeAllModals();
+      navigateTo('habits');
+      showToast('Habit saved to daily tracker');
+    }
+
+    function submitNote(e) {
+      e.preventDefault();
+      const title = document.getElementById('note-title').value.trim();
+      const category = document.getElementById('note-cat').value;
+      const preview = document.getElementById('note-body').value.trim();
+      appState.notes.unshift({
+        id: Date.now(),
+        title,
+        preview,
+        category,
+        date: 'Just now',
+        icon: category === 'ideas' ? 'bulb' : 'pencil'
+      });
+      persistState();
+      closeAllModals();
+      navigateTo('notes');
+      showToast('Note saved!');
+    }
+
+    function updateNote(e, id) {
+      e.preventDefault();
+      const note = appState.notes.find(n => n.id === id);
+      if (note) {
+        note.title = document.getElementById('edit-note-title').value.trim();
+        note.preview = document.getElementById('edit-note-body').value.trim();
+        note.date = 'Edited just now';
+      }
+      persistState();
+      closeAllModals();
+      renderCurrentScreen();
+      showToast('Note updated & saved');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyThemeClass();
+      updateBottomNavHighlight();
+      renderCurrentScreen();
+      if (getCloudConfig().url) {
+        pullFromSupabase();
+      }
+    });
+  </script>
+</body>
+</html>

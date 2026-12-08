@@ -3515,6 +3515,10 @@
     }
 
     async function resolveActiveGeminiModel(apiKey) {
+      const cfg = getAiConfig();
+      if (cfg.customModel && cfg.customModel !== 'auto') {
+        return cfg.customModel;
+      }
       if (window._verifiedGeminiModel && window._verifiedGeminiKey === apiKey) {
         return window._verifiedGeminiModel;
       }
@@ -3526,9 +3530,21 @@
           const validModels = models.filter(m =>
             Array.isArray(m.supportedGenerationMethods) &&
             m.supportedGenerationMethods.includes('generateContent') &&
-            m.name && m.name.includes('gemini')
+            m.name && m.name.includes('gemini') &&
+            !m.name.includes('embedding') &&
+            !m.name.includes('image') &&
+            !m.name.includes('tts')
           );
-          const preferredOrder = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3-flash-preview', 'gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+          window._availableGeminiModels = validModels.map(m => m.name.replace(/^models\//, ''));
+          const preferredOrder = [
+            'gemini-3.5-flash-lite',
+            'gemini-3.5-flash',
+            'gemini-3-flash-preview',
+            'gemini-flash-lite-latest',
+            'gemini-flash-latest',
+            'gemini-2.5-flash-lite',
+            'gemini-2.5-flash'
+          ];
           for (const pref of preferredOrder) {
             const match = validModels.find(m => m.name.endsWith('/' + pref) || m.name === pref);
             if (match) {
@@ -3588,7 +3604,11 @@
       }
 
       const activeModel = await resolveActiveGeminiModel(apiKey);
-      const candidates = Array.from(new Set([activeModel, 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-2.5-flash-lite']));
+      const discovered = Array.isArray(window._availableGeminiModels) ? window._availableGeminiModels.slice(0, 4) : [];
+      const candidates = cfg.customModel && cfg.customModel !== 'auto'
+        ? [cfg.customModel]
+        : Array.from(new Set([activeModel, 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-lite-latest', 'gemini-flash-latest', ...discovered]));
+
       let firstError = window._lastGeminiError || '';
       for (const modelName of candidates) {
         const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
@@ -3611,7 +3631,7 @@
           } else {
             const errJson = await res.json().catch(() => ({}));
             const msg = errJson?.error?.message || `HTTP ${res.status}`;
-            if (!firstError) firstError = msg;
+            if (!firstError) firstError = `[${modelName}] ${msg}`;
             window._lastGeminiError = firstError;
           }
         } catch (e) {
@@ -3627,6 +3647,7 @@
       const modal = document.getElementById('form-modal');
       modal.classList.remove('hidden');
       const cfg = getAiConfig();
+      const selModel = cfg.customModel || 'auto';
       document.getElementById('form-modal-content').innerHTML = `
         <h3 class="text-sm font-bold text-white mb-1">Connect Free Google Gemini</h3>
         <p class="text-[11px] text-[#849A8E] mb-3 leading-relaxed">
@@ -3635,12 +3656,24 @@
           3. Paste below and tap <strong>Test Key</strong> or <strong>Save &amp; Link</strong>
         </p>
         <form onsubmit="saveAiConfig(event)" class="space-y-3">
-          <div>
-            <label class="text-[10px] text-[#849A8E] block mb-1">AI Provider</label>
-            <select id="ai-cfg-provider" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white">
-              <option value="gemini" ${cfg.provider !== 'openai' ? 'selected' : ''}>Google Gemini 3.5 Flash-Lite (Free Tier)</option>
-              <option value="openai" ${cfg.provider === 'openai' ? 'selected' : ''}>OpenAI ChatGPT (GPT-4o-mini)</option>
-            </select>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">AI Provider</label>
+              <select id="ai-cfg-provider" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-2.5 py-2 text-xs text-white">
+                <option value="gemini" ${cfg.provider !== 'openai' ? 'selected' : ''}>Google Gemini</option>
+                <option value="openai" ${cfg.provider === 'openai' ? 'selected' : ''}>OpenAI ChatGPT</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Gemini Model</label>
+              <select id="ai-cfg-model" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-2.5 py-2 text-xs text-white">
+                <option value="auto" ${selModel === 'auto' ? 'selected' : ''}>Auto-Detect (Best)</option>
+                <option value="gemini-3.5-flash-lite" ${selModel === 'gemini-3.5-flash-lite' ? 'selected' : ''}>gemini-3.5-flash-lite</option>
+                <option value="gemini-3.5-flash" ${selModel === 'gemini-3.5-flash' ? 'selected' : ''}>gemini-3.5-flash</option>
+                <option value="gemini-flash-lite-latest" ${selModel === 'gemini-flash-lite-latest' ? 'selected' : ''}>gemini-flash-lite-latest</option>
+                <option value="gemini-2.5-flash-lite" ${selModel === 'gemini-2.5-flash-lite' ? 'selected' : ''}>gemini-2.5-flash-lite</option>
+              </select>
+            </div>
           </div>
           <div>
             <label class="text-[10px] text-[#849A8E] block mb-1">API Key (Stored privately on your device)</label>
@@ -3658,6 +3691,7 @@
 
     async function testAiConnectionKey() {
       const provider = document.getElementById('ai-cfg-provider').value;
+      const customModel = document.getElementById('ai-cfg-model')?.value || 'auto';
       const apiKey = (document.getElementById('ai-cfg-key').value || '').trim();
       const statusBox = document.getElementById('ai-test-status');
       if (!apiKey) {
@@ -3666,27 +3700,33 @@
         statusBox.textContent = 'Please paste an API key first.';
         return;
       }
+      window._verifiedGeminiModel = '';
       statusBox.classList.remove('hidden');
       statusBox.className = 'text-[11px] text-[#2AD87F]';
-      statusBox.textContent = 'Testing connection...';
+      statusBox.textContent = 'Checking available models & testing key...';
 
-      setAiConfigStorage({ provider, apiKey });
+      setAiConfigStorage({ provider, apiKey, customModel });
       const testReply = await callGeminiTextAssistant('Reply with exactly: Connected');
       if (testReply) {
         statusBox.className = 'text-[11px] text-[#2AD87F] font-semibold';
-        statusBox.textContent = 'Success! Gemini is live ✓';
+        statusBox.textContent = `Success! Connected using ${window._verifiedGeminiModel || customModel} ✓`;
       } else {
         const reason = window._lastGeminiError || 'Network error';
+        const avail = Array.isArray(window._availableGeminiModels) && window._availableGeminiModels.length
+          ? ` | Available for your key: ${window._availableGeminiModels.slice(0, 5).join(', ')}`
+          : '';
         statusBox.className = 'text-[11px] text-rose-400';
-        statusBox.textContent = `Error: ${reason}. If you are inside the editor Preview, this works once opened in your browser or hosted on GitHub Pages.`;
+        statusBox.textContent = `Error: ${reason}${avail}`;
       }
     }
 
     function saveAiConfig(e) {
       e.preventDefault();
       const provider = document.getElementById('ai-cfg-provider').value;
+      const customModel = document.getElementById('ai-cfg-model')?.value || 'auto';
       const apiKey = (document.getElementById('ai-cfg-key').value || '').trim();
-      setAiConfigStorage({ provider, apiKey });
+      window._verifiedGeminiModel = '';
+      setAiConfigStorage({ provider, apiKey, customModel });
       closeAllModals();
       renderScreen();
       showToast(apiKey ? `Linked to ${provider === 'openai' ? 'ChatGPT' : 'Google Gemini'}!` : 'Using built-in smart planner');

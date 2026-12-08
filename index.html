@@ -1002,10 +1002,22 @@
       return {
         currentScreen: 'home',
         selectedTaskId: null,
+        selectedNoteId: null,
         financeTab: 'Overview',
         taskTab: 'Today',
         habitTab: 'All',
         noteTab: 'All',
+        noteTagFilter: 'All',
+        noteSearchQuery: '',
+        noteDraft: null,
+        customNoteTags: [
+          { name: 'Study', color: '#38BDF8' },
+          { name: 'Business', color: '#2AD87F' },
+          { name: 'Content', color: '#C084FC' },
+          { name: 'Dua', color: '#FBBF24' },
+          { name: 'Ideas', color: '#FB923C' },
+          { name: 'Journal', color: '#22D3EE' }
+        ],
         insightRange: '30D',
         aiTab: 'Day Planner',
         aiPlanPreview: null,
@@ -1097,13 +1109,69 @@
           { id: 3, title: 'Drink 2L Water', streak: '7/7 days', done: true, icon: 'water', rate: 95 }
         ],
         notes: [
-          { id: 1, title: 'Business Ideas', body: 'Create a Malayalam learning toy for kids with interactive audio.', tag: 'Ideas', date: 'Today • 4:20 PM', icon: 'bulb' },
-          { id: 2, title: 'Personal', body: 'Be consistent. Small daily steps compound into real growth.', tag: 'Journal', date: 'Nov 30', icon: 'pencil' }
+          {
+            id: 1,
+            title: 'Business Ideas',
+            body: 'Create a Malayalam learning toy for kids with interactive audio.\nTest voice pronunciation modules with local teachers.',
+            folder: 'Business',
+            tag: 'Business',
+            pinned: true,
+            locked: false,
+            archived: false,
+            checklist: [
+              { id: 11, text: 'Record 20 Malayalam phonics samples', done: true },
+              { id: 12, text: 'Design kid-safe speaker shell', done: false }
+            ],
+            date: 'Today • 4:20 PM',
+            icon: 'bulb'
+          },
+          {
+            id: 2,
+            title: 'Study Notes',
+            body: 'Islamic theology & AI — key ethical points to explore.\nFocus on accountability, human dignity, and beneficial knowledge.',
+            folder: 'Study',
+            tag: 'Study',
+            pinned: false,
+            locked: false,
+            archived: false,
+            checklist: [],
+            date: 'Yesterday',
+            icon: 'book'
+          },
+          {
+            id: 3,
+            title: 'Personal Reflection',
+            body: 'Be consistent. Small daily steps compound into real growth.',
+            folder: 'Personal',
+            tag: 'Journal',
+            pinned: false,
+            locked: false,
+            archived: false,
+            checklist: [],
+            date: 'Nov 30',
+            icon: 'pencil'
+          }
         ],
         goals: [
           { id: 1, title: 'New laptop', saved: 18500, target: 65000, deadline: 'Aug 2027' }
         ]
       };
+    }
+    function autoSaveNoteDraft() {
+      const titleEl = document.getElementById('note-title');
+      const bodyEl = document.getElementById('note-body');
+      const folderEl = document.getElementById('note-folder');
+      const tagEl = document.getElementById('note-tag');
+      if (!titleEl || !bodyEl) return;
+      state.noteDraft = {
+        title: titleEl.value,
+        body: bodyEl.value,
+        folder: folderEl ? folderEl.value : 'Personal',
+        tag: tagEl ? tagEl.value : 'Ideas'
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
     }
 
     function loadInitialState() {
@@ -2518,14 +2586,36 @@
       `;
     }
 
-    /* SCREEN 6: NOTES */
+    /* SCREEN 6: UPGRADED NOTES (PIN, FOLDERS, CUSTOM TAGS, CHECKLISTS, TEMPLATES, PIN-LOCK & NOTE-TO-TASKS) */
+    function getNoteTagColor(tagName) {
+      const tags = state.customNoteTags || [];
+      const found = tags.find(t => t.name.toLowerCase() === (tagName || '').toLowerCase());
+      return found ? found.color : '#2AD87F';
+    }
+
+    function countWords(text) {
+      const cleaned = (text || '').trim();
+      return cleaned ? cleaned.split(/\s+/).length : 0;
+    }
+
     function renderNotesScreen() {
-      const filtered = state.notes.filter(n => state.noteTab === 'All' || n.tag === state.noteTab);
-      const noteIcons = {
-        bulb: `<div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg></div>`,
-        book: `<div class="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>`,
-        pencil: `<div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-[#2AD87F] flex items-center justify-center shrink-0"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>`
-      };
+      const folders = ['All', 'Study', 'Business', 'Personal', 'Content', 'Archived'];
+      const currentFolder = state.noteTab || 'All';
+      const currentTag = state.noteTagFilter || 'All';
+      const q = (state.noteSearchQuery || '').trim().toLowerCase();
+      const allTags = state.customNoteTags || [];
+
+      const filtered = (state.notes || [])
+        .filter(n => {
+          const isArchived = Boolean(n.archived);
+          if (currentFolder === 'Archived') return isArchived;
+          if (isArchived) return false;
+          if (currentFolder !== 'All' && (n.folder || 'Personal') !== currentFolder) return false;
+          if (currentTag !== 'All' && (n.tag || '') !== currentTag) return false;
+          if (q && !(n.title || '').toLowerCase().includes(q) && !(n.body || '').toLowerCase().includes(q)) return false;
+          return true;
+        })
+        .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0));
 
       return `
         <header class="flex items-center justify-between pt-1">
@@ -2534,48 +2624,407 @@
           </button>
           <h1 class="text-base font-bold text-white">Notes</h1>
           <div class="flex items-center gap-1.5">
-            <button onclick="openFormModal('note')" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-[11px] font-medium text-[#2AD87F]">+ Add</button>
-            <button onclick="confirmSectionReset('notes')" class="px-2.5 py-1 rounded-full bg-rose-500/15 hover:bg-rose-500/25 text-[11px] font-medium text-rose-400">Reset</button>
+            <button onclick="openNoteTemplatesModal()" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 text-[11px] font-medium text-emerald-200">Templates</button>
+            <button onclick="openFormModal('note')" class="px-2.5 py-1 rounded-full bg-[#2AD87F] text-[#05120B] text-[11px] font-bold">+ Note</button>
           </div>
         </header>
 
-        <div class="grid grid-cols-3 gap-2">
-          ${['All', 'Ideas', 'Journal'].map(tab => `
-            <button onclick="setNoteTab('${tab}')" class="py-1.5 rounded-full text-xs font-medium transition ${state.noteTab === tab ? 'bg-[#2AD87F] text-[#05120B] font-semibold' : 'bg-[#132019] text-[#849A8E]'}">
-              ${tab}
+        <!-- Search + Export Bar -->
+        <div class="flex items-center gap-2">
+          <div class="flex-1 flex items-center gap-2 rounded-2xl bg-[#132019] border border-white/10 px-3 py-2">
+            <svg class="w-3.5 h-3.5 text-[#849A8E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5" stroke-linecap="round"/></svg>
+            <input type="text" value="${(state.noteSearchQuery || '').replace(/"/g, '&quot;')}" oninput="state.noteSearchQuery=this.value; renderScreen();" placeholder="Search notes or tags..." class="flex-1 bg-transparent text-xs text-white focus:outline-none" />
+            ${q ? `<button onclick="state.noteSearchQuery=''; renderScreen();" class="text-[10px] text-[#849A8E]">✕</button>` : ''}
+          </div>
+          <button onclick="exportAllNotesText()" title="Export all notes" class="px-3 py-2 rounded-2xl bg-[#132019] border border-white/10 text-[11px] font-semibold text-[#2AD87F] shrink-0">Export</button>
+        </div>
+
+        <!-- Notebooks / Folders Strip -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          ${folders.map(f => `
+            <button onclick="setNoteTab('${f}')" class="px-3 py-1.5 rounded-full text-[11px] font-semibold shrink-0 transition ${currentFolder === f ? 'bg-[#2AD87F] text-[#05120B]' : 'bg-[#132019] text-[#849A8E]'}">
+              ${f}
             </button>
           `).join('')}
         </div>
 
+        <!-- Custom Color Tags Filter Strip -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button onclick="state.noteTagFilter='All'; renderScreen();" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold shrink-0 border ${currentTag === 'All' ? 'bg-white/15 border-white/30 text-white' : 'bg-[#0C1812] border-white/5 text-[#849A8E]'}">
+            All Tags
+          </button>
+          ${allTags.map(tg => {
+            const active = currentTag === tg.name;
+            return `
+              <button onclick="state.noteTagFilter='${tg.name}'; renderScreen();" class="px-2.5 py-1 rounded-lg text-[10px] font-semibold shrink-0 flex items-center gap-1.5 border transition ${active ? 'bg-white/15 text-white' : 'bg-[#0C1812] border-white/5 text-[#849A8E]'}" style="${active ? `border-color:${tg.color}` : ''}">
+                <span class="w-2 h-2 rounded-full" style="background:${tg.color}"></span>
+                <span>${tg.name}</span>
+              </button>
+            `;
+          }).join('')}
+          <button onclick="openAddNoteTagModal()" class="px-2.5 py-1 rounded-lg bg-white/5 border border-dashed border-white/15 text-[10px] font-semibold text-[#2AD87F] shrink-0">+ Tag</button>
+        </div>
+
+        <!-- Notes Cards -->
         ${filtered.length === 0 ? `
-          <div class="rounded-2xl bg-[#132019] border border-white/5 p-8 text-center">
-            <p class="text-xs text-[#849A8E]">No notes saved yet.</p>
-            <button onclick="openFormModal('note')" class="mt-3 px-4 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-semibold">+ Write First Note</button>
+          <div class="rounded-3xl bg-[#132019] border border-white/5 p-8 text-center space-y-3">
+            <p class="text-xs text-[#849A8E]">No notes in ${currentFolder}${currentTag !== 'All' ? ` (#${currentTag})` : ''}.</p>
+            <div class="flex justify-center gap-2">
+              <button onclick="openNoteTemplatesModal()" class="px-3.5 py-2 rounded-xl bg-white/10 text-xs font-semibold text-white">Use Template</button>
+              <button onclick="openFormModal('note')" class="px-4 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">+ New Note</button>
+            </div>
           </div>
         ` : `
           <div class="space-y-3">
-            ${filtered.map(n => `
-              <div onclick="openEditItemModal('note', ${JSON.stringify(n).replace(/"/g, '&quot;')})" class="cursor-pointer rounded-2xl bg-[#132019] border border-white/5 p-3.5 flex items-start justify-between gap-3 active:scale-[0.99] transition">
-                <div class="flex items-start gap-3 min-w-0">
-                  ${noteIcons[n.icon] || noteIcons.pencil}
-                  <div class="min-w-0">
-                    <div class="text-xs font-semibold text-white">${n.title}</div>
-                    <p class="text-[11px] text-[#849A8E] mt-1 leading-relaxed">${n.body}</p>
-                    <div class="text-[10px] text-zinc-500 mt-1.5">${n.date}</div>
+            ${filtered.map(n => {
+              const tagColor = getNoteTagColor(n.tag);
+              const checklist = Array.isArray(n.checklist) ? n.checklist : [];
+              const doneChecks = checklist.filter(c => c.done).length;
+              const words = countWords(n.body);
+              return `
+                <div onclick="openNoteDetailModal(${n.id})" class="cursor-pointer rounded-3xl bg-[#132019] hover:bg-[#17271E] border ${n.pinned ? 'border-[#2AD87F]/45' : 'border-white/10'} p-4 space-y-2.5 active:scale-[0.99] transition">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      ${n.pinned ? `<span class="px-2 py-0.5 rounded-md bg-[#2AD87F]/15 text-[#2AD87F] text-[9px] font-bold uppercase">Pinned</span>` : ''}
+                      <span class="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase" style="background:${tagColor}22; color:${tagColor}">${n.tag || 'Note'}</span>
+                      <span class="text-[10px] text-[#849A8E]">• ${n.folder || 'Personal'}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="event.stopPropagation(); toggleNotePin(${n.id})" title="Pin / Unpin" class="px-1.5 py-0.5 rounded-lg text-[11px] ${n.pinned ? 'text-[#2AD87F]' : 'text-zinc-500 hover:text-white'}">
+                        ${n.pinned ? '★' : '☆'}
+                      </button>
+                      <button type="button" onclick="event.stopPropagation(); toggleNoteLock(${n.id})" title="Lock / Unlock Note" class="px-1.5 py-0.5 rounded-lg text-[10px] ${n.locked ? 'text-amber-400' : 'text-zinc-500 hover:text-white'}">
+                        ${n.locked ? 'Locked' : 'Lock'}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 class="text-sm font-bold text-white leading-snug">${n.title}</h3>
+                    ${n.locked ? `
+                      <p class="text-[11px] text-amber-300/80 mt-1">Private note protected by PIN. Tap to unlock &amp; read.</p>
+                    ` : `
+                      <p class="text-xs text-white/80 mt-1 leading-relaxed" style="white-space:pre-line; line-height:1.65;">${(n.body || '').slice(0, 160)}${(n.body || '').length > 160 ? '...' : ''}</p>
+                    `}
+                  </div>
+
+                  ${!n.locked && checklist.length > 0 ? `
+                    <div class="rounded-xl bg-[#0C1812] border border-white/5 px-3 py-2 flex items-center justify-between text-[10px]">
+                      <span class="text-emerald-300 font-semibold">Checklist: ${doneChecks}/${checklist.length} done</span>
+                      <span class="text-[#849A8E]">Tap to tick items ›</span>
+                    </div>
+                  ` : ''}
+
+                  <div class="flex items-center justify-between pt-1 border-t border-white/5 text-[10px] text-[#849A8E]">
+                    <span>${n.date || 'Today'} • ${words} words</span>
+                    <div class="flex items-center gap-2">
+                      ${!n.locked ? `<button type="button" onclick="event.stopPropagation(); turnNoteIntoTasks(${n.id})" class="text-[#2AD87F] font-semibold hover:underline">→ Tasks</button>` : ''}
+                      <button type="button" onclick="event.stopPropagation(); deleteItem('note', ${n.id})" class="text-zinc-500 hover:text-rose-400">Delete</button>
+                    </div>
                   </div>
                 </div>
-                <span class="text-[11px] text-[#849A8E] shrink-0">Edit</span>
-              </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         `}
+      `;
+    }
 
-        <div class="flex justify-end pt-2">
-          <button onclick="openFormModal('note')" aria-label="New Note" class="w-11 h-11 rounded-full bg-[#2AD87F] text-[#05120B] flex items-center justify-center shadow-fab active:scale-95 transition">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-          </button>
+    function toggleNotePin(id) {
+      const n = (state.notes || []).find(x => x.id === id);
+      if (!n) return;
+      n.pinned = !n.pinned;
+      saveState();
+      renderScreen();
+      showToast(n.pinned ? 'Note pinned to top' : 'Note unpinned');
+    }
+
+    function toggleNoteLock(id) {
+      const n = (state.notes || []).find(x => x.id === id);
+      if (!n) return;
+      if (!state.pinCode) {
+        showToast('Set a 4-digit PIN first in More → PIN Lock');
+        openPinSettingsModal();
+        return;
+      }
+      n.locked = !n.locked;
+      saveState();
+      renderScreen();
+      showToast(n.locked ? 'Note locked with PIN' : 'Note unlocked');
+    }
+
+    function openNoteDetailModal(id, unlocked = false) {
+      const n = (state.notes || []).find(x => x.id === id);
+      if (!n) return;
+      if (n.locked && !unlocked && state.pinCode) {
+        openBackdrop();
+        const modal = document.getElementById('form-modal');
+        modal.classList.remove('hidden');
+        document.getElementById('form-modal-content').innerHTML = `
+          <h3 class="text-sm font-bold text-white mb-1">Private Note Locked</h3>
+          <p class="text-[11px] text-[#849A8E] mb-3">Enter your 4-digit PIN to view "${n.title}".</p>
+          <form onsubmit="event.preventDefault(); if(document.getElementById('note-unlock-pin').value===state.pinCode){openNoteDetailModal(${n.id}, true);}else{showToast('Wrong PIN');}" class="space-y-3">
+            <input id="note-unlock-pin" type="password" inputmode="numeric" maxlength="4" required placeholder="••••" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-center text-base tracking-[0.5em] text-white" />
+            <div class="flex gap-2">
+              <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
+              <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Unlock</button>
+            </div>
+          </form>
+        `;
+        return;
+      }
+
+      openBackdrop();
+      const modal = document.getElementById('form-modal');
+      modal.classList.remove('hidden');
+      const checklist = Array.isArray(n.checklist) ? n.checklist : [];
+      const allTags = state.customNoteTags || [];
+
+      document.getElementById('form-modal-content').innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-bold text-[#2AD87F] uppercase">${n.folder || 'Personal'} • ${countWords(n.body)} words</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="toggleArchiveNote(${n.id})" class="px-2 py-1 rounded-lg bg-white/5 text-[10px] text-[#849A8E]">${n.archived ? 'Unarchive' : 'Archive'}</button>
+            <button type="button" onclick="closeAllModals()" class="w-7 h-7 rounded-full bg-white/5 text-xs text-[#849A8E]">✕</button>
+          </div>
+        </div>
+
+        <form onsubmit="saveNoteDetailEdits(event, ${n.id})" class="space-y-3">
+          <input id="nd-title" type="text" required value="${(n.title || '').replace(/"/g, '&quot;')}" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-sm font-bold text-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="nd-folder" class="rounded-xl bg-[#0D1A13] border border-white/10 px-2.5 py-1.5 text-xs text-white">
+              ${['Personal', 'Study', 'Business', 'Content'].map(f => `<option value="${f}" ${(n.folder || 'Personal') === f ? 'selected' : ''}>${f}</option>`).join('')}
+            </select>
+            <select id="nd-tag" class="rounded-xl bg-[#0D1A13] border border-white/10 px-2.5 py-1.5 text-xs text-white">
+              ${allTags.map(tg => `<option value="${tg.name}" ${n.tag === tg.name ? 'selected' : ''}>${tg.name}</option>`).join('')}
+            </select>
+          </div>
+          <textarea id="nd-body" rows="5" style="line-height:1.7;" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white">${n.body || ''}</textarea>
+
+          <!-- Checklist Inside Note -->
+          <div class="rounded-2xl bg-[#0C1812] border border-white/5 p-3 space-y-2">
+            <div class="text-[11px] font-bold text-white">Note Checklist</div>
+            ${checklist.map(c => `
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" onclick="toggleNoteChecklistItem(${n.id}, ${c.id})" class="flex items-center gap-2 text-left flex-1 min-w-0">
+                  <span class="w-4 h-4 rounded flex items-center justify-center shrink-0 ${c.done ? 'bg-[#2AD87F] text-[#05120B] font-bold text-[10px]' : 'border border-zinc-500'}">${c.done ? '✓' : ''}</span>
+                  <span class="text-xs truncate ${c.done ? 'line-through text-[#849A8E]' : 'text-white'}">${c.text}</span>
+                </button>
+                <button type="button" onclick="removeNoteChecklistItem(${n.id}, ${c.id})" class="text-[10px] text-zinc-500 hover:text-rose-400">✕</button>
+              </div>
+            `).join('')}
+            <div class="flex gap-1.5 pt-1">
+              <input id="nd-new-check" type="text" placeholder="Add checklist item..." class="flex-1 rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-xs text-white" />
+              <button type="button" onclick="addNoteChecklistItem(${n.id})" class="px-3 py-1.5 rounded-lg bg-[#2AD87F]/20 text-[#2AD87F] text-xs font-bold">+ Add</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="turnNoteIntoTasks(${n.id})" class="py-2 rounded-xl bg-sky-500/15 text-sky-400 text-xs font-bold">→ Make Tasks</button>
+            <button type="button" onclick="copySingleNote(${n.id})" class="py-2 rounded-xl bg-white/5 text-white text-xs font-semibold">Copy Text</button>
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="deleteItem('note', ${n.id}); closeAllModals();" class="px-3 py-2 rounded-xl bg-rose-500/15 text-xs text-rose-400">Delete</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Save Changes</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function saveNoteDetailEdits(e, id) {
+      e.preventDefault();
+      const n = (state.notes || []).find(x => x.id === id);
+      if (n) {
+        n.title = document.getElementById('nd-title').value.trim();
+        n.folder = document.getElementById('nd-folder').value;
+        n.tag = document.getElementById('nd-tag').value;
+        n.body = document.getElementById('nd-body').value.trim();
+        n.date = 'Edited just now';
+      }
+      saveState();
+      closeAllModals();
+      renderScreen();
+      showToast('Note updated');
+    }
+
+    function toggleNoteChecklistItem(noteId, checkId) {
+      const n = (state.notes || []).find(x => x.id === noteId);
+      const item = n && (n.checklist || []).find(c => c.id === checkId);
+      if (item) {
+        item.done = !item.done;
+        saveState();
+        openNoteDetailModal(noteId, true);
+      }
+    }
+
+    function addNoteChecklistItem(noteId) {
+      const inp = document.getElementById('nd-new-check');
+      const txt = (inp?.value || '').trim();
+      if (!txt) return;
+      const n = (state.notes || []).find(x => x.id === noteId);
+      if (!n) return;
+      n.checklist = n.checklist || [];
+      n.checklist.push({ id: Date.now(), text: txt, done: false });
+      saveState();
+      openNoteDetailModal(noteId, true);
+    }
+
+    function removeNoteChecklistItem(noteId, checkId) {
+      const n = (state.notes || []).find(x => x.id === noteId);
+      if (!n) return;
+      n.checklist = (n.checklist || []).filter(c => c.id !== checkId);
+      saveState();
+      openNoteDetailModal(noteId, true);
+    }
+
+    function toggleArchiveNote(noteId) {
+      const n = (state.notes || []).find(x => x.id === noteId);
+      if (!n) return;
+      n.archived = !n.archived;
+      saveState();
+      closeAllModals();
+      renderScreen();
+      showToast(n.archived ? 'Note archived' : 'Note restored from archive');
+    }
+
+    function turnNoteIntoTasks(noteId) {
+      const n = (state.notes || []).find(x => x.id === noteId);
+      if (!n) return;
+      const unchecked = (n.checklist || []).filter(c => !c.done).map(c => c.text);
+      const lines = unchecked.length > 0
+        ? unchecked
+        : (n.body || '').split('\n').map(l => l.replace(/^[-•*]\s*/, '').trim()).filter(Boolean).slice(0, 5);
+      if (lines.length === 0) return showToast('No action lines found in note');
+
+      const todayISO = getTodayISO();
+      lines.slice().reverse().forEach((line, idx) => {
+        state.tasks.unshift({
+          id: Date.now() + idx + 1,
+          title: line,
+          folder: n.folder === 'Study' ? 'Study' : n.folder === 'Business' ? 'Work' : 'Personal',
+          phone: '',
+          steps: [],
+          dueDate: todayISO,
+          time: '10:00 AM',
+          done: false,
+          badge: 'star',
+          group: 'Today',
+          repeat: 'none',
+          note: `From note: ${n.title}`
+        });
+      });
+      saveState();
+      closeAllModals();
+      navigate('tasks');
+      showToast(`Created ${lines.length} task${lines.length === 1 ? '' : 's'} from note!`);
+    }
+
+    function openAddNoteTagModal() {
+      openBackdrop();
+      const modal = document.getElementById('form-modal');
+      modal.classList.remove('hidden');
+      document.getElementById('form-modal-content').innerHTML = `
+        <h3 class="text-sm font-bold text-white mb-3">Create Custom Note Tag</h3>
+        <form onsubmit="saveCustomNoteTag(event)" class="space-y-3">
+          <input id="custom-tag-name" type="text" required placeholder="Tag name (e.g., Dua, Content, Books)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
+          <div>
+            <label class="text-[10px] text-[#849A8E] block mb-1">Tag Color</label>
+            <select id="custom-tag-color" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white">
+              <option value="#2AD87F">Emerald Green</option>
+              <option value="#38BDF8">Sky Blue</option>
+              <option value="#C084FC">Purple</option>
+              <option value="#FBBF24">Amber Gold</option>
+              <option value="#FB7185">Rose Pink</option>
+            </select>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
+            <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Add Tag</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function saveCustomNoteTag(e) {
+      e.preventDefault();
+      const name = (document.getElementById('custom-tag-name').value || '').trim();
+      const color = document.getElementById('custom-tag-color').value;
+      if (!name) return;
+      state.customNoteTags = state.customNoteTags || [];
+      state.customNoteTags.push({ name, color });
+      state.noteTagFilter = name;
+      saveState();
+      closeAllModals();
+      renderScreen();
+      showToast(`Tag "${name}" created`);
+    }
+
+    function openNoteTemplatesModal() {
+      openBackdrop();
+      const modal = document.getElementById('form-modal');
+      modal.classList.remove('hidden');
+      const templates = [
+        { name: 'Daily Journal', folder: 'Personal', tag: 'Journal', body: 'What went well today?\n- \n\nOne thing I am grateful for:\n- \n\nFocus for tomorrow:\n- ', checklist: ['Morning gratitude', 'Evening review'] },
+        { name: 'Study Summary', folder: 'Study', tag: 'Study', body: 'Topic / Book:\n\nKey Takeaways:\n- \n\nFavorite Quote:\n""\n\nWhat to explore next:\n- ', checklist: ['Review notes', 'Summarize in own words'] },
+        { name: 'Content Idea', folder: 'Content', tag: 'Content', body: 'Hook / Headline:\n\nMain Points:\n1. \n2. \n\nCall to Action (CTA):\n', checklist: ['Write draft', 'Record / Design', 'Publish'] },
+        { name: 'Project & Meeting Plan', folder: 'Business', tag: 'Business', body: 'Objective:\n\nKey Decisions:\n- \n\nNext Action Steps:\n- ', checklist: ['Send follow-up', 'Schedule next check-in'] }
+      ];
+      document.getElementById('form-modal-content').innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-sm font-bold text-white">Choose Note Template</h3>
+          <button type="button" onclick="closeAllModals()" class="text-xs text-[#849A8E]">✕</button>
+        </div>
+        <div class="space-y-2">
+          ${templates.map((tpl, idx) => `
+            <button type="button" onclick="useNoteTemplate(${idx})" class="w-full p-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-left">
+              <div class="text-xs font-bold text-white">${tpl.name}</div>
+              <div class="text-[10px] text-[#849A8E] mt-0.5">${tpl.folder} • #${tpl.tag}</div>
+            </button>
+          `).join('')}
         </div>
       `;
+      window._auraNoteTemplates = templates;
+    }
+
+    function useNoteTemplate(idx) {
+      const tpl = (window._auraNoteTemplates || [])[idx];
+      if (!tpl) return;
+      state.noteDraft = {
+        title: tpl.name,
+        body: tpl.body,
+        folder: tpl.folder,
+        tag: tpl.tag,
+        checklist: tpl.checklist
+      };
+      openFormModal('note');
+    }
+
+    function copySingleNote(id) {
+      const n = (state.notes || []).find(x => x.id === id);
+      if (!n) return;
+      const text = `${n.title}\n[${n.folder || 'Personal'} • #${n.tag || 'Note'}]\n\n${n.body}`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Note copied to clipboard!');
+    }
+
+    function exportAllNotesText() {
+      const notes = state.notes || [];
+      if (notes.length === 0) return showToast('No notes to export');
+      const content = notes.map(n => `=== ${n.title} (${n.folder || 'Personal'} | #${n.tag || 'Note'}) ===\n${n.locked ? '[Locked Private Note]' : n.body}\n`).join('\n');
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `aura-notes-${getTodayISO()}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Exported all notes!');
     }
 
     /* SCREEN 7: INSIGHTS */
@@ -3888,72 +4337,6 @@
           </form>
         `;
       } else if (type === 'habit') {
-        box.innerHTML = `
-          <h3 class="text-sm font-bold text-white mb-3">Edit Habit</h3>
-          <form onsubmit="saveEditedItem(event, 'habit', ${item.id})" class="space-y-3">
-            <input id="edit-title" type="text" required value="${item.title}" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
-            <div class="flex gap-2 pt-1">
-              <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
-              <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Update</button>
-            </div>
-          </form>
-        `;
-      }
-    }
-
-    function saveEditedItem(e, type, id) {
-      e.preventDefault();
-      if (type === 'task') {
-        const t = state.tasks.find(x => x.id === id);
-        if (t) {
-          const dueDate = document.getElementById('edit-date').value || getTodayISO();
-          const stepInputs = Array.from(document.querySelectorAll('.edit-step-input'));
-          const parsedSteps = stepInputs
-            .map((inp, idx) => ({
-              id: Date.now() + idx,
-              text: inp.value.trim(),
-              done: inp.dataset.stepDone === '1'
-            }))
-            .filter(s => s.text.length > 0);
-
-          t.title = document.getElementById('edit-title').value.trim();
-          t.folder = document.getElementById('edit-folder').value || 'Personal';
-          t.phone = (document.getElementById('edit-phone').value || '').trim();
-          t.steps = parsedSteps;
-          t.dueDate = dueDate;
-          t.group = dueDate > getTodayISO() ? 'Upcoming' : 'Today';
-          t.time = document.getElementById('edit-time').value.trim();
-          t.badge = document.getElementById('edit-badge').value;
-          t.repeat = document.getElementById('edit-repeat').value;
-          t.note = document.getElementById('edit-note').value.trim();
-        }
-      } else if (type === 'expense') {
-        const tx = state.transactions.find(x => x.id === id);
-        if (tx) {
-          const oldAmt = tx.amount;
-          const newAmt = Number(document.getElementById('edit-amount').value) || tx.amount;
-          const diff = newAmt - oldAmt;
-          if (tx.type === 'income') {
-            state.balance = Math.max(0, state.balance + diff);
-            state.income = Math.max(0, state.income + diff);
-          } else {
-            state.balance = Math.max(0, state.balance - diff);
-          }
-          const newDate = document.getElementById('edit-date') ? document.getElementById('edit-date').value : tx.date;
-          tx.title = document.getElementById('edit-title').value.trim();
-          tx.amount = newAmt;
-          tx.category = document.getElementById('edit-cat').value;
-          tx.date = newDate || getTodayISO();
-          tx.time = formatTaskDateLabel(tx.date);
-          tx.repeat = document.getElementById('edit-repeat').value;
-        }
-      } else if (type === 'note') {
-        const n = state.notes.find(x => x.id === id);
-        if (n) {
-          n.title = document.getElementById('edit-title').value.trim();
-          n.body = document.getElementById('edit-body').value.trim();
-        }
-      } else if (type === 'habit') {
         const h = state.habits.find(x => x.id === id);
         if (h) {
           h.title = document.getElementById('edit-title').value.trim();
@@ -4182,9 +4565,6 @@
       showToast('Budgets updated!');
     }
 
-    /* ==========================================================================
-       INTERACTIVE STATE MUTATIONS
-       ========================================================================== */
     function setFinanceTab(tab) { state.financeTab = tab; renderScreen(); }
     function setTaskTab(tab) { state.taskTab = tab; renderScreen(); }
     function setHabitTab(tab) { state.habitTab = tab; renderScreen(); }
@@ -4333,7 +4713,7 @@
 
     function confirmSectionReset(section) {
       const labels = {
-        finance: 'Reset Finance (Balance, Income, Expected & Transactions) to ₹0?',
+        finance: 'Reset Finance (Balance, Income & Transactions) to ₹0?',
         tasks: 'Clear all Tasks in this section?',
         habits: 'Clear all Habits in this section?',
         notes: 'Clear all Notes in this section?',
@@ -4435,9 +4815,6 @@
       showToast('Balance & Income updated');
     }
 
-    /* ==========================================================================
-       MODALS: QUICK ADD, MORE MENU & FORMS
-       ========================================================================== */
     function openBackdrop() {
       document.getElementById('modal-backdrop').classList.remove('hidden');
     }
@@ -4459,9 +4836,9 @@
             <span class="w-8 h-8 rounded-xl bg-[#2AD87F] text-[#05120B] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4.3 10.7l5.8-1.9L12 3z"/></svg></span>
             <div><div class="text-xs font-bold text-white">AI Day Plan</div><div class="text-[10px] text-emerald-200/80">Auto schedule</div></div>
           </button>
-          <button onclick="openFormModal('expected')" class="p-3 rounded-2xl bg-sky-500/15 border border-sky-500/25 hover:bg-sky-500/20 flex items-center gap-2.5 text-left">
-            <span class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0 font-bold text-xs">⇄</span>
-            <div><div class="text-xs font-bold text-white">Expected</div><div class="text-[10px] text-sky-400">Income / Bill</div></div>
+          <button onclick="state.aiTab='Budget Planner'; navigate('ai')" class="p-3 rounded-2xl bg-[#2AD87F]/15 border border-[#2AD87F]/35 hover:bg-[#2AD87F]/20 flex items-center gap-2.5 text-left">
+            <span class="w-8 h-8 rounded-xl bg-[#2AD87F] text-[#05120B] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M16 13h2"/></svg></span>
+            <div><div class="text-xs font-bold text-white">AI Budget</div><div class="text-[10px] text-emerald-200/80">Smart limits</div></div>
           </button>
           <button onclick="openFormModal('income')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
             <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-[#2AD87F] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
@@ -4470,6 +4847,10 @@
           <button onclick="openFormModal('expense')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
             <span class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a3 3 0 013-3h12a3 3 0 013 3v2h-5a3 3 0 000 6h5v2a3 3 0 01-3 3H6a3 3 0 01-3-3V6zm13 5a1 1 0 100 2h5v-2h-5z"/></svg></span>
             <div><div class="text-xs font-semibold text-white">Expense</div><div class="text-[10px] text-[#849A8E]">Log by date</div></div>
+          </button>
+          <button onclick="openFormModal('expected')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left col-span-2">
+            <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0 font-bold text-xs">⇄</span>
+            <div><div class="text-xs font-semibold text-white">Expected Income / Expense</div><div class="text-[10px] text-[#849A8E]">Schedule future payouts &amp; upcoming bills</div></div>
           </button>
           <button onclick="openFormModal('task')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
             <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/></svg></span>
@@ -4483,9 +4864,9 @@
             <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V4zm4 7h6v1.5H9V11zm0 3.5h4V16H9v-1.5z"/></svg></span>
             <div><div class="text-xs font-semibold text-white">Note</div><div class="text-[10px] text-[#849A8E]">Save thought</div></div>
           </button>
-          <button onclick="openFormModal('debtCredit')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
-            <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
-            <div><div class="text-xs font-semibold text-white">Debt / Credit</div><div class="text-[10px] text-[#849A8E]">Lent &amp; borrowed</div></div>
+          <button onclick="openFormModal('goal')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
+            <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-[#2AD87F] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
+            <div><div class="text-xs font-semibold text-white">Goal</div><div class="text-[10px] text-[#849A8E]">Savings target</div></div>
           </button>
         </div>
       `;
@@ -4508,7 +4889,7 @@
           </button>
           <button onclick="navigate('notes')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
             <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V4zm4 7h6v1.5H9V11zm0 3.5h4V16H9v-1.5z"/></svg></span>
-            <div><div class="text-xs font-semibold text-white">Notes</div><div class="text-[10px] text-[#849A8E]">Ideas &amp; journal</div></div>
+            <div><div class="text-xs font-semibold text-white">Notes</div><div class="text-[10px] text-[#849A8E]">Notebooks &amp; tags</div></div>
           </button>
           <button onclick="navigate('goals')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
             <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-[#2AD87F] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
@@ -4546,10 +4927,45 @@
       const box = document.getElementById('form-modal-content');
       const cur = state.profile.currency || '₹';
 
-      if (type === 'income') {
+      if (type === 'expected') {
+        const defaultExpDate = getOffsetDateISO(5);
+        box.innerHTML = `
+          <h3 class="text-sm font-bold text-white mb-3">Add Expected Income or Expense</h3>
+          <form onsubmit="submitExpectedItem(event)" class="space-y-3">
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Type</label>
+              <select id="expd-kind" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]">
+                <option value="income">Expected Income (Salary / Client Payout)</option>
+                <option value="expense">Expected Expense (Upcoming Bill / Rent / EMI)</option>
+              </select>
+            </div>
+            <input id="expd-title" type="text" required placeholder="Title (e.g., Client Invoice, House Rent)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="expd-amount" type="number" required min="1" placeholder="Amount (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+              <select id="expd-cat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
+                <option value="Salary">Salary</option>
+                <option value="Freelance">Freelance</option>
+                <option value="Business">Business</option>
+                <option value="Bills">Bills</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Expected Date</label>
+              <input id="expd-date" type="date" value="${defaultExpDate}" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
+              <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Save Expected</button>
+            </div>
+          </form>
+        `;
+      } else if (type === 'income') {
         const todayISO = getTodayISO();
         box.innerHTML = `
-          <h3 class="text-sm font-bold text-white mb-3">Add Income by Date</h3>
+          <h3 class="text-sm font-bold text-white mb-3">Add Income</h3>
           <form onsubmit="submitIncome(event)" class="space-y-3">
             <input id="inc-title" type="text" required placeholder="Source (e.g., Monthly Salary, Freelance)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
             <div class="grid grid-cols-2 gap-2">
@@ -4576,41 +4992,6 @@
             </div>
           </form>
         `;
-      } else if (type === 'expected') {
-        const defaultExpDate = getOffsetDateISO(5);
-        box.innerHTML = `
-          <h3 class="text-sm font-bold text-white mb-3">Add Expected Income or Expense</h3>
-          <form onsubmit="submitExpectedItem(event)" class="space-y-3">
-            <div>
-              <label class="text-[10px] text-[#849A8E] block mb-1">Type</label>
-              <select id="expd-kind" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]">
-                <option value="income">Expected Income (Salary, Client Payout, Refund)</option>
-                <option value="expense">Expected Expense (Rent, EMI, Upcoming Bill)</option>
-              </select>
-            </div>
-            <input id="expd-title" type="text" required placeholder="Title (e.g., Client Invoice, House Rent)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
-            <div class="grid grid-cols-2 gap-2">
-              <input id="expd-amount" type="number" required min="1" placeholder="Amount (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
-              <select id="expd-cat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
-                <option value="Salary">Salary</option>
-                <option value="Freelance">Freelance</option>
-                <option value="Business">Business</option>
-                <option value="Bills">Bills</option>
-                <option value="Food">Food</option>
-                <option value="Travel">Travel</option>
-                <option value="Others">Others</option>
-              </select>
-            </div>
-            <div>
-              <label class="text-[10px] text-[#849A8E] block mb-1">Expected Date</label>
-              <input id="expd-date" type="date" value="${defaultExpDate}" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
-            </div>
-            <div class="flex gap-2 pt-1">
-              <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
-              <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Save Expected</button>
-            </div>
-          </form>
-        `;
       } else if (type === 'debtCredit') {
         const defaultDue = getOffsetDateISO(3);
         box.innerHTML = `
@@ -4623,10 +5004,10 @@
                 <option value="credit">Credit (Money Owed to Me / To Receive)</option>
               </select>
             </div>
-            <input id="dc-title" type="text" required placeholder="Title (e.g., Lent to Friend, Balance)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            <input id="dc-title" type="text" required placeholder="Title (e.g., Lent to Friend, Loan)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
             <div class="grid grid-cols-2 gap-2">
               <input id="dc-amount" type="number" required min="1" placeholder="Amount (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
-              <input id="dc-person" type="text" placeholder="Person / Payee" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+              <input id="dc-person" type="text" placeholder="Person Name" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
             </div>
             <div>
               <label class="text-[10px] text-[#849A8E] block mb-1">Due Date</label>
@@ -4644,7 +5025,7 @@
         box.innerHTML = `
           <h3 class="text-sm font-bold text-white mb-3">Add Expense by Date</h3>
           <form onsubmit="submitExpense(event)" class="space-y-3">
-            <input id="exp-title" type="text" required placeholder="Title (e.g., Coffee, Groceries)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            <input id="exp-title" type="text" required placeholder="Title (e.g., Lunch, Fuel, Groceries)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
             <div class="grid grid-cols-2 gap-2">
               <input id="exp-amount" type="number" required min="1" placeholder="Amount (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
               <select id="exp-cat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
@@ -4802,40 +5183,32 @@
           </form>
         `;
       } else if (type === 'note') {
+        const allTags = state.customNoteTags || [];
+        const draft = state.noteDraft || { title: '', body: '', folder: 'Personal', tag: 'Ideas', checklist: [] };
         box.innerHTML = `
-          <h3 class="text-sm font-bold text-white mb-3">New Note</h3>
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-white">New Note</h3>
+            <span class="text-[10px] text-[#2AD87F]">Auto-saving draft</span>
+          </div>
           <form onsubmit="submitNote(event)" class="space-y-3">
-            <input id="note-title" type="text" required placeholder="Note title" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
-            <textarea id="note-body" rows="3" required placeholder="Write your note..." class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]"></textarea>
-            <select id="note-tag" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
-              <option value="Ideas">Ideas</option>
-              <option value="Journal">Journal</option>
-            </select>
+            <input id="note-title" type="text" required oninput="autoSaveNoteDraft()" value="${(draft.title || '').replace(/"/g, '&quot;')}" placeholder="Note title..." class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="note-folder" onchange="autoSaveNoteDraft()" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
+                ${['Personal', 'Study', 'Business', 'Content'].map(f => `<option value="${f}" ${draft.folder === f ? 'selected' : ''}>Folder: ${f}</option>`).join('')}
+              </select>
+              <select id="note-tag" onchange="autoSaveNoteDraft()" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
+                ${allTags.map(tg => `<option value="${tg.name}" ${draft.tag === tg.name ? 'selected' : ''}>Tag: ${tg.name}</option>`).join('')}
+              </select>
+            </div>
+            <textarea id="note-body" rows="4" required oninput="autoSaveNoteDraft()" placeholder="Write in English, മലയാളം, or العربية..." style="line-height:1.7;" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]">${draft.body || ''}</textarea>
+            <input id="note-check-init" type="text" value="${(draft.checklist || []).join(', ')}" placeholder="Optional checklist items (comma separated)..." class="w-full rounded-xl bg-[#0C1812] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
             <div class="flex gap-2 pt-1">
-              <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
+              <button type="button" onclick="state.noteDraft=null; closeAllModals();" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Discard</button>
               <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Save Note</button>
             </div>
           </form>
         `;
       }
-    }
-
-    function submitIncome(e) {
-      e.preventDefault();
-      const title = document.getElementById('inc-title').value.trim();
-      const amount = Number(document.getElementById('inc-amount').value);
-      const category = document.getElementById('inc-cat').value;
-      const date = document.getElementById('inc-date') ? document.getElementById('inc-date').value : getTodayISO();
-      const repeat = document.getElementById('inc-repeat') ? document.getElementById('inc-repeat').value : 'none';
-      if (!title || amount <= 0) return;
-
-      state.transactions.unshift({ id: Date.now(), type: 'income', title, category, amount, date, time: formatTaskDateLabel(date), repeat });
-      state.balance += amount;
-      state.income += amount;
-      saveState();
-      closeAllModals();
-      navigate('finance');
-      showToast(`Added +${state.profile.currency || '₹'}${amount.toLocaleString()} income`);
     }
 
     function submitExpectedItem(e) {
@@ -4875,20 +5248,20 @@
         });
         state.balance += item.amount;
         state.income += item.amount;
-        showToast(`Received +${state.profile.currency || '₹'}${item.amount.toLocaleString()} & added to balance!`);
+        showToast(`Received +${state.profile.currency || '₹'}${item.amount.toLocaleString()}!`);
       } else {
         state.transactions.unshift({
           id: Date.now(),
           type: 'expense',
           title: item.title,
-          category: ['Food', 'Travel', 'Bills', 'Others'].includes(item.category) ? item.category : 'Bills',
+          category: item.category || 'Bills',
           amount: item.amount,
           date: todayISO,
           time: 'Today',
           repeat: 'none'
         });
         state.balance = Math.max(0, state.balance - item.amount);
-        showToast(`Paid & logged -${state.profile.currency || '₹'}${item.amount.toLocaleString()} expense`);
+        showToast(`Logged -${state.profile.currency || '₹'}${item.amount.toLocaleString()} expense`);
       }
       saveState();
       renderScreen();
@@ -4898,7 +5271,25 @@
       state.expectedItems = (state.expectedItems || []).filter(x => x.id !== id);
       saveState();
       renderScreen();
-      showToast('Expected entry removed');
+      showToast('Expected item removed');
+    }
+
+    function submitIncome(e) {
+      e.preventDefault();
+      const title = document.getElementById('inc-title').value.trim();
+      const amount = Number(document.getElementById('inc-amount').value);
+      const date = document.getElementById('inc-date') ? document.getElementById('inc-date').value : getTodayISO();
+      const category = document.getElementById('inc-cat').value;
+      const repeat = document.getElementById('inc-repeat') ? document.getElementById('inc-repeat').value : 'none';
+      if (!title || amount <= 0) return;
+
+      state.transactions.unshift({ id: Date.now(), type: 'income', title, category, amount, date, time: formatTaskDateLabel(date), repeat });
+      state.balance += amount;
+      state.income += amount;
+      saveState();
+      closeAllModals();
+      navigate('finance');
+      showToast(`Added +${state.profile.currency || '₹'}${amount.toLocaleString()} income`);
     }
 
     function submitDebtCredit(e) {
@@ -4979,7 +5370,7 @@
       saveState();
       closeAllModals();
       navigate('finance');
-      showToast(`Added ${state.profile.currency || '₹'}${amount} expense for ${formatTaskDateLabel(date)}`);
+      showToast(`Added ${state.profile.currency || '₹'}${amount} expense on ${formatTaskDateLabel(date)}`);
     }
 
     function selectTaskFolderPill(mode, folderKey) {
@@ -5049,10 +5440,28 @@
       e.preventDefault();
       const title = document.getElementById('note-title').value.trim();
       const body = document.getElementById('note-body').value.trim();
+      const folder = document.getElementById('note-folder') ? document.getElementById('note-folder').value : 'Personal';
       const tag = document.getElementById('note-tag').value;
+      const checkRaw = (document.getElementById('note-check-init')?.value || '').trim();
+      const checklist = checkRaw
+        ? checkRaw.split(',').map((txt, i) => ({ id: Date.now() + i + 1, text: txt.trim(), done: false })).filter(c => c.text)
+        : [];
       if (!title || !body) return;
 
-      state.notes.unshift({ id: Date.now(), title, body, tag, date: 'Just now', icon: tag === 'Ideas' ? 'bulb' : 'pencil' });
+      state.notes.unshift({
+        id: Date.now(),
+        title,
+        body,
+        folder,
+        tag,
+        pinned: false,
+        locked: false,
+        archived: false,
+        checklist,
+        date: 'Just now',
+        icon: tag === 'Ideas' ? 'bulb' : tag === 'Study' ? 'book' : 'pencil'
+      });
+      state.noteDraft = null;
       saveState();
       closeAllModals();
       navigate('notes');

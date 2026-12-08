@@ -902,7 +902,12 @@
         if (!raw) return structuredClone(cleanSlateState);
         const parsed = JSON.parse(raw);
         const merged = { ...structuredClone(cleanSlateState), ...parsed };
-        merged.profile = { ...structuredClone(cleanSlateState.profile), ...(parsed.profile || {}) };
+        merged.profile = {
+          accent: '#28D16C',
+          currency: '₹',
+          ...structuredClone(cleanSlateState.profile),
+          ...(parsed.profile || {})
+        };
         return merged;
       } catch (e) {
         return structuredClone(cleanSlateState);
@@ -2075,76 +2080,243 @@
     // 5. PROFILE EDITING & PHOTO UPLOAD
     // ==========================================
     let tempCustomPhoto = '';
+    let tempAvatarType = 'default';
+    let tempAccentColor = '#28D16C';
+
+    const ACCENT_PRESETS = [
+      { name: 'Emerald', hex: '#28D16C' },
+      { name: 'Sky', hex: '#38BDF8' },
+      { name: 'Violet', hex: '#A855F7' },
+      { name: 'Amber', hex: '#F59E0B' },
+      { name: 'Rose', hex: '#F43F5E' }
+    ];
+
+    function applyAccentTheme() {
+      const accent = (appState.profile && appState.profile.accent) || '#28D16C';
+      document.documentElement.style.setProperty('--emerald', accent);
+    }
 
     function openEditProfileModal() {
       closeAllModals();
       const prof = appState.profile || cleanSlateState.profile;
       tempCustomPhoto = prof.customPhoto || '';
+      tempAvatarType = prof.avatarType || 'default';
+      tempAccentColor = prof.accent || '#28D16C';
+
       document.getElementById('modal-backdrop').classList.remove('hidden');
       const modal = document.getElementById('form-modal');
       modal.classList.remove('hidden');
       modal.innerHTML = `
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-[16px] font-bold">Edit Profile Settings</h3>
-          <span class="text-[10px] font-semibold text-[#28D16C] uppercase tracking-wider">Personalize</span>
-        </div>
-        <form onsubmit="saveProfileSettings(event)" class="space-y-3">
           <div>
-            <label class="block text-[11px] text-[#8FA899] mb-1.5">Profile Avatar Style</label>
-            <div class="grid grid-cols-3 gap-2">
-              <label class="cursor-pointer">
-                <input type="radio" name="prof-avatar-type" value="default" ${prof.avatarType === 'default' ? 'checked' : ''} class="hidden" onchange="togglePhotoUploadBox(false)">
-                <div class="p-2 rounded-xl bg-[#0A130F] border border-[#233B2E] text-center text-[11px] font-semibold hover:border-[#28D16C]">
-                  Illustrated
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="prof-avatar-type" value="initials" ${prof.avatarType === 'initials' ? 'checked' : ''} class="hidden" onchange="togglePhotoUploadBox(false)">
-                <div class="p-2 rounded-xl bg-[#0A130F] border border-[#233B2E] text-center text-[11px] font-semibold hover:border-[#28D16C]">
-                  Initials
-                </div>
-              </label>
-              <label class="cursor-pointer">
-                <input type="radio" name="prof-avatar-type" value="custom" ${prof.avatarType === 'custom' ? 'checked' : ''} class="hidden" onchange="togglePhotoUploadBox(true)">
-                <div class="p-2 rounded-xl bg-[#0A130F] border border-[#233B2E] text-center text-[11px] font-semibold hover:border-[#28D16C]">
-                  Upload Photo
-                </div>
-              </label>
+            <h3 class="text-[16px] font-bold">Personalize AURA</h3>
+            <p class="text-[10.5px] text-[#8FA899]">Live preview updates across your workspace</p>
+          </div>
+          <button type="button" onclick="closeAllModals()" class="w-7 h-7 rounded-full bg-[#192920] text-[#8FA899] hover:text-white flex items-center justify-center text-xs">✕</button>
+        </div>
+
+        <form onsubmit="saveProfileSettings(event)" class="space-y-3.5">
+          <!-- Live Identity Preview Banner -->
+          <div class="p-3 rounded-2xl bg-[#0A130F] border border-[#233B2E] flex items-center gap-3">
+            <div id="live-avatar-preview" class="shrink-0">
+              ${getAvatarSVG('w-12 h-12')}
+            </div>
+            <div class="min-w-0 flex-1">
+              <p id="live-greeting-preview" class="text-[10.5px] text-[#8FA899] truncate">${prof.greeting}</p>
+              <p id="live-name-preview" class="text-[15px] font-bold text-white truncate">${prof.fullName || prof.name}</p>
+              <p id="live-tagline-preview" class="text-[10.5px] text-[#28D16C] truncate">${prof.tagline}</p>
             </div>
           </div>
 
-          <div id="photo-upload-box" class="${prof.avatarType === 'custom' ? '' : 'hidden'} p-3 rounded-xl bg-[#0A130F] border border-dashed border-[#28D16C]/50 text-center">
-            <input type="file" id="prof-photo-input" accept="image/*" onchange="handleProfilePhotoFile(event)" class="w-full text-[11px] text-[#8FA899]" />
-            <p class="text-[10px] text-[#6D8577] mt-1">Automatically compressed & saved to your profile</p>
+          <!-- Avatar Style Selector -->
+          <div>
+            <label class="block text-[11px] font-medium text-[#8FA899] mb-1.5">Avatar Style</label>
+            <div class="grid grid-cols-3 gap-2">
+              ${[
+                { id: 'default', label: 'Illustrated' },
+                { id: 'initials', label: 'Initials' },
+                { id: 'custom', label: 'Photo' }
+              ].map(opt => `
+                <button type="button" data-av-btn="${opt.id}" onclick="selectAvatarType('${opt.id}')" class="py-2 px-2 rounded-xl border text-[11.5px] font-semibold transition ${tempAvatarType === opt.id ? 'bg-[#28D16C]/20 border-[#28D16C] text-white' : 'bg-[#0A130F] border-[#233B2E] text-[#8FA899]'}">
+                  ${opt.label}
+                </button>
+              `).join('')}
+            </div>
           </div>
 
+          <!-- Photo Upload Dropzone -->
+          <div id="photo-upload-box" class="${tempAvatarType === 'custom' ? '' : 'hidden'} p-3 rounded-2xl bg-[#0A130F] border border-dashed border-[#28D16C]/50 text-center">
+            <label class="cursor-pointer flex flex-col items-center gap-1">
+              <span class="text-[11.5px] font-semibold text-[#A7F3D0]">Choose Profile Image</span>
+              <span class="text-[10px] text-[#6D8577]">JPG, PNG or WebP • Auto-cropped square</span>
+              <input type="file" id="prof-photo-input" accept="image/*" onchange="handleProfilePhotoFile(event)" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Names -->
           <div class="grid grid-cols-2 gap-2.5">
             <div>
-              <label class="block text-[11px] text-[#8FA899] mb-1">First / Home Name</label>
-              <input id="prof-first-name" value="${prof.name.replace(/"/g, '&quot;')}" required placeholder="Aboobacker" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white"/>
+              <label class="block text-[11px] text-[#8FA899] mb-1">Short Name</label>
+              <input id="prof-first-name" oninput="refreshProfileLivePreview()" value="${prof.name.replace(/"/g, '&quot;')}" required placeholder="Aboobacker" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white"/>
             </div>
             <div>
-              <label class="block text-[11px] text-[#8FA899] mb-1">Greeting Text</label>
-              <input id="prof-greeting" value="${prof.greeting.replace(/"/g, '&quot;')}" placeholder="Assalamu Alaikum," class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white"/>
+              <label class="block text-[11px] text-[#8FA899] mb-1">Full Name</label>
+              <input id="prof-full-name" oninput="refreshProfileLivePreview()" value="${(prof.fullName || prof.name).replace(/"/g, '&quot;')}" required placeholder="Aboobacker Moideen" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white"/>
             </div>
           </div>
 
+          <!-- Greeting + Quick Presets -->
           <div>
-            <label class="block text-[11px] text-[#8FA899] mb-1">Full Display Name</label>
-            <input id="prof-full-name" value="${(prof.fullName || prof.name).replace(/"/g, '&quot;')}" required placeholder="Aboobacker Moideen" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs text-white"/>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[11px] text-[#8FA899]">Greeting</label>
+              <div class="flex gap-1">
+                ${['Assalamu Alaikum,', 'Good Morning,', 'Welcome back,'].map(g => `
+                  <button type="button" onclick="applyGreetingPreset('${g}')" class="px-1.5 py-0.5 rounded bg-[#18281F] text-[9.5px] text-[#A7F3D0] hover:bg-[#22382C]">${g.replace(',', '')}</button>
+                `).join('')}
+              </div>
+            </div>
+            <input id="prof-greeting" oninput="refreshProfileLivePreview()" value="${prof.greeting.replace(/"/g, '&quot;')}" placeholder="Assalamu Alaikum," class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white"/>
           </div>
 
-          <div>
-            <label class="block text-[11px] text-[#8FA899] mb-1">Personal Motto / Tagline</label>
-            <input id="prof-tagline" value="${prof.tagline.replace(/"/g, '&quot;')}" placeholder="Dream Big • Be Consistent" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs text-white"/>
+          <!-- Motto & Currency -->
+          <div class="grid grid-cols-3 gap-2.5">
+            <div class="col-span-2">
+              <label class="block text-[11px] text-[#8FA899] mb-1">Personal Motto</label>
+              <input id="prof-tagline" oninput="refreshProfileLivePreview()" value="${prof.tagline.replace(/"/g, '&quot;')}" placeholder="Dream Big • Be Consistent" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white"/>
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#8FA899] mb-1">Currency</label>
+              <select id="prof-currency" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-2.5 py-2 text-xs text-white">
+                ${['₹', '$', '€', '£', 'AED'].map(sym => `<option value="${sym}" ${(prof.currency || '₹') === sym ? 'selected' : ''}>${sym}</option>`).join('')}
+              </select>
+            </div>
           </div>
 
-          <div class="flex gap-2 pt-2">
+          <!-- Accent Color Picker -->
+          <div>
+            <label class="block text-[11px] text-[#8FA899] mb-1.5">Accent Glow Color</label>
+            <div class="flex items-center justify-between gap-2 bg-[#0A130F] border border-[#233B2E] rounded-xl p-2">
+              ${ACCENT_PRESETS.map(c => `
+                <button type="button" data-accent-btn="${c.hex}" onclick="selectAccentPreset('${c.hex}')" class="flex-1 py-1.5 rounded-lg flex items-center justify-center gap-1.5 text-[10.5px] font-semibold transition ${tempAccentColor === c.hex ? 'bg-white/10 text-white ring-1 ring-white/40' : 'text-[#8FA899]'}">
+                  <span class="w-3 h-3 rounded-full shrink-0" style="background:${c.hex}"></span>
+                  <span>${c.name}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-1">
             <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-[#192920] text-xs font-semibold text-[#8FA899]">Cancel</button>
-            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#28D16C] text-xs font-bold text-[#05180D]">Save Profile</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#28D16C] text-xs font-bold text-[#05180D] shadow-glow-sm">Apply & Save</button>
           </div>
         </form>
       `;
+    }
+
+    function selectAvatarType(type) {
+      tempAvatarType = type;
+      document.querySelectorAll('[data-av-btn]').forEach(btn => {
+        const active = btn.getAttribute('data-av-btn') === type;
+        btn.className = `py-2 px-2 rounded-xl border text-[11.5px] font-semibold transition ${active ? 'bg-[#28D16C]/20 border-[#28D16C] text-white' : 'bg-[#0A130F] border-[#233B2E] text-[#8FA899]'}`;
+      });
+      togglePhotoUploadBox(type === 'custom');
+      refreshProfileLivePreview();
+    }
+
+    function selectAccentPreset(hex) {
+      tempAccentColor = hex;
+      document.querySelectorAll('[data-accent-btn]').forEach(btn => {
+        const active = btn.getAttribute('data-accent-btn') === hex;
+        btn.className = `flex-1 py-1.5 rounded-lg flex items-center justify-center gap-1.5 text-[10.5px] font-semibold transition ${active ? 'bg-white/10 text-white ring-1 ring-white/40' : 'text-[#8FA899]'}`;
+      });
+    }
+
+    function applyGreetingPreset(text) {
+      const inp = document.getElementById('prof-greeting');
+      if (inp) {
+        inp.value = text;
+        refreshProfileLivePreview();
+      }
+    }
+
+    function refreshProfileLivePreview() {
+      const first = document.getElementById('prof-first-name')?.value.trim() || 'User';
+      const full = document.getElementById('prof-full-name')?.value.trim() || first;
+      const greeting = document.getElementById('prof-greeting')?.value.trim() || 'Welcome,';
+      const tagline = document.getElementById('prof-tagline')?.value.trim() || 'Dream Big • Be Consistent';
+
+      const nameEl = document.getElementById('live-name-preview');
+      const greetEl = document.getElementById('live-greeting-preview');
+      const tagEl = document.getElementById('live-tagline-preview');
+      const avEl = document.getElementById('live-avatar-preview');
+
+      if (nameEl) nameEl.textContent = full;
+      if (greetEl) greetEl.textContent = greeting;
+      if (tagEl) tagEl.textContent = tagline;
+
+      if (avEl) {
+        if (tempAvatarType === 'custom' && tempCustomPhoto) {
+          avEl.innerHTML = `<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-[#28D16C]/70"><img src="${tempCustomPhoto}" class="w-full h-full object-cover"/></div>`;
+        } else if (tempAvatarType === 'initials') {
+          avEl.innerHTML = `<div class="w-12 h-12 rounded-full border-2 border-[#28D16C]/70 bg-gradient-to-tr from-[#10B981] to-[#34D399] text-[#05180D] font-extrabold text-[15px] flex items-center justify-center">${getInitials(full)}</div>`;
+        } else {
+          const prevProf = { ...appState.profile };
+          appState.profile.avatarType = 'default';
+          avEl.innerHTML = getAvatarSVG('w-12 h-12');
+          appState.profile = prevProf;
+        }
+      }
+    }
+
+    function togglePhotoUploadBox(show) {
+      const box = document.getElementById('photo-upload-box');
+      if (!box) return;
+      if (show) box.classList.remove('hidden');
+      else box.classList.add('hidden');
+    }
+
+    function handleProfilePhotoFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const size = 180;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          tempCustomPhoto = canvas.toDataURL('image/jpeg', 0.82);
+          refreshProfileLivePreview();
+          showToast('Photo uploaded to preview!');
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfileSettings(e) {
+      e.preventDefault();
+      appState.profile = {
+        name: document.getElementById('prof-first-name').value.trim() || 'User',
+        fullName: document.getElementById('prof-full-name').value.trim() || 'User',
+        greeting: document.getElementById('prof-greeting').value.trim() || 'Welcome back,',
+        tagline: document.getElementById('prof-tagline').value.trim() || 'Dream Big • Be Consistent',
+        currency: document.getElementById('prof-currency')?.value || '₹',
+        accent: tempAccentColor,
+        avatarType: (tempAvatarType === 'custom' && !tempCustomPhoto) ? 'initials' : tempAvatarType,
+        customPhoto: tempCustomPhoto
+      };
+      applyAccentTheme();
+      persistState();
+      closeAllModals();
+      renderCurrentScreen();
+      showToast('Personalization saved!');
     }
 
     function togglePhotoUploadBox(show) {
@@ -2706,6 +2878,7 @@
 
     function initApp() {
       applyThemeClass();
+      applyAccentTheme();
       updateBottomNavHighlight();
       renderCurrentScreen();
       if (getCloudConfig().url) {

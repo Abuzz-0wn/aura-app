@@ -63,12 +63,12 @@
       cursor: pointer;
     }
 
-    svg {
+    svg, img {
       display: block;
       flex-shrink: 0;
     }
 
-    /* Utility Classes (Self-Contained Replacement for Tailwind) */
+    /* Utility Classes */
     .hidden { display: none !important; }
     .block { display: block; }
     .inline-flex { display: inline-flex; }
@@ -97,6 +97,8 @@
     .left-4 { left: 1rem; }
     .right-4 { right: 1rem; }
     .right-1 { right: 0.25rem; }
+    .bottom-0 { bottom: 0; }
+    .right-0 { right: 0; }
     .bottom-20 { bottom: 5rem; }
     .bottom-4 { bottom: 1rem; }
     .-top-2\.5 { top: -0.625rem; }
@@ -110,6 +112,7 @@
     .overflow-hidden { overflow: hidden; }
     .overflow-y-auto { overflow-y: auto; }
     .overflow-visible { overflow: visible; }
+    .object-cover { object-fit: cover; }
     .select-none { user-select: none; }
     .cursor-pointer { cursor: pointer; }
     .pointer-events-none { pointer-events: none; }
@@ -138,6 +141,7 @@
     .gap-3\.5 { gap: 0.875rem; }
     .gap-4 { gap: 1rem; }
 
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
     .space-y-2 > * + * { margin-top: 0.5rem; }
     .space-y-3 > * + * { margin-top: 0.75rem; }
     .space-y-4 > * + * { margin-top: 1rem; }
@@ -197,7 +201,9 @@
     .mb-2 { margin-bottom: 0.5rem; }
     .mb-2\.5 { margin-bottom: 0.625rem; }
     .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
     .mb-6 { margin-bottom: 1.5rem; }
+    .ml-2 { margin-left: 0.5rem; }
     .mr-0\.5 { margin-right: 0.125rem; }
 
     /* Sizing */
@@ -208,6 +214,7 @@
     .max-h-\[85\%\] { max-height: 85%; }
     .w-2 { width: 0.5rem; } .h-2 { height: 0.5rem; }
     .w-2\.5 { width: 0.625rem; } .h-2\.5 { height: 0.625rem; }
+    .w-3 { width: 0.75rem; } .h-3 { height: 0.75rem; }
     .w-3\.5 { width: 0.875rem; } .h-3\.5 { height: 0.875rem; }
     .w-4 { width: 1rem; } .h-4 { height: 1rem; }
     .w-5 { width: 1.25rem; } .h-5 { height: 1.25rem; }
@@ -223,9 +230,11 @@
     .w-28 { width: 7rem; } .h-28 { height: 7rem; }
     .w-36 { width: 9rem; } .h-36 { height: 9rem; }
     .h-1 { height: 0.25rem; }
+    .h-10 { height: 2.5rem; }
     .h-11 { height: 2.75rem; }
     .h-12 { height: 3rem; }
     .h-14 { height: 3.5rem; }
+    .h-20 { height: 5rem; }
     .h-24 { height: 6rem; }
     .max-w-\[16px\] { max-width: 16px; }
 
@@ -262,9 +271,11 @@
     .text-\[15px\] { font-size: 15px; }
     .text-\[16px\] { font-size: 16px; }
     .text-\[17px\] { font-size: 17px; }
+    .text-\[18px\] { font-size: 18px; }
     .text-\[19px\] { font-size: 19px; }
     .text-\[20px\] { font-size: 20px; }
     .text-\[22px\] { font-size: 22px; }
+    .text-\[24px\] { font-size: 24px; }
     .text-\[28px\] { font-size: 28px; }
     .text-\[40px\] { font-size: 40px; }
     .text-xs { font-size: 12px; }
@@ -310,12 +321,14 @@
     .bg-\[\#070D0A\] { background-color: #070D0A; }
     .bg-\[\#0A130F\] { background-color: #0A130F; }
     .bg-\[\#0A130F\]\/95 { background-color: rgba(10, 19, 15, 0.96); }
+    .bg-\[\#0A140F\]\/80 { background-color: rgba(10, 20, 15, 0.8); }
     .bg-\[\#111C16\] { background-color: #111C16; }
     .bg-\[\#13221A\] { background-color: #13221A; }
     .bg-\[\#16291F\] { background-color: #16291F; }
     .bg-\[\#17261E\] { background-color: #17261E; }
     .bg-\[\#18281F\] { background-color: #18281F; }
     .bg-\[\#192920\] { background-color: #192920; }
+    .bg-\[\#192E23\] { background-color: #192E23; }
     .bg-\[\#1B2D23\] { background-color: #1B2D23; }
     .bg-\[\#1C2E24\] { background-color: #1C2E24; }
     .bg-\[\#1D2F25\] { background-color: #1D2F25; }
@@ -346,7 +359,7 @@
 
     /* Gradients */
     .bg-gradient-to-tr { background-image: linear-gradient(to top right, #10B981, #34D399); }
-    .bg-gradient-to-br { background-image: linear-gradient(to bottom right, #12261B, #0F1E16, #0B1510); }
+    .bg-gradient-to-br { background-image: linear-gradient(to bottom right, #132B1E, #0E1F16, #09140E); }
     .bg-gradient-to-r.from-\[\#122D1E\] { background-image: linear-gradient(to right, #122D1E, #274B27, #466B2C); }
     .bg-gradient-to-r.from-\[\#1A3B28\] { background-image: linear-gradient(to right, #1A3B28, #264E30, #325E34); }
     .bg-gradient-to-r.from-\[\#112A1C\] { background-image: linear-gradient(to right, #112A1C, #1E4425, #3B5E28); }
@@ -363,9 +376,12 @@
 
     .border { border: 1px solid #1E3127; }
     .border-2 { border-width: 2px; border-style: solid; }
+    .border-dashed { border-style: dashed; }
     .border-t { border-top: 1px solid #1A2B22; }
+    .border-\[\#070D0A\] { border-color: #070D0A; }
     .border-\[\#1A2B22\] { border-color: #1A2B22; }
     .border-\[\#1E3127\] { border-color: #1E3127; }
+    .border-\[\#1E3529\] { border-color: #1E3529; }
     .border-\[\#203529\] { border-color: #203529; }
     .border-\[\#23392D\] { border-color: #23392D; }
     .border-\[\#233B2E\] { border-color: #233B2E; }
@@ -380,6 +396,7 @@
     .border-\[\#4B6356\] { border-color: #4B6356; }
     .border-\[\#28D16C\]\/40 { border-color: rgba(40, 209, 108, 0.4); }
     .border-\[\#28D16C\]\/50 { border-color: rgba(40, 209, 108, 0.5); }
+    .border-\[\#28D16C\]\/70 { border-color: rgba(40, 209, 108, 0.7); }
     .border-rose-500\/40 { border-color: rgba(244, 63, 94, 0.4); }
 
     /* Form Controls */
@@ -489,6 +506,25 @@
     }
     .float-slow {
       animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes waveFlow {
+      0% { transform: translateX(0); }
+      50% { transform: translateX(-14px); }
+      100% { transform: translateX(0); }
+    }
+    .animate-wave {
+      animation: waveFlow 5s ease-in-out infinite;
+    }
+
+    @keyframes shimmerBar {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .animate-shimmer-bar {
+      background: linear-gradient(90deg, #10B981 0%, #6EE7B7 50%, #28D16C 100%);
+      background-size: 200% 100%;
+      animation: shimmerBar 3s linear infinite;
     }
 
     .theme-light {
@@ -781,6 +817,14 @@
     const cleanSlateState = {
       currentScreen: 'home',
       darkMode: true,
+      profile: {
+        name: 'Aboobacker',
+        fullName: 'Aboobacker Moideen',
+        greeting: 'Assalamu Alaikum,',
+        tagline: 'Dream Big • Be Consistent',
+        avatarType: 'default', // 'default' | 'initials' | 'custom'
+        customPhoto: ''
+      },
       financeTab: 'overview',
       taskFilter: 'today',
       taskSearchOpen: false,
@@ -813,18 +857,7 @@
     };
 
     const defaultState = {
-      currentScreen: 'home',
-      darkMode: true,
-      financeTab: 'overview',
-      taskFilter: 'today',
-      taskSearchOpen: false,
-      taskSearchQuery: '',
-      habitFilter: 'all',
-      noteFilter: 'all',
-      noteSearchOpen: false,
-      noteSearchQuery: '',
-      insightsRange: '30D',
-
+      ...structuredClone(cleanSlateState),
       balance: 2450,
       monthlyIncome: 15000,
       transactions: [
@@ -835,12 +868,6 @@
         { id: 5, title: 'Books & Stationery', category: 'Others', amount: 450, time: 'Dec 3 • 2:10 PM', icon: 'bag', color: 'purple' }
       ],
       categoryBase: { Food: 2330, Travel: 1210, Bills: 0, Others: 600 },
-      budgets: [
-        { category: 'Food', limit: 3500, color: '#F59E0B' },
-        { category: 'Travel', limit: 2000, color: '#38BDF8' },
-        { category: 'Bills', limit: 1500, color: '#28D16C' },
-        { category: 'Others', limit: 1800, color: '#A855F7' }
-      ],
       tasks: [
         { id: 1, title: 'Exercise for 15 min', time: '08:00 AM', completed: true, bucket: 'today', priority: 'none' },
         { id: 2, title: 'Read 20 pages', time: '10:00 AM', completed: false, bucket: 'today', priority: 'star' },
@@ -874,7 +901,9 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return structuredClone(cleanSlateState);
         const parsed = JSON.parse(raw);
-        return { ...structuredClone(cleanSlateState), ...parsed };
+        const merged = { ...structuredClone(cleanSlateState), ...parsed };
+        merged.profile = { ...structuredClone(cleanSlateState.profile), ...(parsed.profile || {}) };
+        return merged;
       } catch (e) {
         return structuredClone(cleanSlateState);
       }
@@ -947,7 +976,9 @@
         if (!res.ok) return false;
         const rows = await res.json();
         if (rows && rows.length > 0 && rows[0].state_json) {
-          appState = { ...structuredClone(cleanSlateState), ...rows[0].state_json };
+          const pulled = rows[0].state_json;
+          appState = { ...structuredClone(cleanSlateState), ...pulled };
+          appState.profile = { ...structuredClone(cleanSlateState.profile), ...(pulled.profile || {}) };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
           applyThemeClass();
           renderCurrentScreen();
@@ -967,7 +998,7 @@
     }
 
     // ==========================================
-    // 2. COMPUTED HELPERS & SVG ICONS
+    // 2. COMPUTED HELPERS & PROFILE AVATAR
     // ==========================================
     function getExpenseTotals() {
       const totals = {
@@ -994,7 +1025,30 @@
       return Math.round((done / appState.habits.length) * 100);
     }
 
+    function getInitials(nameStr) {
+      const parts = (nameStr || 'A').trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
     function getAvatarSVG(sizeClass = "w-10 h-10") {
+      const prof = appState.profile || cleanSlateState.profile;
+      if (prof.avatarType === 'custom' && prof.customPhoto) {
+        return `
+          <div class="${sizeClass} rounded-full overflow-hidden border-2 border-[#28D16C]/70 bg-[#13221A] flex items-center justify-center shrink-0 shadow-glow-sm">
+            <img src="${prof.customPhoto}" alt="${prof.name}" class="w-full h-full object-cover" />
+          </div>
+        `;
+      }
+      if (prof.avatarType === 'initials') {
+        const initials = getInitials(prof.fullName || prof.name);
+        const fontSize = sizeClass.includes('20') ? 'text-[22px]' : 'text-[13px]';
+        return `
+          <div class="${sizeClass} rounded-full overflow-hidden border-2 border-[#28D16C]/70 bg-gradient-to-tr from-[#10B981] to-[#34D399] text-[#05180D] font-extrabold ${fontSize} flex items-center justify-center shrink-0 shadow-glow-sm">
+            ${initials}
+          </div>
+        `;
+      }
       return `
         <div class="${sizeClass} rounded-full overflow-hidden border-2 border-[#28D16C]/70 bg-gradient-to-b from-[#1F3A2C] to-[#0D1A13] flex items-center justify-center shrink-0 shadow-glow-sm">
           <svg viewBox="0 0 80 80" class="w-full h-full">
@@ -1100,50 +1154,93 @@
     }
 
     function renderHomeScreen() {
-      const completedTasksCount = appState.tasks.filter(t => t.completed).length;
-      const totalTasksCount = appState.tasks.length;
-      const focusTask = appState.tasks[0];
+      const prof = appState.profile || cleanSlateState.profile;
+      const todayTasks = appState.tasks.filter(t => t.bucket === 'today');
+      const displayTasks = todayTasks.length ? todayTasks : appState.tasks;
+      const completedTasksCount = displayTasks.filter(t => t.completed).length;
+      const totalTasksCount = displayTasks.length;
+      const taskPct = totalTasksCount > 0 ? Math.round((completedTasksCount / totalTasksCount) * 100) : 0;
+
+      const now = new Date();
+      const dateLabel = now.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      const dayNumber = now.getDate();
+      const monthShort = now.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
 
       return `
         <div class="animate-screen space-y-4 pb-3">
           <div class="flex items-center justify-between pt-1">
             <div>
-              <p class="text-[12px] text-sage text-[#8FA899]">Assalamu Alaikum,</p>
+              <p class="text-[12px] text-sage text-[#8FA899]">${prof.greeting}</p>
               <h1 class="text-[20px] font-bold tracking-tight flex items-center gap-1.5">
-                <span>Aboobacker</span>
+                <span>${prof.name}</span>
                 <span class="text-lg">👋</span>
               </h1>
             </div>
-            <button onclick="navigateTo('profile')" title="View Profile" class="hover:scale-105 transition-transform">
+            <button onclick="navigateTo('profile')" title="Edit Profile & Settings" class="hover:scale-105 transition-transform">
               ${getAvatarSVG('w-10 h-10')}
             </button>
           </div>
 
-          <div onclick="navigateTo('finance')" class="card-surface relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#12261B] via-[#0F1E16] to-[#0B1510] border border-[#233E30] p-4 cursor-pointer group">
-            <div class="flex items-start justify-between relative z-10">
-              <div>
-                <p class="text-[12px] font-medium text-[#A3BDB0]">Today's Balance</p>
-                <div class="flex items-baseline gap-2.5 mt-1">
-                  <span class="text-[28px] font-bold tracking-tight text-white">₹${appState.balance.toLocaleString('en-IN')}</span>
-                  <span class="inline-flex items-center gap-0.5 text-[11px] font-semibold text-[#28D16C]">↑ +12%</span>
+          <!-- STRIKING ANIMATED DAILY TASK & DATE HERO CARD -->
+          <div class="card-surface relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#132B1E] via-[#0E1F16] to-[#09140E] border border-[#28D16C]/40 p-4 shadow-glow-sm">
+            <div class="flex items-center justify-between relative z-10">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-[#28D16C]/15 border border-[#28D16C]/50 flex flex-col items-center justify-center shrink-0 float-slow">
+                  <span class="text-[9px] font-extrabold tracking-wider text-[#28D16C]">${monthShort}</span>
+                  <span class="text-[18px] font-extrabold leading-none text-white mt-0.5">${dayNumber}</span>
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-[#28D16C]"></span>
+                    <p class="text-[11px] font-semibold uppercase tracking-wider text-[#A7F3D0]">${dateLabel} • Daily Plan</p>
+                  </div>
+                  <div class="flex items-baseline gap-2 mt-0.5">
+                    <span class="text-[24px] font-extrabold tracking-tight text-white">${completedTasksCount}/${totalTasksCount} Done</span>
+                    <span class="text-[12px] font-bold text-[#28D16C]">(${taskPct}%)</span>
+                  </div>
                 </div>
               </div>
-              <div class="w-9 h-9 rounded-xl bg-[#28D16C] text-[#05180D] flex items-center justify-center shadow-glow-sm group-hover:scale-105 transition-transform">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M2.273 5.625A4.483 4.483 0 015.25 4.5h13.5c1.141 0 2.183.425 2.977 1.125A3 3 0 0018.75 3H5.25a3 3 0 00-2.977 2.625zM2.273 8.625A4.483 4.483 0 015.25 7.5h13.5c1.141 0 2.183.425 2.977 1.125A3 3 0 0018.75 6H5.25a3 3 0 00-2.977 2.625zM5.25 9a3 3 0 00-3 3v6a3 3 0 003 3h13.5a3 3 0 003-3v-6a3 3 0 00-3-3H15a.75.75 0 00-.75.75 2.25 2.25 0 01-4.5 0A.75.75 0 009 9H5.25z"/>
+              <button onclick="openCreateModal('task')" title="Quick Add Task" class="w-9 h-9 rounded-xl bg-[#28D16C] text-[#05180D] flex items-center justify-center shadow-glow-sm hover:scale-105 active:scale-95 transition-transform">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
                 </svg>
+              </button>
+            </div>
+
+            <div class="relative z-10 mt-3.5">
+              <div class="w-full h-2 rounded-full bg-[#192E23] overflow-hidden">
+                <div class="h-full rounded-full animate-shimmer-bar transition-all duration-500" style="width:${taskPct}%"></div>
               </div>
             </div>
-            <div class="mt-2 -mx-4 -mb-4 h-14 relative">
-              <svg viewBox="0 0 320 60" preserveAspectRatio="none" class="w-full h-full">
+
+            <div class="relative z-10 mt-3 space-y-1.5">
+              ${displayTasks.length ? displayTasks.slice(0, 3).map(t => `
+                <div onclick="toggleTask(${t.id})" class="flex items-center justify-between px-3 py-2 rounded-xl bg-[#0A140F]/80 hover:bg-[#15261D] border border-[#1E3529] cursor-pointer transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-4 h-4 rounded-full flex items-center justify-center shrink-0 transition ${t.completed ? 'bg-[#28D16C] text-[#05180D]' : 'border-2 border-[#4B6356]'}">
+                      ${t.completed ? `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>` : ''}
+                    </span>
+                    <span class="text-[12.5px] truncate ${t.completed ? 'line-through text-[#7C9486]' : 'font-medium text-white'}">${t.title}</span>
+                  </div>
+                  <span class="text-[10px] text-[#8FA899] shrink-0 ml-2">${t.time}</span>
+                </div>
+              `).join('') : `
+                <button onclick="openCreateModal('task')" class="w-full py-2.5 px-3 rounded-xl bg-[#0A140F]/80 border border-dashed border-[#28D16C]/40 text-center text-[12px] text-[#A7F3D0] hover:bg-[#15261D] transition">
+                  No tasks scheduled for ${dateLabel} — Tap to plan today
+                </button>
+              `}
+            </div>
+
+            <div class="mt-2 -mx-4 -mb-4 h-10 relative pointer-events-none">
+              <svg viewBox="0 0 340 50" preserveAspectRatio="none" class="w-full h-full animate-wave">
                 <defs>
                   <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#28D16C" stop-opacity="0.38"/>
+                    <stop offset="0%" stop-color="#28D16C" stop-opacity="0.32"/>
                     <stop offset="100%" stop-color="#28D16C" stop-opacity="0.0"/>
                   </linearGradient>
                 </defs>
-                <path d="M0 52 C35 50, 55 44, 90 46 C125 48, 145 35, 175 37 C205 39, 225 24, 255 26 C280 28, 298 11, 320 9 L320 60 L0 60 Z" fill="url(#sparkFill)"/>
-                <path d="M0 52 C35 50, 55 44, 90 46 C125 48, 145 35, 175 37 C205 39, 225 24, 255 26 C280 28, 298 11, 320 9" fill="none" stroke="#28D16C" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M0 38 C45 32, 75 20, 120 26 C165 32, 195 14, 240 20 C285 26, 310 10, 340 8 L340 50 L0 50 Z" fill="url(#sparkFill)"/>
+                <path d="M0 38 C45 32, 75 20, 120 26 C165 32, 195 14, 240 20 C285 26, 310 10, 340 8" fill="none" stroke="#28D16C" stroke-width="2" stroke-linecap="round"/>
               </svg>
             </div>
           </div>
@@ -1249,23 +1346,26 @@
           </div>
 
           <div>
-            <h2 class="text-[14px] font-semibold mb-2">Today's Focus</h2>
-            ${focusTask ? `
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-[14px] font-semibold">Today's Schedule</h2>
+              <button onclick="navigateTo('tasks')" class="text-[11px] font-medium text-[#28D16C] hover:underline">All Tasks →</button>
+            </div>
+            ${displayTasks.length > 3 ? `
               <div class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] px-3.5 py-3 flex items-center justify-between">
                 <div class="flex items-center gap-3">
-                  <button onclick="toggleTask(${focusTask.id})" class="w-5 h-5 rounded-full flex items-center justify-center transition ${focusTask.completed ? 'bg-[#28D16C] text-[#05180D]' : 'border-2 border-[#4B6356]'}">
-                    ${focusTask.completed ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>` : ''}
+                  <button onclick="toggleTask(${displayTasks[3].id})" class="w-5 h-5 rounded-full flex items-center justify-center transition ${displayTasks[3].completed ? 'bg-[#28D16C] text-[#05180D]' : 'border-2 border-[#4B6356]'}">
+                    ${displayTasks[3].completed ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>` : ''}
                   </button>
-                  <span onclick="toggleTask(${focusTask.id})" class="text-[13px] cursor-pointer ${focusTask.completed ? 'line-through text-sage text-[#8FA899]' : 'font-medium'}">${focusTask.title}</span>
+                  <span onclick="toggleTask(${displayTasks[3].id})" class="text-[13px] cursor-pointer ${displayTasks[3].completed ? 'line-through text-sage text-[#8FA899]' : 'font-medium'}">${displayTasks[3].title}</span>
                 </div>
                 <button onclick="navigateTo('tasks')" class="text-[#8FA899] hover:text-white p-1">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
                 </button>
               </div>
             ` : `
-              <button onclick="openCreateModal('task')" class="w-full card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] hover:border-[#28D16C]/50 px-3.5 py-3 flex items-center justify-between text-left transition">
-                <span class="text-[12.5px] text-sage text-[#8FA899]">No focus task yet — tap to add one</span>
-                <span class="text-xs font-semibold text-[#28D16C]">+ Add</span>
+              <button onclick="navigateTo('tasks')" class="w-full card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] hover:border-[#28D16C]/50 px-3.5 py-3 flex items-center justify-between text-left transition">
+                <span class="text-[12.5px] text-sage text-[#8FA899]">Open full task planner & upcoming dates</span>
+                <span class="text-xs font-semibold text-[#28D16C]">View →</span>
               </button>
             `}
           </div>
@@ -1782,6 +1882,7 @@
     }
 
     function renderProfileScreen() {
+      const prof = appState.profile || cleanSlateState.profile;
       const cfg = getCloudConfig();
       const isCloudConnected = Boolean(cfg.url && cfg.key);
 
@@ -1791,26 +1892,46 @@
             <button onclick="navigateTo('more')" class="text-xs text-[#28D16C] font-medium flex items-center gap-1">
               <span>←</span> All Modules
             </button>
-            <button onclick="openCloudSyncModal()" class="p-1.5 rounded-xl hover:bg-white/5 text-white/80" title="Backend Cloud Settings">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <button onclick="openEditProfileModal()" class="px-3 py-1 rounded-full bg-[#28D16C]/15 border border-[#28D16C]/40 text-[#28D16C] text-[11px] font-semibold">
+              Edit Profile
             </button>
           </div>
 
           <div class="flex flex-col items-center text-center">
-            ${getAvatarSVG('w-20 h-20')}
-            <h1 class="text-[17px] font-bold mt-2.5">Aboobacker Moideen</h1>
-            <p class="text-[11.5px] text-sage text-[#8FA899] mt-0.5">Dream Big • Be Consistent</p>
+            <div onclick="openEditProfileModal()" class="relative cursor-pointer group">
+              ${getAvatarSVG('w-20 h-20')}
+              <div class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#28D16C] text-[#05180D] border-2 border-[#070D0A] flex items-center justify-center shadow group-hover:scale-110 transition-transform" title="Edit Photo & Name">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M21.731 2.269a2.625 2.625 0 00-3.712 0l-1.157 1.157 3.712 3.712 1.157-1.157a2.625 2.625 0 000-3.712zM19.513 8.199l-3.712-3.712-12.15 12.15a5.25 5.25 0 00-1.32 2.214l-.8 2.685a.75.75 0 00.933.933l2.685-.8a5.25 5.25 0 002.214-1.32L19.513 8.2z"/>
+                </svg>
+              </div>
+            </div>
+            <h1 class="text-[17px] font-bold mt-2.5">${prof.fullName || prof.name}</h1>
+            <p class="text-[11.5px] text-sage text-[#8FA899] mt-0.5">${prof.tagline}</p>
           </div>
 
           <div class="card-surface rounded-3xl bg-[#111C16] border border-[#1E3127] divide-y divide-[#1A2B22] overflow-hidden">
+            <button onclick="openEditProfileModal()" class="w-full px-4 py-3 flex items-center justify-between hover:bg-white/[0.02] transition text-left">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-emerald-500/15 text-[#28D16C] flex items-center justify-center">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" clip-rule="evenodd"/></svg>
+                </div>
+                <div>
+                  <p class="text-[13px] font-semibold">Edit Profile & Name</p>
+                  <p class="text-[10.5px] text-sage text-[#8FA899]">Change display name, photo & greeting</p>
+                </div>
+              </div>
+              <svg class="w-4 h-4 text-[#6F8779]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+            </button>
+
             <button onclick="navigateTo('insights')" class="w-full px-4 py-3 flex items-center justify-between hover:bg-white/[0.02] transition text-left">
               <div class="flex items-center gap-3">
                 <div class="w-8 h-8 rounded-full bg-amber-500/15 text-amber-400 flex items-center justify-center">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0-4.5a4.5 4.5 0 100-9 4.5 4.5 0 000 9zm0-3a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
                 </div>
                 <div>
-                  <p class="text-[13px] font-semibold">Goals</p>
-                  <p class="text-[10.5px] text-sage text-[#8FA899]">Set your goals</p>
+                  <p class="text-[13px] font-semibold">Goals & Insights</p>
+                  <p class="text-[10.5px] text-sage text-[#8FA899]">Track your consistency & milestones</p>
                 </div>
               </div>
               <svg class="w-4 h-4 text-[#6F8779]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
@@ -1932,7 +2053,7 @@
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM3.751 20.105a8.25 8.25 0 0116.498 0 .75.75 0 01-.437.695A18.683 18.683 0 0112 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 01-.437-.695z" clip-rule="evenodd"/></svg>
               </div>
               <p class="text-[15px] font-bold">Profile</p>
-              <p class="text-[11px] text-sage text-[#8FA899] mt-0.5">Cloud & Settings</p>
+              <p class="text-[11px] text-sage text-[#8FA899] mt-0.5">Name, Photo & Sync</p>
             </button>
           </div>
 
@@ -1951,7 +2072,131 @@
     }
 
     // ==========================================
-    // 5. INTERACTIVE ACTIONS & STATE MUTATIONS
+    // 5. PROFILE EDITING & PHOTO UPLOAD
+    // ==========================================
+    let tempCustomPhoto = '';
+
+    function openEditProfileModal() {
+      closeAllModals();
+      const prof = appState.profile || cleanSlateState.profile;
+      tempCustomPhoto = prof.customPhoto || '';
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      const modal = document.getElementById('form-modal');
+      modal.classList.remove('hidden');
+      modal.innerHTML = `
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-[16px] font-bold">Edit Profile Settings</h3>
+          <span class="text-[10px] font-semibold text-[#28D16C] uppercase tracking-wider">Personalize</span>
+        </div>
+        <form onsubmit="saveProfileSettings(event)" class="space-y-3">
+          <div>
+            <label class="block text-[11px] text-[#8FA899] mb-1.5">Profile Avatar Style</label>
+            <div class="grid grid-cols-3 gap-2">
+              <label class="cursor-pointer">
+                <input type="radio" name="prof-avatar-type" value="default" ${prof.avatarType === 'default' ? 'checked' : ''} class="hidden" onchange="togglePhotoUploadBox(false)">
+                <div class="p-2 rounded-xl bg-[#0A130F] border border-[#233B2E] text-center text-[11px] font-semibold hover:border-[#28D16C]">
+                  Illustrated
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="prof-avatar-type" value="initials" ${prof.avatarType === 'initials' ? 'checked' : ''} class="hidden" onchange="togglePhotoUploadBox(false)">
+                <div class="p-2 rounded-xl bg-[#0A130F] border border-[#233B2E] text-center text-[11px] font-semibold hover:border-[#28D16C]">
+                  Initials
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="prof-avatar-type" value="custom" ${prof.avatarType === 'custom' ? 'checked' : ''} class="hidden" onchange="togglePhotoUploadBox(true)">
+                <div class="p-2 rounded-xl bg-[#0A130F] border border-[#233B2E] text-center text-[11px] font-semibold hover:border-[#28D16C]">
+                  Upload Photo
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div id="photo-upload-box" class="${prof.avatarType === 'custom' ? '' : 'hidden'} p-3 rounded-xl bg-[#0A130F] border border-dashed border-[#28D16C]/50 text-center">
+            <input type="file" id="prof-photo-input" accept="image/*" onchange="handleProfilePhotoFile(event)" class="w-full text-[11px] text-[#8FA899]" />
+            <p class="text-[10px] text-[#6D8577] mt-1">Automatically compressed & saved to your profile</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-[#8FA899] mb-1">First / Home Name</label>
+              <input id="prof-first-name" value="${prof.name.replace(/"/g, '&quot;')}" required placeholder="Aboobacker" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white"/>
+            </div>
+            <div>
+              <label class="block text-[11px] text-[#8FA899] mb-1">Greeting Text</label>
+              <input id="prof-greeting" value="${prof.greeting.replace(/"/g, '&quot;')}" placeholder="Assalamu Alaikum," class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white"/>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-[#8FA899] mb-1">Full Display Name</label>
+            <input id="prof-full-name" value="${(prof.fullName || prof.name).replace(/"/g, '&quot;')}" required placeholder="Aboobacker Moideen" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs text-white"/>
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-[#8FA899] mb-1">Personal Motto / Tagline</label>
+            <input id="prof-tagline" value="${prof.tagline.replace(/"/g, '&quot;')}" placeholder="Dream Big • Be Consistent" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs text-white"/>
+          </div>
+
+          <div class="flex gap-2 pt-2">
+            <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-[#192920] text-xs font-semibold text-[#8FA899]">Cancel</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#28D16C] text-xs font-bold text-[#05180D]">Save Profile</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function togglePhotoUploadBox(show) {
+      const box = document.getElementById('photo-upload-box');
+      if (!box) return;
+      if (show) box.classList.remove('hidden');
+      else box.classList.add('hidden');
+    }
+
+    function handleProfilePhotoFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const size = 180;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          tempCustomPhoto = canvas.toDataURL('image/jpeg', 0.82);
+          showToast('Photo ready! Click Save Profile');
+        };
+        img.src = evt.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfileSettings(e) {
+      e.preventDefault();
+      const selectedType = document.querySelector('input[name="prof-avatar-type"]:checked')?.value || 'default';
+      appState.profile = {
+        name: document.getElementById('prof-first-name').value.trim() || 'User',
+        fullName: document.getElementById('prof-full-name').value.trim() || 'User',
+        greeting: document.getElementById('prof-greeting').value.trim() || 'Welcome back,',
+        tagline: document.getElementById('prof-tagline').value.trim() || 'Dream Big • Be Consistent',
+        avatarType: (selectedType === 'custom' && !tempCustomPhoto) ? 'initials' : selectedType,
+        customPhoto: tempCustomPhoto
+      };
+      persistState();
+      closeAllModals();
+      renderCurrentScreen();
+      showToast('Profile updated!');
+    }
+
+    // ==========================================
+    // 6. INTERACTIVE ACTIONS & STATE MUTATIONS
     // ==========================================
     function setFinanceTab(tab) {
       appState.financeTab = tab;
@@ -2089,9 +2334,11 @@
       if (section === 'all') {
         const keepScreen = appState.currentScreen;
         const keepDark = appState.darkMode;
+        const keepProfile = structuredClone(appState.profile);
         appState = structuredClone(mode === 'demo' ? defaultState : cleanSlateState);
         appState.currentScreen = keepScreen;
         appState.darkMode = keepDark;
+        appState.profile = keepProfile;
       } else if (section === 'finance') {
         appState.balance = 0;
         appState.monthlyIncome = 0;
@@ -2147,7 +2394,7 @@
     }
 
     // ==========================================
-    // 6. QUICK-ADD SHEET, CLOUD SYNC & MODALS
+    // 7. QUICK-ADD SHEET, CLOUD SYNC & MODALS
     // ==========================================
     function toggleQuickAddSheet() {
       const sheet = document.getElementById('quick-add-sheet');
@@ -2283,194 +2530,4 @@
               </div>
             </div>
             <div class="flex gap-2 pt-2">
-              <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-[#192920] text-xs font-semibold text-[#8FA899]">Cancel</button>
-              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#28D16C] text-xs font-bold text-[#05180D]">Add Task</button>
-            </div>
-          </form>
-        `;
-      } else if (type === 'habit') {
-        modal.innerHTML = `
-          <h3 class="text-[16px] font-bold mb-3">Create Habit</h3>
-          <form onsubmit="submitHabit(event)" class="space-y-3">
-            <div>
-              <label class="block text-[11px] text-[#8FA899] mb-1">Habit Name</label>
-              <input id="habit-title" required placeholder="e.g., Morning Dhikr & Reflection" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none"/>
-            </div>
-            <div>
-              <label class="block text-[11px] text-[#8FA899] mb-1">Icon Theme</label>
-              <select id="habit-icon" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none">
-                <option value="lotus">Mindfulness / Meditation</option>
-                <option value="book">Reading / Study</option>
-                <option value="dumbbell">Fitness / Exercise</option>
-                <option value="droplet">Hydration / Health</option>
-              </select>
-            </div>
-            <div class="flex gap-2 pt-2">
-              <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-[#192920] text-xs font-semibold text-[#8FA899]">Cancel</button>
-              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#28D16C] text-xs font-bold text-[#05180D]">Start Habit</button>
-            </div>
-          </form>
-        `;
-      } else if (type === 'note') {
-        modal.innerHTML = `
-          <h3 class="text-[16px] font-bold mb-3">New Note</h3>
-          <form onsubmit="submitNote(event)" class="space-y-3">
-            <div>
-              <label class="block text-[11px] text-[#8FA899] mb-1">Title</label>
-              <input id="note-title" required placeholder="e.g., Weekend Sprint Plan" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none"/>
-            </div>
-            <div>
-              <label class="block text-[11px] text-[#8FA899] mb-1">Category</label>
-              <select id="note-cat" class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none">
-                <option value="ideas">Ideas</option>
-                <option value="journal">Journal</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[11px] text-[#8FA899] mb-1">Content</label>
-              <textarea id="note-body" rows="3" required placeholder="Write your thoughts..." class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs text-white focus:border-[#28D16C] focus:outline-none"></textarea>
-            </div>
-            <div class="flex gap-2 pt-1">
-              <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-[#192920] text-xs font-semibold text-[#8FA899]">Cancel</button>
-              <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#28D16C] text-xs font-bold text-[#05180D]">Save Note</button>
-            </div>
-          </form>
-        `;
-      }
-    }
-
-    function openEditNoteModal(id) {
-      const note = appState.notes.find(n => n.id === id);
-      if (!note) return;
-      closeAllModals();
-      document.getElementById('modal-backdrop').classList.remove('hidden');
-      const modal = document.getElementById('form-modal');
-      modal.classList.remove('hidden');
-      modal.innerHTML = `
-        <div class="flex items-center justify-between mb-3">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#28D16C]">${note.category}</span>
-          <span class="text-[11px] text-[#8FA899]">${note.date}</span>
-        </div>
-        <form onsubmit="updateNote(event, ${note.id})" class="space-y-3">
-          <input id="edit-note-title" value="${note.title.replace(/"/g, '&quot;')}" required class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-sm font-bold text-white focus:border-[#28D16C] focus:outline-none"/>
-          <textarea id="edit-note-body" rows="4" required class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs leading-relaxed text-white focus:border-[#28D16C] focus:outline-none">${note.preview}</textarea>
-          <div class="flex gap-2 pt-1">
-            <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-[#192920] text-xs font-semibold text-[#8FA899]">Close</button>
-            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#28D16C] text-xs font-bold text-[#05180D]">Update Note</button>
-          </div>
-        </form>
-      `;
-    }
-
-    function submitExpense(e) {
-      e.preventDefault();
-      const title = document.getElementById('exp-title').value.trim();
-      const amount = Number(document.getElementById('exp-amount').value);
-      const category = document.getElementById('exp-cat').value;
-      const colorMap = { Food: 'amber', Travel: 'sky', Bills: 'emerald', Others: 'purple' };
-      const iconMap = { Food: 'utensils', Travel: 'bus', Bills: 'bolt', Others: 'bag' };
-
-      appState.transactions.unshift({
-        id: Date.now(),
-        title,
-        category,
-        amount,
-        time: 'Just now',
-        icon: iconMap[category] || 'utensils',
-        color: colorMap[category] || 'amber'
-      });
-      appState.balance = Math.max(0, appState.balance - amount);
-      persistState();
-      closeAllModals();
-      navigateTo('finance');
-      showToast(`Saved ₹${amount} for ${title}`);
-    }
-
-    function submitTask(e) {
-      e.preventDefault();
-      const title = document.getElementById('task-title').value.trim();
-      const time = document.getElementById('task-time').value.trim() || 'Today';
-      const priority = document.getElementById('task-prio').value;
-      appState.tasks.unshift({
-        id: Date.now(),
-        title,
-        time,
-        completed: false,
-        bucket: 'today',
-        priority
-      });
-      persistState();
-      closeAllModals();
-      navigateTo('tasks');
-      showToast('New task saved!');
-    }
-
-    function submitHabit(e) {
-      e.preventDefault();
-      const title = document.getElementById('habit-title').value.trim();
-      const icon = document.getElementById('habit-icon').value;
-      appState.habits.push({
-        id: Date.now(),
-        title,
-        streakDays: 1,
-        targetDays: 7,
-        completedToday: false,
-        icon,
-        consistency: 75
-      });
-      persistState();
-      closeAllModals();
-      navigateTo('habits');
-      showToast('Habit saved to daily tracker');
-    }
-
-    function submitNote(e) {
-      e.preventDefault();
-      const title = document.getElementById('note-title').value.trim();
-      const category = document.getElementById('note-cat').value;
-      const preview = document.getElementById('note-body').value.trim();
-      appState.notes.unshift({
-        id: Date.now(),
-        title,
-        preview,
-        category,
-        date: 'Just now',
-        icon: category === 'ideas' ? 'bulb' : 'pencil'
-      });
-      persistState();
-      closeAllModals();
-      navigateTo('notes');
-      showToast('Note saved!');
-    }
-
-    function updateNote(e, id) {
-      e.preventDefault();
-      const note = appState.notes.find(n => n.id === id);
-      if (note) {
-        note.title = document.getElementById('edit-note-title').value.trim();
-        note.preview = document.getElementById('edit-note-body').value.trim();
-        note.date = 'Edited just now';
-      }
-      persistState();
-      closeAllModals();
-      renderCurrentScreen();
-      showToast('Note updated & saved');
-    }
-
-    function initApp() {
-      applyThemeClass();
-      updateBottomNavHighlight();
-      renderCurrentScreen();
-      if (getCloudConfig().url) {
-        pullFromSupabase();
-      }
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initApp);
-    } else {
-      initApp();
-    }
-  </script>
-</body>
-</html>
+              <button type="button" onclick="closeAllModals()" class="flex-1 py-

@@ -302,6 +302,7 @@
     .text-purple-400 { color: #C084FC; }
     .text-indigo-400 { color: #818CF8; }
     .text-emerald-400 { color: #34D399; }
+    .text-rose-300 { color: #FDA4AF; }
     .text-rose-400 { color: #FB7185; }
     .text-rose-500 { color: #F43F5E; }
 
@@ -335,6 +336,8 @@
     .bg-orange-500\/15 { background-color: rgba(249, 115, 22, 0.15); }
     .bg-indigo-500\/15 { background-color: rgba(99, 102, 241, 0.15); }
     .bg-cyan-500\/15 { background-color: rgba(6, 182, 212, 0.15); }
+    .bg-rose-500\/15 { background-color: rgba(244, 63, 94, 0.15); }
+    .bg-rose-500\/20 { background-color: rgba(244, 63, 94, 0.2); }
     .bg-white { background-color: #FFFFFF; }
     .bg-white\/10 { background-color: rgba(255, 255, 255, 0.1); }
     .bg-white\/20 { background-color: rgba(255, 255, 255, 0.2); }
@@ -352,6 +355,7 @@
 
     /* Borders & Radius */
     .rounded-full { border-radius: 9999px; }
+    .rounded-lg { border-radius: 0.5rem; }
     .rounded-xl { border-radius: 0.75rem; }
     .rounded-2xl { border-radius: 1rem; }
     .rounded-3xl { border-radius: 1.5rem; }
@@ -374,7 +378,9 @@
     .border-\[\#3B6E3E\] { border-color: #3B6E3E; }
     .border-\[\#486053\] { border-color: #486053; }
     .border-\[\#4B6356\] { border-color: #4B6356; }
+    .border-\[\#28D16C\]\/40 { border-color: rgba(40, 209, 108, 0.4); }
     .border-\[\#28D16C\]\/50 { border-color: rgba(40, 209, 108, 0.5); }
+    .border-rose-500\/40 { border-color: rgba(244, 63, 94, 0.4); }
 
     /* Form Controls */
     input, select, textarea {
@@ -652,7 +658,7 @@
           <p class="font-serif italic text-[17px] leading-snug text-white/95 drop-shadow mb-6">
             “A better you.<br/>A brighter tomorrow.”
           </p>
-          <button onclick="enterApp()" class="group flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#10B981]/20 hover:bg-[#28D16C]/30 border border-[#28D16C]/50 backdrop-blur-md text-xs font-semibold tracking-wider uppercase text-[#A7F3D0] transition-all shadow-glow-sm">
+          <button type="button" onclick="enterApp()" class="group flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#10B981]/20 hover:bg-[#28D16C]/30 border border-[#28D16C]/50 backdrop-blur-md text-xs font-semibold tracking-wider uppercase text-[#A7F3D0] transition-all shadow-glow-sm">
             <span>Enter AURA</span>
             <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
@@ -894,7 +900,6 @@
       pushToSupabaseSilently();
     }
 
-    // Optional Supabase Backend Sync (REST API - zero external SDK required)
     async function pushToSupabaseSilently() {
       const cfg = getCloudConfig();
       if (!cfg.url || !cfg.key || !cfg.syncId) return;
@@ -942,7 +947,7 @@
         if (!res.ok) return false;
         const rows = await res.json();
         if (rows && rows.length > 0 && rows[0].state_json) {
-          appState = { ...structuredClone(defaultState), ...rows[0].state_json };
+          appState = { ...structuredClone(cleanSlateState), ...rows[0].state_json };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
           applyThemeClass();
           renderCurrentScreen();
@@ -1031,6 +1036,7 @@
     // ==========================================
     function enterApp() {
       const splash = document.getElementById('splash-screen');
+      if (!splash) return;
       splash.style.opacity = '0';
       splash.style.transform = 'scale(1.04)';
       splash.style.pointerEvents = 'none';
@@ -1041,6 +1047,7 @@
 
     function openSplash() {
       const splash = document.getElementById('splash-screen');
+      if (!splash) return;
       splash.classList.remove('hidden');
       requestAnimationFrame(() => {
         splash.style.opacity = '1';
@@ -1318,7 +1325,7 @@
               </div>
 
               <div class="flex items-end justify-between gap-2 h-20 mt-4 px-1">
-                ${bars.map((h, i) => `
+                ${bars.map((h) => `
                   <div class="flex-1 flex flex-col items-center h-full justify-end">
                     <div style="height: ${h}%" class="w-full max-w-[16px] rounded-t-md bg-gradient-to-t from-[#0D7A43] to-[#2EE577] transition-all duration-500"></div>
                   </div>
@@ -1546,50 +1553,6 @@
             <h1 class="text-[17px] font-bold">Habits</h1>
             <button onclick="confirmSectionReset('habits')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-[10.5px] font-semibold">Reset</button>
           </div>
-              <div>
-                <p class="text-[14px] font-bold text-white">7 Day Streak</p>
-                <p class="text-[11px] text-[#B7E4C7]">Keep going!</p>
-              </div>
-            </div>
-            <svg class="w-4 h-4 text-white/80 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderHabitsScreen() {
-      const pct = getHabitCompletionPct();
-      const C = 276.46;
-      const offset = C - (pct / 100) * C;
-
-      const filteredHabits = appState.habits.filter(h => {
-        if (appState.habitFilter === 'active') return !h.completedToday;
-        if (appState.habitFilter === 'completed') return h.completedToday;
-        return true;
-      });
-
-      const iconMap = {
-        dumbbell: `<svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5v11m11-11v11M4 8.5v7m16-7v7M6.5 12h11"/></svg>`,
-        book: `<svg class="w-5 h-5 text-blue-400" viewBox="0 0 24 24" fill="currentColor"><path d="M11.25 4.533A9.707 9.707 0 006 3a9.735 9.735 0 00-3.25.555.75.75 0 00-.5.707v14.25a.75.75 0 001 .707A8.237 8.237 0 016 18.75c1.995 0 3.823.707 5.25 1.886V4.533zM12.75 20.636A8.214 8.214 0 0118 18.75c.966 0 1.89.166 2.75.47a.75.75 0 001-.708V4.262a.75.75 0 00-.5-.707A9.735 9.735 0 0018 3a9.707 9.707 0 00-5.25 1.533v16.103z"/></svg>`,
-        droplet: `<svg class="w-5 h-5 text-cyan-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.25c-5.385 6.135-7.5 9.81-7.5 12.75a7.5 7.5 0 0015 0c0-2.94-2.115-6.615-7.5-12.75z"/></svg>`,
-        lotus: `<svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="2.5"/><path d="M7 15.5c0-2.5 2.2-4.5 5-4.5s5 2 5 4.5v1.5H7v-1.5zm-2 2.5h14a1 1 0 110 2H5a1 1 0 110-2z"/></svg>`
-      };
-
-      return `
-        <div class="animate-screen space-y-4 pb-3">
-          <div class="flex items-center justify-between pt-1">
-            <button onclick="navigateTo('home')" class="p-1.5 -ml-1.5 rounded-xl hover:bg-white/5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
-            </button>
-            <h1 class="text-[17px] font-bold">Habits</h1>
-            <button onclick="navigateTo('insights')" class="p-1.5 rounded-xl hover:bg-white/5 text-[#28D16C]">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                <rect x="4" y="13" width="3.2" height="7" rx="1"/>
-                <rect x="10.4" y="9" width="3.2" height="11" rx="1"/>
-                <rect x="16.8" y="5" width="3.2" height="15" rx="1"/>
-              </svg>
-            </button>
-          </div>
 
           <div class="flex flex-col items-center py-1">
             <div class="relative w-28 h-28">
@@ -1724,51 +1687,6 @@
             <h1 class="text-[17px] font-bold">Insights</h1>
             <button onclick="confirmSectionReset('insights')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-[10.5px] font-semibold">Reset</button>
           </div>
-                <div class="min-w-0 flex-1">
-                  <h3 class="text-[14px] font-bold truncate">${note.title}</h3>
-                  <p class="text-[11.5px] text-sage text-[#A5BBAE] line-clamp-2 leading-snug mt-0.5">${note.preview}</p>
-                  <p class="text-[10px] text-[#6D8577] mt-1.5">${note.date}</p>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-
-          <button onclick="openCreateModal('note')" title="New Note" class="absolute bottom-4 right-1 w-12 h-12 rounded-full bg-[#28D16C] hover:bg-[#22BD60] text-[#05180D] flex items-center justify-center shadow-glow hover:scale-105 transition z-20">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
-          </button>
-        </div>
-      `;
-    }
-
-    function renderInsightsScreen() {
-      const data = appState.insightsData[appState.insightsRange];
-      const { savings } = getExpenseTotals();
-      const topHabit = [...appState.habits].sort((a, b) => (b.consistency || 80) - (a.consistency || 80))[0];
-
-      const pts = data.points;
-      const stepX = 280 / (pts.length - 1);
-      const coords = pts.map((val, idx) => ({
-        x: 10 + idx * stepX,
-        y: 80 - (val / 100) * 68
-      }));
-      const polyPoints = coords.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-      const areaPath = `M${coords[0].x.toFixed(1)},82 L${coords.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' L')} L${coords[coords.length - 1].x.toFixed(1)},82 Z`;
-
-      return `
-        <div class="animate-screen space-y-4 pb-3">
-          <div class="flex items-center justify-between pt-1">
-            <button onclick="navigateTo('home')" class="p-1.5 -ml-1.5 rounded-xl hover:bg-white/5">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
-            </button>
-            <h1 class="text-[17px] font-bold">Insights</h1>
-            <div class="p-1.5 text-[#28D16C]">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                <rect x="4" y="13" width="3.2" height="7" rx="1"/>
-                <rect x="10.4" y="9" width="3.2" height="11" rx="1"/>
-                <rect x="16.8" y="5" width="3.2" height="15" rx="1"/>
-              </svg>
-            </div>
-          </div>
 
           <div class="grid grid-cols-4 gap-2">
             ${['7D', '30D', '3M', '1Y'].map(tf => `
@@ -1898,7 +1816,6 @@
               <svg class="w-4 h-4 text-[#6F8779]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
             </button>
 
-            <!-- Cloud Backend & Backup -->
             <button onclick="openCloudSyncModal()" class="w-full px-4 py-3 flex items-center justify-between hover:bg-white/[0.02] transition text-left">
               <div class="flex items-center gap-3">
                 <div class="w-8 h-8 rounded-full bg-sky-500/15 text-sky-400 flex items-center justify-center">
@@ -1974,6 +1891,7 @@
 
     function renderMoreHubScreen() {
       const habitPct = getHabitCompletionPct();
+      const insightScore = appState.insightsData[appState.insightsRange]?.score || '0%';
       return `
         <div class="animate-screen space-y-4 pb-3">
           <div class="flex items-center justify-between pt-1">
@@ -2006,7 +1924,7 @@
                 <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="13" width="3.2" height="7" rx="1"/><rect x="10.4" y="9" width="3.2" height="11" rx="1"/><rect x="16.8" y="5" width="3.2" height="15" rx="1"/></svg>
               </div>
               <p class="text-[15px] font-bold">Insights</p>
-              <p class="text-[11px] text-[#28D16C] font-medium mt-0.5">82% Overall ↑</p>
+              <p class="text-[11px] text-[#28D16C] font-medium mt-0.5">${insightScore} Overall</p>
             </button>
 
             <button onclick="navigateTo('profile')" class="card-surface rounded-3xl bg-[#111C16] border border-[#1E3127] hover:border-purple-400/50 p-4 text-left transition group">

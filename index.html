@@ -1024,6 +1024,7 @@
        ========================================================================== */
     const STORAGE_KEY = 'aura_app_state_v2';
     const CLOUD_CFG_KEY = 'aura_supabase_cfg_v1';
+    const AI_CFG_KEY = 'aura_ai_cfg_v1';
 
     function createEmptyState() {
       return {
@@ -1034,6 +1035,23 @@
         habitTab: 'All',
         noteTab: 'All',
         insightRange: '30D',
+        aiTab: 'Day Planner',
+        aiPlanPreview: null,
+        activeNotionPageId: 1,
+        notionPages: [
+          {
+            id: 1,
+            title: 'Weekly Focus & Goals',
+            icon: '✨',
+            tag: 'Workspace',
+            updatedAt: 'Today',
+            blocks: [
+              { id: 11, type: 'h2', text: 'Top Priorities' },
+              { id: 12, type: 'todo', text: 'Plan daily schedule with AURA AI', done: false },
+              { id: 13, type: 'callout', text: 'Tap "Sync → Tasks" anytime to turn unchecked items into scheduled tasks.' }
+            ]
+          }
+        ],
         darkMode: true,
         profile: {
           firstName: 'Aboobacker',
@@ -1069,25 +1087,7 @@
         focusStats: {
           minutesToday: 0,
           sessionsToday: 0
-        },
-        aiTab: 'Day Planner',
-        aiPlanPreview: null,
-        notionPages: [
-          {
-            id: 1,
-            title: 'Weekly Sprint & Life OS',
-            icon: '📋',
-            tag: 'Workspace',
-            updatedAt: 'Today',
-            blocks: [
-              { id: 11, type: 'h2', text: 'Top Priorities This Week' },
-              { id: 12, type: 'todo', text: 'Review monthly category budgets', done: true },
-              { id: 13, type: 'todo', text: 'Complete deep work block before noon', done: false },
-              { id: 14, type: 'callout', text: 'Tip: Use AI Day Planner to auto-convert goals into scheduled AURA tasks.' }
-            ]
-          }
-        ],
-        activeNotionPageId: 1
+        }
       };
     }
 
@@ -1161,6 +1161,14 @@
         return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || 'null');
       } catch (e) {
         return null;
+      }
+    }
+
+    function getAiConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(AI_CFG_KEY) || 'null') || { provider: 'gemini', apiKey: '' };
+      } catch (e) {
+        return { provider: 'gemini', apiKey: '' };
       }
     }
 
@@ -2781,6 +2789,8 @@
     function renderAiWorkspaceScreen() {
       const tab = state.aiTab || 'Day Planner';
       const cur = state.profile.currency || '₹';
+      const aiCfg = getAiConfig();
+      const hasLiveKey = Boolean(aiCfg && aiCfg.apiKey);
 
       return `
         <header class="flex items-center justify-between pt-1">
@@ -2791,7 +2801,9 @@
             <span class="w-2 h-2 rounded-full bg-[#2AD87F]"></span>
             <h1 class="text-base font-bold text-white">AURA AI &amp; Notion</h1>
           </div>
-          <span class="px-2 py-0.5 rounded-full bg-[#2AD87F]/15 text-[10px] font-bold text-[#2AD87F]">FREE</span>
+          <button onclick="openAiSettingsModal()" class="px-2.5 py-1 rounded-full ${hasLiveKey ? 'bg-[#2AD87F]/20 border border-[#2AD87F]/40 text-[#2AD87F]' : 'bg-white/5 border border-white/10 text-[#849A8E]'} text-[10px] font-bold">
+            ${hasLiveKey ? (aiCfg.provider === 'openai' ? 'ChatGPT ✓' : 'Gemini ✓') : 'API Key'}
+          </button>
         </header>
 
         <div class="grid grid-cols-3 gap-2">
@@ -2804,6 +2816,46 @@
 
         ${tab === 'Day Planner' ? renderAiDayPlannerTab() : tab === 'Budget Planner' ? renderAiBudgetPlannerTab(cur) : renderNotionWorkspaceTab()}
       `;
+    }
+
+    function openAiSettingsModal() {
+      openBackdrop();
+      const modal = document.getElementById('form-modal');
+      modal.classList.remove('hidden');
+      const cfg = getAiConfig();
+      document.getElementById('form-modal-content').innerHTML = `
+        <h3 class="text-sm font-bold text-white mb-1">Link Gemini or ChatGPT</h3>
+        <p class="text-[11px] text-[#849A8E] mb-3 leading-relaxed">
+          Works free offline out of the box, or link your own <strong>Google Gemini</strong> (free at aistudio.google.com) or <strong>ChatGPT</strong> API key for custom AI plans.
+        </p>
+        <form onsubmit="saveAiConfig(event)" class="space-y-3">
+          <div>
+            <label class="text-[10px] text-[#849A8E] block mb-1">AI Provider</label>
+            <select id="ai-cfg-provider" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white">
+              <option value="gemini" ${cfg.provider !== 'openai' ? 'selected' : ''}>Google Gemini (Free Tier Available)</option>
+              <option value="openai" ${cfg.provider === 'openai' ? 'selected' : ''}>OpenAI ChatGPT (GPT-4o-mini)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[10px] text-[#849A8E] block mb-1">API Key (Stored only on your device)</label>
+            <input id="ai-cfg-key" type="password" value="${cfg.apiKey || ''}" placeholder="Paste AIza... (Gemini) or sk-... (ChatGPT)" class="w-full rounded-xl bg-[#0C1812] border border-white/10 px-3 py-2 text-xs text-white focus:border-[#2AD87F]" />
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
+            <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Save AI Link</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function saveAiConfig(e) {
+      e.preventDefault();
+      const provider = document.getElementById('ai-cfg-provider').value;
+      const apiKey = (document.getElementById('ai-cfg-key').value || '').trim();
+      localStorage.setItem(AI_CFG_KEY, JSON.stringify({ provider, apiKey }));
+      closeAllModals();
+      renderScreen();
+      showToast(apiKey ? `Linked to ${provider === 'openai' ? 'ChatGPT' : 'Google Gemini'}!` : 'Using built-in smart planner');
     }
 
     function renderAiDayPlannerTab() {
@@ -2999,13 +3051,40 @@
     }
 
     async function callGeminiFreeAssistant(promptText) {
-      const apiKey = "";
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const cfg = getAiConfig();
+      const apiKey = (cfg.apiKey || '').trim();
+      if (!apiKey) return null;
+
+      if (cfg.provider === 'openai') {
+        try {
+          const res = await fetch('https://api.openai.com/v1/chat/completions', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Authorization': `Bearer ${apiKey}`
+            },
+            body: JSON.stringify({
+              model: 'gpt-4o-mini',
+              response_format: { type: 'json_object' },
+              messages: [{ role: 'user', content: promptText }]
+            })
+          });
+          if (!res.ok) throw new Error('OpenAI error');
+          const data = await res.json();
+          const raw = data?.choices?.[0]?.message?.content;
+          if (raw) return JSON.parse(raw);
+        } catch (err) {
+          return null;
+        }
+        return null;
+      }
+
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
       const payload = {
         contents: [{ parts: [{ text: promptText }] }],
         generationConfig: { responseMimeType: "application/json" }
       };
-      const delays = [1000, 2000, 4000];
+      const delays = [1000, 2000];
       for (let attempt = 0; attempt <= delays.length; attempt++) {
         try {
           const res = await fetch(apiUrl, {

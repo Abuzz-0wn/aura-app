@@ -924,7 +924,7 @@
         <span class="w-3.5 h-3.5 rounded-full border border-white/30"></span>
         <span class="w-3.5 h-3.5 rounded-full border border-white/30"></span>
       </div>
-      <div class="grid grid-cols-3 gap-3 w-full max-w-[240px]">
+      <div id="pin-keypad-box" class="grid grid-cols-3 gap-3 w-full max-w-[240px]">
         <button onclick="pressPinKey('1')" class="h-12 rounded-2xl bg-[#132019] border border-white/10 text-base font-semibold text-white active:scale-95">1</button>
         <button onclick="pressPinKey('2')" class="h-12 rounded-2xl bg-[#132019] border border-white/10 text-base font-semibold text-white active:scale-95">2</button>
         <button onclick="pressPinKey('3')" class="h-12 rounded-2xl bg-[#132019] border border-white/10 text-base font-semibold text-white active:scale-95">3</button>
@@ -937,6 +937,20 @@
         <div></div>
         <button onclick="pressPinKey('0')" class="h-12 rounded-2xl bg-[#132019] border border-white/10 text-base font-semibold text-white active:scale-95">0</button>
         <button onclick="clearPinKey()" class="h-12 rounded-2xl bg-white/5 text-xs font-medium text-[#849A8E] active:scale-95">Clear</button>
+      </div>
+
+      <!-- Forgot PIN Trigger -->
+      <button id="forgot-pin-btn" type="button" onclick="toggleForgotPinPanel(true)" class="mt-5 text-xs font-semibold text-[#2AD87F] hover:underline">
+        Forgot PIN?
+      </button>
+
+      <!-- Recovery Panel (Hidden until Forgot PIN is tapped) -->
+      <div id="forgot-pin-panel" class="hidden w-full max-w-[300px] mt-4 rounded-2xl bg-[#132019] border border-white/10 p-4 text-left space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-white">Recover PIN</span>
+          <button type="button" onclick="toggleForgotPinPanel(false)" class="text-xs text-[#849A8E]">Back</button>
+        </div>
+        <div id="forgot-pin-body"></div>
       </div>
     </div>
 
@@ -957,6 +971,7 @@
     function createEmptyState() {
       return {
         currentScreen: 'home',
+        selectedTaskId: null,
         financeTab: 'Overview',
         taskTab: 'Today',
         habitTab: 'All',
@@ -991,6 +1006,8 @@
         ],
         trash: [],
         pinCode: '',
+        pinRecoveryQ: '',
+        pinRecoveryA: '',
         focusStats: {
           minutesToday: 0,
           sessionsToday: 0
@@ -1014,12 +1031,11 @@
           { id: 6, title: 'Books & Stationery', category: 'Others', amount: 1050, time: 'Dec 01', repeat: 'none' }
         ],
         tasks: [
-          { id: 1, title: 'Exercise for 15 min', time: '08:00 AM', done: true, badge: 'none', group: 'Today', repeat: 'daily' },
-          { id: 2, title: 'Read 20 pages', time: '10:00 AM', done: false, badge: 'star', group: 'Today', repeat: 'daily' },
-          { id: 3, title: 'Finish project draft', time: '01:00 PM', done: false, badge: 'urgent', group: 'Today', repeat: 'none' },
-          { id: 4, title: 'Drink 2L water', time: '04:00 PM', done: true, badge: 'none', group: 'Today', repeat: 'daily' },
-          { id: 5, title: 'Plan next week', time: '07:00 PM', done: false, badge: 'none', group: 'Today', repeat: 'weekly' },
-          { id: 6, title: 'Review monthly savings goal', time: 'Tomorrow • 09:00 AM', done: false, badge: 'star', group: 'Upcoming', repeat: 'monthly' }
+          { id: 1, title: 'Exercise for 15 min', time: '08:00 AM', dueDate: getTodayISO(), folder: 'Personal', phone: '', note: '', steps: [{ id: 101, text: '5 min warm-up stretch', done: true }, { id: 102, text: '10 min cardio', done: true }], done: true, badge: 'none', group: 'Today', repeat: 'daily' },
+          { id: 2, title: 'Read 20 pages', time: '10:00 AM', dueDate: getTodayISO(), folder: 'Study', phone: '', note: '', steps: [{ id: 201, text: 'Chapter 4 summary', done: false }], done: false, badge: 'star', group: 'Today', repeat: 'daily' },
+          { id: 3, title: 'Finish project draft', time: '01:00 PM', dueDate: getTodayISO(), folder: 'Work', phone: '', note: 'Send PDF summary to team', steps: [{ id: 301, text: 'Review metrics', done: true }, { id: 302, text: 'Export final PDF', done: false }], done: false, badge: 'urgent', group: 'Today', repeat: 'none' },
+          { id: 4, title: 'Call supplier regarding order', time: '04:30 PM', dueDate: getTodayISO(), folder: 'Call', phone: '+91 98765 43210', note: 'Confirm Friday delivery slot', steps: [{ id: 401, text: 'Ask about invoice #402', done: false }, { id: 402, text: 'Confirm delivery address', done: false }], done: false, badge: 'star', group: 'Today', repeat: 'none' },
+          { id: 5, title: 'Review monthly savings goal', time: '09:00 AM', dueDate: getOffsetDateISO(2), folder: 'Work', phone: '', note: '', steps: [], done: false, badge: 'star', group: 'Upcoming', repeat: 'monthly' }
         ],
         habits: [
           { id: 1, title: 'Exercise 15 min', streak: '7/7 days', done: true, icon: 'dumbbell', rate: 92 },
@@ -1176,6 +1192,88 @@
       }
     };
 
+    // Task Date & Smart Folder Helpers
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getOffsetDateISO(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatTaskDateLabel(isoDate) {
+      if (!isoDate) return 'Today';
+      const today = getTodayISO();
+      const tomorrow = getOffsetDateISO(1);
+      if (isoDate === today) return 'Today';
+      if (isoDate === tomorrow) return 'Tomorrow';
+      const parsed = new Date(isoDate + 'T00:00:00');
+      if (isNaN(parsed.getTime())) return isoDate;
+      return parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    const taskFolderMeta = {
+      Call: {
+        label: 'Call',
+        bg: 'bg-emerald-500/15',
+        text: 'text-[#2AD87F]',
+        border: 'border-emerald-500/25',
+        icon: `<svg class="w-3.5 h-3.5 text-[#2AD87F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`
+      },
+      Work: {
+        label: 'Work',
+        bg: 'bg-sky-500/15',
+        text: 'text-sky-400',
+        border: 'border-sky-500/25',
+        icon: `<svg class="w-3.5 h-3.5 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`
+      },
+      Study: {
+        label: 'Study',
+        bg: 'bg-purple-500/15',
+        text: 'text-purple-400',
+        border: 'border-purple-500/25',
+        icon: `<svg class="w-3.5 h-3.5 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`
+      },
+      Personal: {
+        label: 'Personal',
+        bg: 'bg-amber-500/15',
+        text: 'text-amber-400',
+        border: 'border-amber-500/25',
+        icon: `<svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`
+      },
+      Errands: {
+        label: 'Errands',
+        bg: 'bg-orange-500/15',
+        text: 'text-orange-400',
+        border: 'border-orange-500/25',
+        icon: `<svg class="w-3.5 h-3.5 text-orange-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>`
+      }
+    };
+
+    function detectTaskFolder(t) {
+      if (t.folder && taskFolderMeta[t.folder]) return t.folder;
+      const lower = (t.title || '').toLowerCase();
+      if (lower.includes('call') || lower.includes('phone') || lower.includes('ring')) return 'Call';
+      if (lower.includes('read') || lower.includes('study') || lower.includes('learn')) return 'Study';
+      if (lower.includes('project') || lower.includes('meeting') || lower.includes('work') || lower.includes('draft')) return 'Work';
+      return 'Personal';
+    }
+
+    function isTaskToday(t) {
+      const today = getTodayISO();
+      if (t.dueDate) return t.dueDate === today;
+      return t.group === 'Today';
+    }
+
+    function isTaskUpcoming(t) {
+      const today = getTodayISO();
+      if (t.dueDate) return t.dueDate > today;
+      return t.group === 'Upcoming';
+    }
+
     // Reusable User Avatar (Supports Uploaded Photo, Initials, or Illustrated Portrait)
     function renderAvatar(sizeClass = 'w-11 h-11') {
       const p = state.profile || {};
@@ -1292,6 +1390,7 @@
         home: renderHomeScreen,
         finance: renderFinanceScreen,
         tasks: renderTasksScreen,
+        taskDetail: renderTaskDetailScreen,
         habits: renderHabitsScreen,
         notes: renderNotesScreen,
         insights: renderInsightsScreen,
@@ -1306,12 +1405,17 @@
       updateBottomNav();
     }
 
+    function openTaskDetail(taskId) {
+      state.selectedTaskId = taskId;
+      navigate('taskDetail');
+    }
+
     /* SCREEN 2: HOME DASHBOARD */
     function renderHomeScreen() {
       const completedTasks = state.tasks.filter(t => t.done).length;
       const totalTasks = state.tasks.length;
       const completedHabits = state.habits.filter(h => h.done).length;
-      const todayTasks = state.tasks.filter(t => t.group === 'Today');
+      const todayTasks = state.tasks.filter(t => isTaskToday(t));
       const todayDone = todayTasks.filter(t => t.done).length;
       const dailyPct = todayTasks.length > 0 ? Math.round((todayDone / todayTasks.length) * 100) : 0;
 
@@ -1410,21 +1514,53 @@
                 <button onclick="navigate('tasks')" class="text-[11px] font-semibold text-[#2AD87F]">Open ›</button>
               </div>
             ` : `
-              ${todayTasks.slice(0, 3).map(t => `
-                <div onclick="toggleTask(${t.id})" class="cursor-pointer rounded-2xl bg-[#0B1C13]/85 hover:bg-[#0F2418] border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-2.5 transition">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    ${t.done ? `
-                      <span class="w-5 h-5 rounded-full bg-[#2AD87F] text-[#05120B] flex items-center justify-center shrink-0">
-                        <svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+              ${todayTasks.slice(0, 3).map(t => {
+                const folderKey = detectTaskFolder(t);
+                const fMeta = taskFolderMeta[folderKey] || taskFolderMeta.Personal;
+                const steps = Array.isArray(t.steps) ? t.steps : [];
+                const doneSteps = steps.filter(s => s.done).length;
+                const cleanTel = (t.phone || '').replace(/[^+\d]/g, '');
+                return `
+                <div class="rounded-2xl bg-[#0B1C13]/85 hover:bg-[#0F2418] border border-white/10 px-3.5 py-2.5 flex items-center justify-between gap-2 transition">
+                  <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                    <button type="button" onclick="event.stopPropagation(); toggleTask(${t.id})" class="shrink-0">
+                      ${t.done ? `
+                        <span class="w-5 h-5 rounded-full bg-[#2AD87F] text-[#05120B] flex items-center justify-center">
+                          <svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+                        </span>
+                      ` : `
+                        <span class="w-5 h-5 rounded-full border-2 border-zinc-500 block"></span>
+                      `}
+                    </button>
+                    <div onclick="openTaskDetail(${t.id})" class="cursor-pointer flex items-center gap-2.5 min-w-0 flex-1">
+                      <span class="w-6 h-6 rounded-lg ${fMeta.bg} border ${fMeta.border} flex items-center justify-center shrink-0" title="${fMeta.label}">
+                        ${fMeta.icon}
                       </span>
-                    ` : `
-                      <span class="w-5 h-5 rounded-full border-2 border-zinc-500 shrink-0"></span>
-                    `}
-                    <span class="text-xs font-medium truncate ${t.done ? 'line-through text-[#849A8E]' : 'text-white'}">${t.title}${t.repeat && t.repeat !== 'none' ? ' <span class="text-[#2AD87F]" title="Repeating ' + t.repeat + '">↻</span>' : ''}</span>
+                      <div class="min-w-0 flex-1">
+                        <div class="text-xs font-medium truncate ${t.done ? 'line-through text-[#849A8E]' : 'text-white'}">${t.title}${t.repeat && t.repeat !== 'none' ? ' <span class="text-[#2AD87F]" title="Repeating ' + t.repeat + '">↻</span>' : ''}</div>
+                        ${steps.length > 0 || t.phone ? `
+                          <div class="flex items-center gap-2 mt-0.5 text-[10px] text-[#849A8E]">
+                            ${steps.length > 0 ? `<span class="text-[#2AD87F] font-semibold">${doneSteps}/${steps.length} steps</span>` : ''}
+                            ${t.phone ? `<span class="truncate">${t.phone}</span>` : ''}
+                          </div>
+                        ` : ''}
+                      </div>
+                    </div>
                   </div>
-                  <span class="text-[11px] font-medium text-[#849A8E] shrink-0">${t.time}</span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    ${cleanTel ? `
+                      <a href="tel:${cleanTel}" onclick="event.stopPropagation()" aria-label="Call ${t.phone}" class="px-2 py-1 rounded-lg bg-[#2AD87F]/20 border border-[#2AD87F]/40 text-[#2AD87F] text-[10px] font-bold flex items-center gap-1">
+                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        Call
+                      </a>
+                    ` : ''}
+                    <button type="button" onclick="openTaskDetail(${t.id})" class="text-[11px] font-medium text-[#849A8E] hover:text-white flex items-center gap-1">
+                      <span>${t.time}</span>
+                      <span class="text-[#2AD87F]">›</span>
+                    </button>
+                  </div>
                 </div>
-              `).join('')}
+              `;}).join('')}
               ${todayTasks.length > 3 ? `
                 <button onclick="navigate('tasks')" class="w-full pt-1 text-center text-[11px] font-semibold text-[#2AD87F]">
                   View all ${todayTasks.length} tasks for today →
@@ -1761,13 +1897,14 @@
 
     /* SCREEN 4: TASKS */
     function renderTasksScreen() {
-      const todayCount = state.tasks.filter(t => t.group === 'Today').length;
-      const doneCount = state.tasks.filter(t => t.done).length;
+      const todayCount = state.tasks.filter(t => isTaskToday(t)).length;
+      const upcomingCount = state.tasks.filter(t => isTaskUpcoming(t)).length;
+      const doneCount = state.tasks.filter(t => isTaskToday(t) && t.done).length;
       const filtered = state.tasks.filter(t => {
-        if (state.taskTab === 'Today') return t.group === 'Today';
-        if (state.taskTab === 'Upcoming') return t.group === 'Upcoming';
+        if (state.taskTab === 'Today') return isTaskToday(t);
+        if (state.taskTab === 'Upcoming') return isTaskUpcoming(t);
         return true;
-      });
+      }).sort((a, b) => (a.dueDate || '9999').localeCompare(b.dueDate || '9999'));
 
       return `
         <!-- Header -->
@@ -1788,49 +1925,77 @@
             <span>Today</span>
             <span class="px-1.5 py-0.2 rounded-full text-[10px] ${state.taskTab === 'Today' ? 'bg-[#071A10] text-[#2AD87F]' : 'bg-white/10 text-white'}">${todayCount}</span>
           </button>
-          <button onclick="setTaskTab('Upcoming')" class="py-1.5 rounded-full text-xs font-medium transition ${state.taskTab === 'Upcoming' ? 'bg-[#2AD87F] text-[#05120B] font-semibold' : 'bg-[#132019] text-[#849A8E]'}">
-            Upcoming
+          <button onclick="setTaskTab('Upcoming')" class="py-1.5 px-2 rounded-full text-xs font-medium flex items-center justify-center gap-1.5 transition ${state.taskTab === 'Upcoming' ? 'bg-[#2AD87F] text-[#05120B] font-semibold' : 'bg-[#132019] text-[#849A8E]'}">
+            <span>Upcoming</span>
+            ${upcomingCount > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] ${state.taskTab === 'Upcoming' ? 'bg-[#071A10] text-[#2AD87F]' : 'bg-white/10 text-white'}">${upcomingCount}</span>` : ''}
           </button>
           <button onclick="setTaskTab('All')" class="py-1.5 rounded-full text-xs font-medium transition ${state.taskTab === 'All' ? 'bg-[#2AD87F] text-[#05120B] font-semibold' : 'bg-[#132019] text-[#849A8E]'}">
-            All
+            All (${state.tasks.length})
           </button>
         </div>
 
-        <!-- Task Items List -->
+        <!-- Task Items List (Clean Summary Cards; Tap Any Task to Open Steps & Progress) -->
         ${filtered.length === 0 ? `
           <div class="rounded-2xl bg-[#132019] border border-white/5 p-8 text-center">
-            <p class="text-xs text-[#849A8E]">No tasks in this list yet.</p>
-            <button onclick="openFormModal('task')" class="mt-3 px-4 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-semibold">+ Add First Task</button>
+            <p class="text-xs text-[#849A8E]">No tasks scheduled in ${state.taskTab}.</p>
+            <button onclick="openFormModal('task')" class="mt-3 px-4 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-semibold">+ Schedule Task</button>
           </div>
         ` : `
-          <div class="divide-y divide-white/5 rounded-2xl bg-[#132019]/70 border border-white/5 px-3.5">
-            ${filtered.map(t => `
-              <div class="py-3.5 flex items-center justify-between gap-2">
-                <div onclick="toggleTask(${t.id})" class="cursor-pointer flex items-center gap-3 flex-1 min-w-0">
-                  ${t.done ? `
-                    <span class="w-5 h-5 rounded-full bg-[#2AD87F] text-[#05120B] flex items-center justify-center shrink-0">
-                      <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
-                    </span>
-                  ` : `
-                    <span class="w-5 h-5 rounded-full border-2 border-zinc-500 shrink-0"></span>
-                  `}
-                  <div class="min-w-0">
-                    <div class="text-xs font-medium truncate ${t.done ? 'line-through text-[#849A8E]' : 'text-white'}">${t.title}${t.repeat && t.repeat !== 'none' ? ' <span class="text-[#2AD87F]" title="Repeating ' + t.repeat + '">↻</span>' : ''}</div>
-                    <div class="text-[10px] text-[#849A8E] mt-0.5">${t.time}</div>
+          <div class="space-y-2.5">
+            ${filtered.map(t => {
+              const folderKey = detectTaskFolder(t);
+              const fMeta = taskFolderMeta[folderKey] || taskFolderMeta.Personal;
+              const dateLabel = formatTaskDateLabel(t.dueDate);
+              const steps = Array.isArray(t.steps) ? t.steps : [];
+              const doneSteps = steps.filter(s => s.done).length;
+              const stepPct = steps.length > 0 ? Math.round((doneSteps / steps.length) * 100) : (t.done ? 100 : 0);
+              return `
+              <div onclick="openTaskDetail(${t.id})" class="cursor-pointer rounded-2xl bg-[#132019] hover:bg-[#17271E] border border-white/5 p-3.5 flex items-center justify-between gap-2.5 active:scale-[0.99] transition">
+                <div class="flex items-center gap-2.5 flex-1 min-w-0">
+                  <!-- Completion Check Circle -->
+                  <button type="button" onclick="event.stopPropagation(); toggleTask(${t.id})" class="shrink-0">
+                    ${t.done ? `
+                      <span class="w-5 h-5 rounded-full bg-[#2AD87F] text-[#05120B] flex items-center justify-center">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+                      </span>
+                    ` : `
+                      <span class="w-5 h-5 rounded-full border-2 border-zinc-500 block"></span>
+                    `}
+                  </button>
+
+                  <!-- Smart Folder / Call Icon Badge -->
+                  <div class="w-9 h-9 rounded-xl ${fMeta.bg} border ${fMeta.border} flex flex-col items-center justify-center shrink-0">
+                    ${fMeta.icon}
+                    <span class="text-[8px] font-bold uppercase tracking-wide ${fMeta.text} mt-0.5">${fMeta.label}</span>
+                  </div>
+
+                  <!-- Task Title, Date Pill & Compact Step Progress -->
+                  <div class="min-w-0 flex-1">
+                    <div class="text-xs font-semibold truncate ${t.done ? 'line-through text-[#849A8E]' : 'text-white'}">
+                      ${t.title}${t.repeat && t.repeat !== 'none' ? ' <span class="text-[#2AD87F]" title="Repeating ' + t.repeat + '">↻</span>' : ''}
+                    </div>
+                    <div class="flex items-center flex-wrap gap-1.5 mt-1">
+                      <span class="px-1.5 py-0.5 rounded-md text-[9px] font-semibold ${dateLabel === 'Today' ? 'bg-emerald-500/15 text-[#2AD87F]' : 'bg-sky-500/15 text-sky-400'}">${dateLabel}</span>
+                      <span class="text-[10px] text-[#849A8E]">${t.time}</span>
+                      ${steps.length > 0 ? `<span class="px-1.5 py-0.5 rounded-md bg-white/5 text-[9px] font-semibold text-emerald-300">${doneSteps}/${steps.length} steps (${stepPct}%)</span>` : ''}
+                      ${t.phone ? `<span class="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-[9px] font-semibold text-[#2AD87F]">Call</span>` : ''}
+                    </div>
                   </div>
                 </div>
-                <div class="flex items-center gap-2 shrink-0">
+
+                <!-- Priority, Chevron & Delete -->
+                <div class="flex items-center gap-1.5 shrink-0">
                   ${t.badge === 'star' ? `
-                    <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                   ` : ''}
                   ${t.badge === 'urgent' ? `
-                    <span class="text-rose-500 font-extrabold text-base leading-none px-1">!</span>
+                    <span class="text-rose-500 font-extrabold text-sm leading-none px-0.5">!</span>
                   ` : ''}
-                  <button onclick="openEditItemModal('task', ${JSON.stringify(t).replace(/"/g, '&quot;')})" aria-label="Edit task" class="text-[11px] text-[#849A8E] hover:text-white px-1">Edit</button>
-                  <button onclick="deleteItem('task', ${t.id})" aria-label="Delete task" class="p-1 text-zinc-500 hover:text-rose-400">✕</button>
+                  <span class="text-xs font-semibold text-[#2AD87F] px-1">›</span>
+                  <button onclick="event.stopPropagation(); deleteItem('task', ${t.id})" aria-label="Delete task" class="p-1 text-zinc-500 hover:text-rose-400">✕</button>
                 </div>
               </div>
-            `).join('')}
+            `;}).join('')}
           </div>
         `}
 
@@ -1846,6 +2011,132 @@
             </div>
           </div>
           <svg class="w-4 h-4 text-white/80" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 4l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      `;
+    }
+
+    /* SCREEN 4B: DEDICATED TASK DETAIL VIEW (STEPS, PROGRESS & CALLING) */
+    function renderTaskDetailScreen() {
+      const t = state.tasks.find(item => item.id === state.selectedTaskId);
+      if (!t) {
+        return `
+          <div class="rounded-2xl bg-[#132019] border border-white/5 p-8 text-center space-y-3">
+            <p class="text-xs text-[#849A8E]">Task not found or was deleted.</p>
+            <button onclick="navigate('tasks')" class="px-4 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-semibold">Back to Tasks</button>
+          </div>
+        `;
+      }
+
+      const folderKey = detectTaskFolder(t);
+      const fMeta = taskFolderMeta[folderKey] || taskFolderMeta.Personal;
+      const dateLabel = formatTaskDateLabel(t.dueDate);
+      const steps = Array.isArray(t.steps) ? t.steps : [];
+      const doneSteps = steps.filter(s => s.done).length;
+      const progressPct = steps.length > 0
+        ? Math.round((doneSteps / steps.length) * 100)
+        : (t.done ? 100 : 0);
+      const cleanTel = (t.phone || '').replace(/[^+\d]/g, '');
+
+      return `
+        <!-- Top Header -->
+        <header class="flex items-center justify-between pt-1">
+          <button onclick="navigate('tasks')" class="w-8 h-8 rounded-full flex items-center justify-center text-white/90 hover:bg-white/10">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <h1 class="text-base font-bold text-white">Task Details</h1>
+          <button onclick="openEditItemModal('task', ${JSON.stringify(t).replace(/"/g, '&quot;')})" class="px-3 py-1 rounded-full bg-emerald-500/15 text-xs font-semibold text-[#2AD87F]">Edit</button>
+        </header>
+
+        <!-- Task Header & Progress Card -->
+        <div class="rounded-3xl bg-gradient-to-b from-[#13281D] to-[#0C1912] border border-[#2AD87F]/25 p-4 space-y-3.5">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-start gap-3 min-w-0 flex-1">
+              <div class="w-11 h-11 rounded-2xl ${fMeta.bg} border ${fMeta.border} flex flex-col items-center justify-center shrink-0">
+                ${fMeta.icon}
+                <span class="text-[8px] font-bold uppercase tracking-wide ${fMeta.text} mt-0.5">${fMeta.label}</span>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h2 class="text-base font-bold text-white leading-snug ${t.done ? 'line-through text-[#849A8E]' : ''}">${t.title}</h2>
+                <div class="flex items-center flex-wrap gap-1.5 mt-1.5">
+                  <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${dateLabel === 'Today' ? 'bg-emerald-500/15 text-[#2AD87F]' : 'bg-sky-500/15 text-sky-400'}">${dateLabel}</span>
+                  <span class="text-[11px] text-[#849A8E]">${t.time}</span>
+                  ${t.repeat && t.repeat !== 'none' ? `<span class="px-2 py-0.5 rounded-md bg-white/5 text-[10px] text-[#2AD87F]">↻ ${t.repeat}</span>` : ''}
+                </div>
+              </div>
+            </div>
+
+            <button type="button" onclick="toggleTask(${t.id})" class="px-3 py-1.5 rounded-xl text-[11px] font-bold shrink-0 transition ${t.done ? 'bg-[#2AD87F] text-[#05120B]' : 'bg-white/10 text-white hover:bg-white/15'}">
+              ${t.done ? 'Completed ✓' : 'Mark Done'}
+            </button>
+          </div>
+
+          ${t.note ? `
+            <p class="text-xs text-[#849A8E] bg-white/5 rounded-xl px-3 py-2 leading-relaxed">${t.note}</p>
+          ` : ''}
+
+          <!-- Dedicated Task Progress Bar -->
+          <div class="pt-1">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-semibold text-white/90">Task Progress</span>
+              <span class="font-bold text-[#2AD87F]">${steps.length > 0 ? `${doneSteps}/${steps.length} Steps (${progressPct}%)` : `${progressPct}%`}</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+              <div class="progress-shimmer h-full rounded-full bg-gradient-to-r from-[#2AD87F] to-[#4ADE80] transition-all duration-500" style="width:${progressPct}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calling Number Card (Shown if attached) -->
+        ${t.phone ? `
+          <div class="rounded-2xl bg-[#132019] border border-emerald-500/25 p-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-9 h-9 rounded-xl bg-emerald-500/15 text-[#2AD87F] flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </span>
+              <div class="min-w-0">
+                <div class="text-[10px] uppercase tracking-wider text-[#849A8E]">Contact Number</div>
+                <div class="text-sm font-bold text-white truncate">${t.phone}</div>
+              </div>
+            </div>
+            <a href="tel:${cleanTel}" class="px-4 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold shadow-glow shrink-0 active:scale-95 transition">
+              Call Now
+            </a>
+          </div>
+        ` : ''}
+
+        <!-- Step-by-Step Checklist Section -->
+        <div class="rounded-3xl bg-[#132019] border border-white/5 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white">Action Steps (${doneSteps}/${steps.length})</h3>
+            ${steps.length > 0 ? `<span class="text-[11px] text-[#849A8E]">Tap to complete</span>` : ''}
+          </div>
+
+          ${steps.length === 0 ? `
+            <p class="text-xs text-[#849A8E] py-2">No steps added yet. Break this task into smaller steps below.</p>
+          ` : `
+            <div class="space-y-2">
+              ${steps.map((s, idx) => `
+                <div class="rounded-2xl bg-[#0C1812] border border-white/5 px-3 py-2.5 flex items-center justify-between gap-2.5">
+                  <button type="button" onclick="toggleTaskStep(${t.id}, ${s.id})" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
+                    <span class="w-5 h-5 rounded-lg flex items-center justify-center shrink-0 ${s.done ? 'bg-[#2AD87F] text-[#05120B]' : 'border-2 border-zinc-600'}">
+                      ${s.done ? '<svg class="w-3 h-3" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>' : ''}
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <div class="text-xs font-medium ${s.done ? 'line-through text-[#849A8E]' : 'text-white'}">${s.text}</div>
+                      <div class="text-[10px] text-[#849A8E]">Step ${idx + 1}</div>
+                    </div>
+                  </button>
+                  <button type="button" onclick="deleteTaskStep(${t.id}, ${s.id})" aria-label="Remove step" class="p-1 text-zinc-500 hover:text-rose-400">✕</button>
+                </div>
+              `).join('')}
+            </div>
+          `}
+
+          <!-- Add New Step Input -->
+          <form onsubmit="addTaskStepInline(event, ${t.id})" class="flex items-center gap-2 pt-1">
+            <input id="inline-step-${t.id}" type="text" placeholder="Add a new step..." class="flex-1 rounded-xl bg-[#0C1812] border border-white/10 px-3 py-2.5 text-xs text-white focus:border-[#2AD87F]" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold shrink-0">+ Add</button>
+          </form>
         </div>
       `;
     }
@@ -2602,19 +2893,92 @@
       const cur = state.profile.currency || '₹';
 
       if (type === 'task') {
+        const currentFolder = detectTaskFolder(item);
+        const currentDate = item.dueDate || getTodayISO();
+        const existingSteps = Array.isArray(item.steps) ? item.steps : [];
         box.innerHTML = `
-          <h3 class="text-sm font-bold text-white mb-3">Edit Task</h3>
+          <h3 class="text-sm font-bold text-white mb-3">Edit Task &amp; Steps</h3>
           <form onsubmit="saveEditedItem(event, 'task', ${item.id})" class="space-y-3">
-            <input id="edit-title" type="text" required value="${item.title}" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
-            <div class="grid grid-cols-2 gap-2">
-              <input id="edit-time" type="text" value="${item.time}" class="rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
-              <select id="edit-repeat" class="rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white">
-                <option value="none" ${!item.repeat || item.repeat === 'none' ? 'selected' : ''}>No repeat</option>
-                <option value="daily" ${item.repeat === 'daily' ? 'selected' : ''}>Daily ↻</option>
-                <option value="weekly" ${item.repeat === 'weekly' ? 'selected' : ''}>Weekly ↻</option>
-                <option value="monthly" ${item.repeat === 'monthly' ? 'selected' : ''}>Monthly ↻</option>
-              </select>
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Task Title</label>
+              <input id="edit-title" type="text" required value="${item.title}" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
             </div>
+
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Folder / Type</label>
+              <div class="grid grid-cols-5 gap-1.5" id="edit-folder-group">
+                ${Object.keys(taskFolderMeta).map(fKey => {
+                  const fm = taskFolderMeta[fKey];
+                  const active = currentFolder === fKey;
+                  return `
+                    <button type="button" onclick="selectTaskFolderPill('edit', '${fKey}')" data-folder="${fKey}" class="folder-pill-edit py-2 px-1 rounded-xl border text-center flex flex-col items-center gap-1 transition ${active ? 'bg-[#2AD87F]/20 border-[#2AD87F] text-white' : 'bg-white/5 border-white/10 text-[#849A8E]'}">
+                      ${fm.icon}
+                      <span class="text-[9px] font-semibold">${fm.label}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <input id="edit-folder" type="hidden" value="${currentFolder}" />
+            </div>
+
+            <!-- Calling Number Inside Task -->
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Calling Number (adds direct Call button)</label>
+              <input id="edit-phone" type="tel" value="${item.phone || ''}" placeholder="e.g., +91 98765 43210" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:border-[#2AD87F]" />
+            </div>
+
+            <!-- Multi-Step Checklist Inside Task -->
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Steps Inside Task</label>
+              <div id="edit-steps-list" class="space-y-1.5 mb-2">
+                ${existingSteps.map((s, idx) => `
+                  <div class="flex items-center gap-1.5">
+                    <input type="text" data-step-done="${s.done ? '1' : '0'}" value="${s.text.replace(/"/g, '&quot;')}" class="edit-step-input flex-1 rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-xs text-white" />
+                    <button type="button" onclick="this.parentElement.remove()" class="px-2 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 text-xs">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+              <button type="button" onclick="appendModalStepRow('edit-steps-list', 'edit-step-input')" class="w-full py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-dashed border-white/15 text-[11px] font-semibold text-[#2AD87F]">
+                + Add Another Step
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] text-[#849A8E] block mb-1">Due Date</label>
+                <input id="edit-date" type="date" value="${currentDate}" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white" />
+              </div>
+              <div>
+                <label class="text-[10px] text-[#849A8E] block mb-1">Time</label>
+                <input id="edit-time" type="text" value="${item.time}" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] text-[#849A8E] block mb-1">Priority</label>
+                <select id="edit-badge" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white">
+                  <option value="none" ${!item.badge || item.badge === 'none' ? 'selected' : ''}>Normal</option>
+                  <option value="star" ${item.badge === 'star' ? 'selected' : ''}>Important ★</option>
+                  <option value="urgent" ${item.badge === 'urgent' ? 'selected' : ''}>Urgent !</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] text-[#849A8E] block mb-1">Repeat</label>
+                <select id="edit-repeat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white">
+                  <option value="none" ${!item.repeat || item.repeat === 'none' ? 'selected' : ''}>No repeat</option>
+                  <option value="daily" ${item.repeat === 'daily' ? 'selected' : ''}>Daily ↻</option>
+                  <option value="weekly" ${item.repeat === 'weekly' ? 'selected' : ''}>Weekly ↻</option>
+                  <option value="monthly" ${item.repeat === 'monthly' ? 'selected' : ''}>Monthly ↻</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Extra Note (optional)</label>
+              <input id="edit-note" type="text" value="${item.note || ''}" placeholder="Additional details..." class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
+            </div>
+
             <div class="flex gap-2 pt-1">
               <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
               <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Update</button>
@@ -2676,9 +3040,26 @@
       if (type === 'task') {
         const t = state.tasks.find(x => x.id === id);
         if (t) {
+          const dueDate = document.getElementById('edit-date').value || getTodayISO();
+          const stepInputs = Array.from(document.querySelectorAll('.edit-step-input'));
+          const parsedSteps = stepInputs
+            .map((inp, idx) => ({
+              id: Date.now() + idx,
+              text: inp.value.trim(),
+              done: inp.dataset.stepDone === '1'
+            }))
+            .filter(s => s.text.length > 0);
+
           t.title = document.getElementById('edit-title').value.trim();
+          t.folder = document.getElementById('edit-folder').value || 'Personal';
+          t.phone = (document.getElementById('edit-phone').value || '').trim();
+          t.steps = parsedSteps;
+          t.dueDate = dueDate;
+          t.group = dueDate > getTodayISO() ? 'Upcoming' : 'Today';
           t.time = document.getElementById('edit-time').value.trim();
+          t.badge = document.getElementById('edit-badge').value;
           t.repeat = document.getElementById('edit-repeat').value;
+          t.note = document.getElementById('edit-note').value.trim();
         }
       } else if (type === 'expense') {
         const tx = state.transactions.find(x => x.id === id);
@@ -2716,7 +3097,70 @@
       if (!state.pinCode) return;
       pinEntryBuffer = '';
       updatePinDots();
+      toggleForgotPinPanel(false);
       document.getElementById('pin-lock-overlay').classList.remove('hidden');
+    }
+
+    function toggleForgotPinPanel(show) {
+      const keypad = document.getElementById('pin-keypad-box');
+      const dots = document.getElementById('pin-dots');
+      const trigger = document.getElementById('forgot-pin-btn');
+      const panel = document.getElementById('forgot-pin-panel');
+      const body = document.getElementById('forgot-pin-body');
+      if (!panel || !body) return;
+
+      if (!show) {
+        panel.classList.add('hidden');
+        keypad.classList.remove('hidden');
+        dots.classList.remove('hidden');
+        trigger.classList.remove('hidden');
+        return;
+      }
+
+      keypad.classList.add('hidden');
+      dots.classList.add('hidden');
+      trigger.classList.add('hidden');
+      panel.classList.remove('hidden');
+
+      if (state.pinRecoveryQ && state.pinRecoveryA) {
+        body.innerHTML = `
+          <p class="text-[11px] text-[#849A8E]">Answer your recovery question to unlock &amp; reset your PIN:</p>
+          <div class="text-xs font-semibold text-emerald-200 bg-white/5 rounded-xl px-3 py-2">${state.pinRecoveryQ}</div>
+          <form onsubmit="verifyPinRecovery(event)" class="space-y-2.5">
+            <input id="recovery-answer-inp" type="text" required placeholder="Type your answer..." class="w-full rounded-xl bg-[#0C1812] border border-white/10 px-3 py-2 text-xs text-white focus:border-[#2AD87F]" />
+            <button type="submit" class="w-full py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Unlock &amp; Reset PIN</button>
+          </form>
+        `;
+      } else {
+        body.innerHTML = `
+          <p class="text-[11px] text-[#849A8E] leading-relaxed">No recovery question was saved for this PIN. You can remove the PIN lock by clearing local PIN protection below:</p>
+          <button type="button" onclick="emergencyResetPin()" class="w-full py-2 rounded-xl bg-rose-500 text-white text-xs font-bold">Remove PIN Lock</button>
+        `;
+      }
+    }
+
+    function verifyPinRecovery(e) {
+      e.preventDefault();
+      const ans = (document.getElementById('recovery-answer-inp').value || '').trim().toLowerCase();
+      if (ans && ans === (state.pinRecoveryA || '').trim().toLowerCase()) {
+        state.pinCode = '';
+        saveState();
+        document.getElementById('pin-lock-overlay').classList.add('hidden');
+        toggleForgotPinPanel(false);
+        openPinSettingsModal();
+        showToast('PIN cleared — set a new PIN');
+      } else {
+        showToast('Incorrect recovery answer');
+      }
+    }
+
+    function emergencyResetPin() {
+      state.pinCode = '';
+      saveState();
+      document.getElementById('pin-lock-overlay').classList.add('hidden');
+      toggleForgotPinPanel(false);
+      renderScreen();
+      showToast('PIN lock removed');
     }
 
     function updatePinDots() {
@@ -2770,8 +3214,19 @@
         <h3 class="text-sm font-bold text-white mb-1">4-Digit PIN Lock</h3>
         <p class="text-[11px] text-[#849A8E] mb-3">Locks AURA when opened or after being away for 30 seconds.</p>
         <form onsubmit="savePinCode(event)" class="space-y-3">
-          <input id="pin-new-code" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Enter 4-digit PIN" value="${state.pinCode || ''}" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-center text-base tracking-[0.5em] text-white" />
-          <div class="flex gap-2">
+          <div>
+            <label class="text-[10px] text-[#849A8E] block mb-1">4-Digit PIN</label>
+            <input id="pin-new-code" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="••••" value="${state.pinCode || ''}" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-center text-base tracking-[0.5em] text-white" />
+          </div>
+          <div>
+            <label class="text-[10px] text-[#849A8E] block mb-1">Recovery Question (if you forget PIN)</label>
+            <input id="pin-rec-q" type="text" required placeholder="e.g., What is my favorite city?" value="${state.pinRecoveryQ || 'What is my favorite city?'}" class="w-full rounded-xl bg-[#0C1812] border border-white/10 px-3 py-2 text-xs text-white focus:border-[#2AD87F]" />
+          </div>
+          <div>
+            <label class="text-[10px] text-[#849A8E] block mb-1">Secret Answer</label>
+            <input id="pin-rec-a" type="text" required placeholder="Enter secret answer..." value="${state.pinRecoveryA || ''}" class="w-full rounded-xl bg-[#0C1812] border border-white/10 px-3 py-2 text-xs text-white focus:border-[#2AD87F]" />
+          </div>
+          <div class="flex gap-2 pt-1">
             ${state.pinCode ? `<button type="button" onclick="disablePinCode()" class="px-3 py-2 rounded-xl bg-rose-500/15 text-xs font-semibold text-rose-400">Turn Off</button>` : ''}
             <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
             <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Save PIN</button>
@@ -2783,19 +3238,29 @@
     function savePinCode(e) {
       e.preventDefault();
       const val = (document.getElementById('pin-new-code').value || '').trim();
+      const recQ = (document.getElementById('pin-rec-q').value || '').trim();
+      const recA = (document.getElementById('pin-rec-a').value || '').trim();
       if (!/^\d{4}$/.test(val)) {
         showToast('Please enter exactly 4 digits');
         return;
       }
+      if (!recQ || !recA) {
+        showToast('Please set a recovery question & answer');
+        return;
+      }
       state.pinCode = val;
+      state.pinRecoveryQ = recQ;
+      state.pinRecoveryA = recA;
       saveState();
       closeAllModals();
       renderScreen();
-      showToast('4-digit PIN lock enabled');
+      showToast('4-digit PIN & recovery saved');
     }
 
     function disablePinCode() {
       state.pinCode = '';
+      state.pinRecoveryQ = '';
+      state.pinRecoveryA = '';
       saveState();
       closeAllModals();
       renderScreen();
@@ -2855,6 +3320,56 @@
       saveState();
       renderScreen();
       showToast(task.done ? 'Task completed!' : 'Task reopened');
+    }
+
+    function toggleTaskStep(taskId, stepId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task || !Array.isArray(task.steps)) return;
+      const step = task.steps.find(s => s.id === stepId);
+      if (!step) return;
+      step.done = !step.done;
+      if (task.steps.length > 0 && task.steps.every(s => s.done)) {
+        task.done = true;
+      }
+      saveState();
+      renderScreen();
+    }
+
+    function addTaskStepInline(e, taskId) {
+      e.preventDefault();
+      const input = document.getElementById(`inline-step-${taskId}`);
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task) return;
+      task.steps = Array.isArray(task.steps) ? task.steps : [];
+      task.steps.push({ id: Date.now(), text, done: false });
+      task.done = false;
+      saveState();
+      renderScreen();
+      showToast('Step added');
+    }
+
+    function deleteTaskStep(taskId, stepId) {
+      const task = state.tasks.find(t => t.id === taskId);
+      if (!task || !Array.isArray(task.steps)) return;
+      task.steps = task.steps.filter(s => s.id !== stepId);
+      saveState();
+      renderScreen();
+    }
+
+    function appendModalStepRow(containerId, inputClass) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-1.5';
+      row.innerHTML = `
+        <input type="text" data-step-done="0" placeholder="Enter step details..." class="${inputClass} flex-1 rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-xs text-white focus:border-[#2AD87F]" />
+        <button type="button" onclick="this.parentElement.remove()" class="px-2 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 text-xs">✕</button>
+      `;
+      container.appendChild(row);
+      row.querySelector('input').focus();
     }
 
     function toggleHabit(id) {
@@ -3156,23 +3671,93 @@
           </form>
         `;
       } else if (type === 'task') {
+        const todayISO = getTodayISO();
+        const tomorrowISO = getOffsetDateISO(1);
         box.innerHTML = `
-          <h3 class="text-sm font-bold text-white mb-3">Add Task</h3>
+          <h3 class="text-sm font-bold text-white mb-3">Schedule Task &amp; Steps</h3>
           <form onsubmit="submitTask(event)" class="space-y-3">
-            <input id="task-title" type="text" required placeholder="Task description" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
-            <input id="task-time" type="text" value="06:00 PM" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
-            <div class="grid grid-cols-2 gap-2">
-              <select id="task-group" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
-                <option value="Today">Today</option>
-                <option value="Upcoming">Upcoming</option>
-              </select>
-              <select id="task-repeat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
-                <option value="none">No repeat</option>
-                <option value="daily">Daily ↻</option>
-                <option value="weekly">Weekly ↻</option>
-                <option value="monthly">Monthly ↻</option>
-              </select>
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Task Title</label>
+              <input id="task-title" type="text" required placeholder="e.g., Call client or Submit report" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
             </div>
+
+            <!-- Folder / Category Icon Selector -->
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Assign Folder Badge</label>
+              <div class="grid grid-cols-5 gap-1.5">
+                ${Object.keys(taskFolderMeta).map((fKey, idx) => {
+                  const fm = taskFolderMeta[fKey];
+                  const active = idx === 0;
+                  return `
+                    <button type="button" onclick="selectTaskFolderPill('add', '${fKey}')" data-folder="${fKey}" class="folder-pill-add py-2 px-1 rounded-xl border text-center flex flex-col items-center gap-1 transition ${active ? 'bg-[#2AD87F]/20 border-[#2AD87F] text-white' : 'bg-white/5 border-white/10 text-[#849A8E]'}">
+                      ${fm.icon}
+                      <span class="text-[9px] font-semibold">${fm.label}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              <input id="task-folder" type="hidden" value="Call" />
+            </div>
+
+            <!-- Calling Number Inside Task -->
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Calling Number (adds direct Call button)</label>
+              <input id="task-phone" type="tel" placeholder="e.g., +91 98765 43210" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            </div>
+
+            <!-- Multi-Step Checklist Inside Task -->
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Steps Inside Task</label>
+              <div id="add-steps-list" class="space-y-1.5 mb-2">
+                <div class="flex items-center gap-1.5">
+                  <input type="text" placeholder="Step 1 (e.g., Prepare documents)" class="add-step-input flex-1 rounded-lg bg-white/5 border border-white/10 px-2.5 py-1.5 text-xs text-white focus:border-[#2AD87F]" />
+                  <button type="button" onclick="this.parentElement.remove()" class="px-2 py-1.5 rounded-lg bg-rose-500/15 text-rose-400 text-xs">✕</button>
+                </div>
+              </div>
+              <button type="button" onclick="appendModalStepRow('add-steps-list', 'add-step-input')" class="w-full py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-dashed border-white/15 text-[11px] font-semibold text-[#2AD87F]">
+                + Add More Steps
+              </button>
+            </div>
+
+            <!-- Quick Date Chips + Calendar Picker -->
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[10px] text-[#849A8E]">Assign Date</label>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="document.getElementById('task-date').value='${todayISO}'" class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-[10px] font-semibold text-[#2AD87F]">Today</button>
+                  <button type="button" onclick="document.getElementById('task-date').value='${tomorrowISO}'" class="px-2 py-0.5 rounded-md bg-sky-500/15 text-[10px] font-semibold text-sky-400">Tomorrow</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="task-date" type="date" value="${todayISO}" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+                <input id="task-time" type="text" value="10:00 AM" placeholder="Time" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[10px] text-[#849A8E] block mb-1">Priority</label>
+                <select id="task-badge" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
+                  <option value="none">Normal</option>
+                  <option value="star" selected>Important ★</option>
+                  <option value="urgent">Urgent !</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] text-[#849A8E] block mb-1">Repeat</label>
+                <select id="task-repeat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
+                  <option value="none">No repeat</option>
+                  <option value="daily">Daily ↻</option>
+                  <option value="weekly">Weekly ↻</option>
+                  <option value="monthly">Monthly ↻</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <input id="task-note" type="text" placeholder="Optional quick note..." class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            </div>
+
             <div class="flex gap-2 pt-1">
               <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
               <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Add Task</button>
@@ -3237,30 +3822,49 @@
       const amount = Number(document.getElementById('exp-amount').value);
       const category = document.getElementById('exp-cat').value;
       const repeat = document.getElementById('exp-repeat') ? document.getElementById('exp-repeat').value : 'none';
-      if (!title || !amount) return;
+      if (!title || amount <= 0) return;
 
       state.transactions.unshift({ id: Date.now(), title, category, amount, time: 'Just now', repeat });
       state.balance = Math.max(0, state.balance - amount);
-      state.monthlyBars[state.monthlyBars.length - 1] = Math.min(100, Math.max(25, state.monthlyBars[state.monthlyBars.length - 1] + 15));
+      state.monthlyBars[state.monthlyBars.length - 1] = Math.min(100, state.monthlyBars[state.monthlyBars.length - 1] + 8);
       saveState();
       closeAllModals();
       navigate('finance');
-      showToast(`Logged ${state.profile.currency || '₹'}${amount} expense`);
+      showToast(`Added ${state.profile.currency || '₹'}${amount} expense`);
+    }
+
+    function selectTaskFolderPill(mode, folderKey) {
+      const hiddenInput = document.getElementById(mode === 'edit' ? 'edit-folder' : 'task-folder');
+      if (hiddenInput) hiddenInput.value = folderKey;
+      document.querySelectorAll(`.folder-pill-${mode}`).forEach(btn => {
+        const active = btn.dataset.folder === folderKey;
+        btn.className = `folder-pill-${mode} py-2 px-1 rounded-xl border text-center flex flex-col items-center gap-1 transition ${active ? 'bg-[#2AD87F]/20 border-[#2AD87F] text-white' : 'bg-white/5 border-white/10 text-[#849A8E]'}`;
+      });
     }
 
     function submitTask(e) {
       e.preventDefault();
       const title = document.getElementById('task-title').value.trim();
-      const time = document.getElementById('task-time').value.trim() || 'Today';
-      const group = document.getElementById('task-group').value;
+      const folder = document.getElementById('task-folder') ? document.getElementById('task-folder').value : 'Personal';
+      const phone = document.getElementById('task-phone') ? document.getElementById('task-phone').value.trim() : '';
+      const dueDate = document.getElementById('task-date') ? document.getElementById('task-date').value : getTodayISO();
+      const time = document.getElementById('task-time').value.trim() || '10:00 AM';
+      const badge = document.getElementById('task-badge') ? document.getElementById('task-badge').value : 'star';
       const repeat = document.getElementById('task-repeat') ? document.getElementById('task-repeat').value : 'none';
+      const note = document.getElementById('task-note') ? document.getElementById('task-note').value.trim() : '';
+      const steps = Array.from(document.querySelectorAll('.add-step-input'))
+        .map((inp, idx) => ({ id: Date.now() + idx + 1, text: inp.value.trim(), done: false }))
+        .filter(s => s.text.length > 0);
       if (!title) return;
 
-      state.tasks.unshift({ id: Date.now(), title, time, done: false, badge: 'star', group, repeat });
+      const isFuture = dueDate > getTodayISO();
+      const group = isFuture ? 'Upcoming' : 'Today';
+      state.tasks.unshift({ id: Date.now(), title, folder, phone, steps, dueDate, time, done: false, badge, group, repeat, note });
+      state.taskTab = group;
       saveState();
       closeAllModals();
       navigate('tasks');
-      showToast('Task added');
+      showToast(`Scheduled for ${formatTaskDateLabel(dueDate)}`);
     }
 
     function submitGoal(e) {

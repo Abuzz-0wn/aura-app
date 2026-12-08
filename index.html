@@ -113,6 +113,7 @@
     .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
     /* Gap & Spacing */
     .gap-1 { gap: 0.25rem; }
@@ -122,6 +123,7 @@
     .gap-3 { gap: 0.75rem; }
     .gap-4 { gap: 1rem; }
 
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
     .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
     .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
     .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
@@ -144,6 +146,8 @@
     .p-5 { padding: 1.25rem; }
     .p-6 { padding: 1.5rem; }
     .p-8 { padding: 2rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
     .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
     .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
     .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
@@ -163,19 +167,24 @@
     .pt-2 { padding-top: 0.5rem; }
     .pt-3 { padding-top: 0.75rem; }
     .pt-10 { padding-top: 2.5rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
     .pb-3 { padding-bottom: 0.75rem; }
     .pb-5 { padding-bottom: 1.25rem; }
     .pb-6 { padding-bottom: 1.5rem; }
+    .pb-8 { padding-bottom: 2rem; }
     .pb-14 { padding-bottom: 3.5rem; }
     .pb-28 { padding-bottom: 7rem; }
 
     .m-0 { margin: 0; }
     .mx-auto { margin-left: auto; margin-right: auto; }
+    .mx-1\.5 { margin-left: 0.375rem; margin-right: 0.375rem; }
     .mt-0\.5 { margin-top: 0.125rem; }
     .mt-1 { margin-top: 0.25rem; }
     .mt-1\.5 { margin-top: 0.375rem; }
     .mt-2 { margin-top: 0.5rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
     .mt-3 { margin-top: 0.75rem; }
+    .mt-3\.5 { margin-top: 0.875rem; }
     .mt-4 { margin-top: 1rem; }
     .mt-5 { margin-top: 1.25rem; }
     .mt-8 { margin-top: 2rem; }
@@ -198,6 +207,7 @@
     .right-0 { right: 0; }
     .right-4 { right: 1rem; }
     .bottom-24 { bottom: 6rem; }
+    .top-10 { top: 2.5rem; }
     .top-1\/2 { top: 50%; }
     .left-1\/2 { left: 50%; }
     .-translate-x-1\/2 { transform: translateX(-50%); }
@@ -211,8 +221,10 @@
     .pointer-events-none { pointer-events: none; }
 
     .w-full { width: 100%; }
+    .w-1\.5 { width: 0.375rem; }
     .w-2 { width: 0.5rem; }
     .w-2\.5 { width: 0.625rem; }
+    .w-3 { width: 0.75rem; }
     .w-3\.5 { width: 0.875rem; }
     .w-4 { width: 1rem; }
     .w-5 { width: 1.25rem; }
@@ -224,13 +236,17 @@
     .w-11 { width: 2.75rem; }
     .w-12 { width: 3rem; }
     .w-14 { width: 3.5rem; }
+    .w-16 { width: 4rem; }
     .w-20 { width: 5rem; }
     .w-24 { width: 6rem; }
     .w-28 { width: 7rem; }
     .w-32 { width: 8rem; }
     .w-\[86\%\] { width: 86%; }
+    .w-\[90\%\] { width: 90%; }
     .max-w-\[240px\] { max-width: 240px; }
+    .max-w-\[300px\] { max-width: 300px; }
     .max-w-\[360px\] { max-width: 360px; }
+    .max-w-\[380px\] { max-width: 380px; }
     .max-w-\[390px\] { max-width: 390px; }
     .max-w-\[400px\] { max-width: 400px; }
     .min-w-0 { min-width: 0; }
@@ -241,6 +257,7 @@
     .h-1\.5 { height: 0.375rem; }
     .h-2 { height: 0.5rem; }
     .h-2\.5 { height: 0.625rem; }
+    .h-3 { height: 0.75rem; }
     .h-3\.5 { height: 0.875rem; }
     .h-4 { height: 1rem; }
     .h-5 { height: 1.25rem; }
@@ -249,6 +266,7 @@
     .h-8 { height: 2rem; }
     .h-9 { height: 2.25rem; }
     .h-10 { height: 2.5rem; }
+    .h-11 { height: 2.75rem; }
     .h-12 { height: 3rem; }
     .h-14 { height: 3.5rem; }
     .h-20 { height: 5rem; }
@@ -260,6 +278,7 @@
     .min-h-\[68px\] { min-height: 68px; }
 
     .overflow-hidden { overflow: hidden; }
+    .overflow-visible { overflow: visible; }
     .overflow-y-auto { overflow-y: auto; }
     .object-cover { object-fit: cover; }
 
@@ -267,6 +286,7 @@
     .text-left { text-align: left; }
     .text-center { text-align: center; }
     .text-right { text-align: right; }
+    .text-\[8px\] { font-size: 8px; line-height: 1.2; }
     .text-\[9px\] { font-size: 9px; line-height: 1.2; }
     .text-\[10px\] { font-size: 10px; line-height: 1.3; }
     .text-\[11px\] { font-size: 11px; line-height: 1.35; }
@@ -282,17 +302,21 @@
     .font-medium { font-weight: 500; }
     .font-semibold { font-weight: 600; }
     .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
     .italic { font-style: italic; }
     .uppercase { text-transform: uppercase; }
     .tracking-tight { letter-spacing: -0.025em; }
     .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
     .tracking-\[0\.16em\] { letter-spacing: 0.16em; }
     .tracking-\[0\.24em\] { letter-spacing: 0.24em; }
+    .leading-none { line-height: 1; }
     .leading-tight { line-height: 1.25; }
     .leading-snug { line-height: 1.375; }
     .leading-relaxed { line-height: 1.625; }
     .line-through { text-decoration: line-through; }
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
 
     /* Colors & Backgrounds */
     .text-white { color: #ffffff; }
@@ -304,11 +328,13 @@
     .text-zinc-600 { color: #52525b; }
     .text-\[\#849A8E\] { color: #849A8E; }
     .text-\[\#2AD87F\] { color: #2AD87F; }
+    .text-\[\#6EE7B7\] { color: #6EE7B7; }
     .text-\[\#05120B\] { color: #05120B; }
     .text-\[\#071A10\] { color: #071A10; }
     .text-emerald-100 { color: #d1fae5; }
     .text-emerald-200 { color: #a7f3d0; }
     .text-emerald-200\/80 { color: rgba(167, 243, 208, 0.8); }
+    .text-emerald-200\/90 { color: rgba(167, 243, 208, 0.9); }
     .text-emerald-300 { color: #6ee7b7; }
     .text-emerald-400 { color: #34d399; }
     .text-orange-400 { color: #fb923c; }
@@ -323,8 +349,15 @@
     .text-rose-200 { color: #fecdd3; }
     .bg-cyan-500\/15 { background-color: rgba(6, 182, 212, 0.15); }
     .bg-amber-500\/15 { background-color: rgba(245, 158, 11, 0.15); }
+    .bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.2); }
+    .border-amber-500\/25 { border-color: rgba(245, 158, 11, 0.25); }
+    .border-amber-500\/35 { border-color: rgba(245, 158, 11, 0.35); }
     .border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.4); }
+    .bg-rose-500 { background-color: #f43f5e; }
     .bg-rose-500\/15 { background-color: rgba(244, 63, 94, 0.15); }
+    .bg-rose-500\/20 { background-color: rgba(244, 63, 94, 0.2); }
+    .border-rose-500\/35 { border-color: rgba(244, 63, 94, 0.35); }
+    .border-rose-500\/40 { border-color: rgba(244, 63, 94, 0.4); }
     .border-rose-500\/50 { border-color: rgba(244, 63, 94, 0.5); }
     .tracking-\[0\.5em\] { letter-spacing: 0.5em; }
     .max-h-\[55dvh\] { max-height: 55dvh; }
@@ -341,30 +374,35 @@
     .bg-\[\#050C08\]\/80 { background-color: rgba(5, 12, 8, 0.82); }
     .bg-\[\#060D09\]\/95 { background-color: rgba(6, 13, 9, 0.96); }
     .bg-\[\#070D0A\] { background-color: #070D0A; }
+    .bg-\[\#07130d\] { background-color: #07130d; }
     .bg-\[\#080E0B\] { background-color: #080E0B; }
     .bg-\[\#09110D\] { background-color: #09110D; }
+    .bg-\[\#0B1C13\]\/80 { background-color: rgba(11, 28, 19, 0.8); }
+    .bg-\[\#0B1C13\]\/85 { background-color: rgba(11, 28, 19, 0.85); }
     .bg-\[\#0C1812\] { background-color: #0C1812; }
+    .bg-\[\#0D1A13\] { background-color: #0D1A13; }
     .bg-\[\#111E17\] { background-color: #111E17; }
+    .bg-\[\#113120\] { background-color: #113120; }
     .bg-\[\#132019\] { background-color: #132019; }
     .bg-\[\#132019\]\/70 { background-color: rgba(19, 32, 25, 0.75); }
     .bg-\[\#14241B\] { background-color: #14241B; }
     .bg-\[\#15251C\] { background-color: #15251C; }
+    .bg-\[\#152B1F\] { background-color: #152B1F; }
     .bg-\[\#16261E\] { background-color: #16261E; }
+    .bg-\[\#182E22\] { background-color: #182E22; }
     .bg-\[\#2AD87F\] { background-color: #2AD87F; }
     .bg-\[\#2AD87F\]\/15 { background-color: rgba(42, 216, 127, 0.15); }
     .bg-\[\#2AD87F\]\/20 { background-color: rgba(42, 216, 127, 0.2); }
+    .bg-\[\#2AD87F\]\/55 { background-color: rgba(42, 216, 127, 0.55); }
     .bg-emerald-500\/15 { background-color: rgba(16, 185, 129, 0.15); }
     .bg-orange-500\/15 { background-color: rgba(249, 115, 22, 0.15); }
     .bg-sky-500\/15 { background-color: rgba(14, 165, 233, 0.15); }
     .bg-purple-500\/15 { background-color: rgba(168, 85, 247, 0.15); }
-    .bg-amber-500\/15 { background-color: rgba(245, 158, 11, 0.15); }
     .bg-amber-400\/15 { background-color: rgba(251, 191, 36, 0.15); }
     .bg-indigo-500\/15 { background-color: rgba(99, 102, 241, 0.15); }
-    .bg-rose-500\/15 { background-color: rgba(244, 63, 94, 0.15); }
-    .bg-rose-500\/20 { background-color: rgba(244, 63, 94, 0.2); }
 
     /* Gradients */
-    .bg-gradient-to-b { background-image: linear-gradient(to bottom, #0b2418, #07130d); }
+    .bg-gradient-to-b { background-image: linear-gradient(to bottom, #0e2619, #08160e); }
     .bg-gradient-to-br { background-image: linear-gradient(to bottom right, #184e32, #0d2b1c 55%, #0a1f15); }
     .bg-gradient-to-r { background-image: linear-gradient(to right, #1A4D31, #266134); }
 
@@ -372,37 +410,52 @@
     .border { border: 1px solid rgba(255, 255, 255, 0.08); }
     .border-2 { border-width: 2px; border-style: solid; }
     .border-t { border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .border-dashed { border-style: dashed; }
     .border-white\/5 { border-color: rgba(255, 255, 255, 0.06); }
     .border-white\/10 { border-color: rgba(255, 255, 255, 0.1); }
     .border-white\/15 { border-color: rgba(255, 255, 255, 0.15); }
     .border-white\/20 { border-color: rgba(255, 255, 255, 0.2); }
     .border-white\/25 { border-color: rgba(255, 255, 255, 0.25); }
+    .border-white\/30 { border-color: rgba(255, 255, 255, 0.3); }
     .border-zinc-500 { border-color: #71717a; }
+    .border-zinc-600 { border-color: #52525b; }
     .border-\[\#2AD87F\] { border-color: #2AD87F; }
+    .border-\[\#2AD87F\]\/25 { border-color: rgba(42, 216, 127, 0.25); }
+    .border-\[\#2AD87F\]\/30 { border-color: rgba(42, 216, 127, 0.3); }
+    .border-\[\#2AD87F\]\/35 { border-color: rgba(42, 216, 127, 0.35); }
+    .border-\[\#2AD87F\]\/40 { border-color: rgba(42, 216, 127, 0.4); }
     .border-emerald-400\/20 { border-color: rgba(52, 211, 153, 0.2); }
     .border-emerald-500\/20 { border-color: rgba(16, 185, 129, 0.2); }
     .border-emerald-500\/25 { border-color: rgba(16, 185, 129, 0.25); }
     .border-emerald-500\/30 { border-color: rgba(16, 185, 129, 0.3); }
+    .border-sky-500\/25 { border-color: rgba(14, 165, 233, 0.25); }
+    .border-purple-500\/25 { border-color: rgba(168, 85, 247, 0.25); }
+    .border-orange-500\/25 { border-color: rgba(249, 115, 22, 0.25); }
     .border-rose-500\/30 { border-color: rgba(244, 63, 94, 0.3); }
     .ring-2 { box-shadow: 0 0 0 2px #2AD87F; }
     .ring-\[\#2AD87F\] { box-shadow: 0 0 0 2px #2AD87F; }
 
     .rounded-full { border-radius: 9999px; }
+    .rounded-md { border-radius: 0.375rem; }
     .rounded-lg { border-radius: 0.5rem; }
     .rounded-xl { border-radius: 0.75rem; }
     .rounded-2xl { border-radius: 1rem; }
     .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-t-md { border-top-left-radius: 0.375rem; border-top-right-radius: 0.375rem; }
     .rounded-t-3xl { border-top-left-radius: 1.5rem; border-top-right-radius: 1.5rem; }
 
     /* Transitions & Shadows */
     .transition { transition: all 0.2s ease; }
     .transition-all { transition: all 0.25s ease; }
     .transition-transform { transition: transform 0.2s ease; }
+    .transition-opacity { transition: opacity 0.25s ease; }
     .duration-300 { transition-duration: 300ms; }
     .duration-500 { transition-duration: 500ms; }
     .active\:scale-95:active { transform: scale(0.95); }
     .active\:scale-\[0\.98\]:active { transform: scale(0.98); }
     .active\:scale-\[0\.99\]:active { transform: scale(0.99); }
+    .shadow { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); }
+    .shadow-lg { box-shadow: 0 10px 25px rgba(0, 0, 0, 0.55); }
     .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75); }
     .shadow-glow { box-shadow: 0 0 24px rgba(42, 216, 127, 0.35); }
     .shadow-fab { box-shadow: 0 6px 20px rgba(42, 216, 127, 0.45); }
@@ -998,6 +1051,7 @@
           Others: 1500
         },
         transactions: [],
+        debtsCredits: [],
         tasks: [],
         habits: [],
         notes: [],
@@ -1029,6 +1083,11 @@
           { id: 4, title: 'Fiber Internet', category: 'Bills', amount: 1000, time: 'Dec 03', repeat: 'monthly' },
           { id: 5, title: 'Metro & Cab', category: 'Travel', amount: 1210, time: 'Dec 02', repeat: 'none' },
           { id: 6, title: 'Books & Stationery', category: 'Others', amount: 1050, time: 'Dec 01', repeat: 'none' }
+        ],
+        debtsCredits: [
+          { id: 101, kind: 'credit', title: 'Lent to Rahul', person: 'Rahul', amount: 1500, dueDate: getOffsetDateISO(3), settled: false },
+          { id: 102, kind: 'debt', title: 'Bike Service Balance', person: 'Auto Care', amount: 850, dueDate: getOffsetDateISO(5), settled: false },
+          { id: 103, kind: 'upcoming', title: 'Electricity Bill Due', person: 'KSEB', amount: 1200, dueDate: getOffsetDateISO(7), settled: false }
         ],
         tasks: [
           { id: 1, title: 'Exercise for 15 min', time: '08:00 AM', dueDate: getTodayISO(), folder: 'Personal', phone: '', note: '', steps: [{ id: 101, text: '5 min warm-up stretch', done: true }, { id: 102, text: '10 min cardio', done: true }], done: true, badge: 'none', group: 'Today', repeat: 'daily' },
@@ -1189,6 +1248,30 @@
         bg: 'bg-purple-500/15',
         text: 'text-purple-400',
         icon: `<svg class="w-4 h-4 text-purple-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`
+      },
+      Salary: {
+        color: '#2AD87F',
+        bg: 'bg-emerald-500/15',
+        text: 'text-[#2AD87F]',
+        icon: `<svg class="w-4 h-4 text-[#2AD87F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>`
+      },
+      Freelance: {
+        color: '#38BDF8',
+        bg: 'bg-sky-500/15',
+        text: 'text-sky-400',
+        icon: `<svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>`
+      },
+      Business: {
+        color: '#FBBF24',
+        bg: 'bg-amber-500/15',
+        text: 'text-amber-400',
+        icon: `<svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>`
+      },
+      Income: {
+        color: '#2AD87F',
+        bg: 'bg-emerald-500/15',
+        text: 'text-[#2AD87F]',
+        icon: `<svg class="w-4 h-4 text-[#2AD87F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`
       }
     };
 
@@ -1354,6 +1437,7 @@
         home: 'home',
         finance: 'finance',
         tasks: 'tasks',
+        taskDetail: 'tasks',
         habits: 'more',
         notes: 'more',
         insights: 'more',
@@ -1452,7 +1536,7 @@
         ${alerts.length > 0 ? `
           <div class="space-y-2">
             ${alerts.slice(0, 2).map(a => `
-              <div onclick="navigate('finance')" class="cursor-pointer rounded-2xl p-3 border flex items-center justify-between gap-2 ${a.over ? 'bg-rose-500/15 border-rose-500/50 text-rose-200' : 'bg-amber-500/15 border-amber-500/40 text-amber-200'}">
+              <div onclick="state.financeTab='Budgets'; navigate('finance')" class="cursor-pointer rounded-2xl p-3 border flex items-center justify-between gap-2 ${a.over ? 'bg-rose-500/15 border-rose-500/50 text-rose-200' : 'bg-amber-500/15 border-amber-500/40 text-amber-200'}">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${a.over ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-400'}">
                     <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
@@ -1468,7 +1552,7 @@
           </div>
         ` : ''}
 
-        <!-- Animated Date & Daily Tasks Hero Card (Second Design + First Animations) -->
+        <!-- Animated Date & Daily Tasks Hero Card -->
         <div class="relative overflow-hidden rounded-3xl p-4 pb-6 bg-gradient-to-b from-[#0E2619] to-[#08160E] border border-[#2AD87F]/30 shadow-lg">
           <div class="hero-aurora pointer-events-none absolute -right-6 -top-6 w-32 h-32 rounded-full bg-[#2AD87F]/15 blur-xl"></div>
 
@@ -1674,15 +1758,19 @@
 
     /* SCREEN 3: FINANCE */
     function renderFinanceScreen() {
-      const totalSpent = state.transactions.reduce((acc, t) => acc + t.amount, 0);
-      const savings = Math.max(0, state.income - totalSpent);
+      const expenseTx = state.transactions.filter(t => t.type !== 'income');
+      const incomeTx = state.transactions.filter(t => t.type === 'income');
+      const totalSpent = expenseTx.reduce((acc, t) => acc + t.amount, 0);
+      const loggedIncome = incomeTx.reduce((acc, t) => acc + t.amount, 0);
+      const totalIncomeDisplay = Math.max(state.income, loggedIncome);
+      const savings = Math.max(0, totalIncomeDisplay - totalSpent);
       const cur = state.profile.currency || '₹';
 
-      // Category breakdowns
+      // Category breakdowns (Expenses only)
       const cats = ['Food', 'Travel', 'Bills', 'Others'];
       const catTotals = {};
       cats.forEach(c => {
-        catTotals[c] = state.transactions.filter(t => t.category === c).reduce((s, t) => s + t.amount, 0);
+        catTotals[c] = expenseTx.filter(t => t.category === c).reduce((s, t) => s + t.amount, 0);
       });
       const topPct = totalSpent > 0 ? Math.round(((catTotals.Food + catTotals.Travel) / totalSpent) * 100) : 0;
 
@@ -1738,50 +1826,182 @@
         ` : ''}
 
         <!-- Sub-tabs -->
-        <div class="grid grid-cols-3 gap-2">
-          ${['Overview', 'Transactions', 'Budgets'].map(tab => `
-            <button onclick="setFinanceTab('${tab}')" class="py-1.5 rounded-full text-xs font-medium transition ${state.financeTab === tab ? 'bg-[#2AD87F] text-[#05120B] font-semibold' : 'bg-[#132019] text-[#849A8E]'}">
+        <div class="grid grid-cols-4 gap-1.5">
+          ${['Overview', 'Transactions', 'Budgets', 'Debts & Due'].map(tab => `
+            <button onclick="setFinanceTab('${tab}')" class="py-1.5 px-1 rounded-full text-[11px] font-medium transition truncate ${state.financeTab === tab ? 'bg-[#2AD87F] text-[#05120B] font-semibold' : 'bg-[#132019] text-[#849A8E]'}">
               ${tab}
             </button>
           `).join('')}
         </div>
 
-        ${state.financeTab === 'Budgets' ? `
-          <!-- Budgets View -->
-          <div class="rounded-3xl bg-[#132019] border border-white/5 p-4 space-y-3.5">
-            <div class="flex items-center justify-between">
-              <h2 class="text-sm font-semibold text-white">Monthly Category Budgets</h2>
-              <button onclick="openEditBudgetsModal()" class="px-3 py-1 rounded-full bg-[#2AD87F] text-[#05120B] text-[11px] font-bold">Edit Budgets</button>
+        ${state.financeTab === 'Debts & Due' ? (() => {
+          const items = state.debtsCredits || [];
+          const activeItems = items.filter(x => !x.settled);
+          const totalCredit = activeItems.filter(x => x.kind === 'credit').reduce((s, x) => s + x.amount, 0);
+          const totalDebt = activeItems.filter(x => x.kind === 'debt').reduce((s, x) => s + x.amount, 0);
+          const totalUpcoming = activeItems.filter(x => x.kind === 'upcoming').reduce((s, x) => s + x.amount, 0);
+
+          return `
+            <!-- Summary Hero Cards for Credit, Debt & Upcoming Expenses -->
+            <div class="grid grid-cols-3 gap-2">
+              <div class="rounded-2xl bg-[#132019] border border-emerald-500/25 p-3">
+                <div class="text-[10px] font-semibold text-[#2AD87F] uppercase">To Receive</div>
+                <div class="text-sm font-bold text-white mt-0.5">${cur}${totalCredit.toLocaleString()}</div>
+                <div class="text-[9px] text-[#849A8E]">Credit owed</div>
+              </div>
+              <div class="rounded-2xl bg-[#132019] border border-rose-500/25 p-3">
+                <div class="text-[10px] font-semibold text-rose-400 uppercase">To Pay</div>
+                <div class="text-sm font-bold text-white mt-0.5">${cur}${totalDebt.toLocaleString()}</div>
+                <div class="text-[9px] text-[#849A8E]">Debt owed</div>
+              </div>
+              <div class="rounded-2xl bg-[#132019] border border-amber-500/25 p-3">
+                <div class="text-[10px] font-semibold text-amber-400 uppercase">Upcoming</div>
+                <div class="text-sm font-bold text-white mt-0.5">${cur}${totalUpcoming.toLocaleString()}</div>
+                <div class="text-[9px] text-[#849A8E]">Planned bills</div>
+              </div>
             </div>
-            ${cats.map(c => {
-              const limit = (state.categoryBudgets && state.categoryBudgets[c]) || 2000;
-              const spent = catTotals[c];
-              const pct = Math.min(100, Math.round((spent / limit) * 100));
-              const rawPct = Math.round((spent / limit) * 100);
-              return `
+
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-semibold text-white">Debts, Credits &amp; Upcoming</h2>
+              <button onclick="openFormModal('debtCredit')" class="px-3 py-1.5 rounded-full bg-[#2AD87F] text-[#05120B] text-[11px] font-bold shadow-glow">+ Add Entry</button>
+            </div>
+
+            ${items.length === 0 ? `
+              <div class="rounded-2xl bg-[#132019] border border-white/5 p-8 text-center">
+                <p class="text-xs text-[#849A8E]">Track money lent (Credit), money borrowed (Debt), and upcoming bills here.</p>
+                <button onclick="openFormModal('debtCredit')" class="mt-3 px-4 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-semibold">+ Add First Entry</button>
+              </div>
+            ` : `
+              <div class="space-y-2.5">
+                ${items.map(dc => {
+                  const isCredit = dc.kind === 'credit';
+                  const isDebt = dc.kind === 'debt';
+                  const badgeLabel = isCredit ? 'Credit (To Receive)' : isDebt ? 'Debt (To Pay)' : 'Upcoming Expense';
+                  const badgeClass = isCredit
+                    ? 'bg-emerald-500/15 text-[#2AD87F]'
+                    : isDebt
+                      ? 'bg-rose-500/15 text-rose-400'
+                      : 'bg-amber-500/15 text-amber-400';
+                  const dueLabel = dc.dueDate ? formatTaskDateLabel(dc.dueDate) : 'No due date';
+                  return `
+                    <div class="rounded-2xl bg-[#132019] border ${dc.settled ? 'border-white/5 opacity-60' : 'border-white/10'} p-3.5 flex items-center justify-between gap-2.5">
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase ${badgeClass}">${badgeLabel}</span>
+                          <span class="text-[10px] text-[#849A8E]">Due: ${dueLabel}</span>
+                        </div>
+                        <div class="text-xs font-bold text-white mt-1 truncate ${dc.settled ? 'line-through text-[#849A8E]' : ''}">${dc.title}</div>
+                        ${dc.person ? `<div class="text-[10px] text-[#849A8E] mt-0.5">Person / Payee: <span class="text-white/80">${dc.person}</span></div>` : ''}
+                      </div>
+
+                      <div class="flex flex-col items-end gap-1.5 shrink-0">
+                        <span class="text-xs font-bold ${isCredit ? 'text-[#2AD87F]' : isDebt ? 'text-rose-400' : 'text-amber-400'}">
+                          ${isCredit ? '+' : '-'}${cur}${dc.amount.toLocaleString()}
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                          ${!dc.settled ? `
+                            <button onclick="settleDebtCredit(${dc.id})" class="px-2.5 py-1 rounded-lg bg-[#2AD87F]/20 border border-[#2AD87F]/40 text-[#2AD87F] text-[10px] font-bold">
+                              ${isCredit ? 'Received ✓' : 'Pay & Log ✓'}
+                            </button>
+                          ` : `
+                            <span class="text-[10px] font-semibold text-[#2AD87F]">Settled ✓</span>
+                          `}
+                          <button onclick="deleteDebtCredit(${dc.id})" aria-label="Delete" class="p-1 text-zinc-500 hover:text-rose-400 text-xs">✕</button>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          `;
+        })() : state.financeTab === 'Budgets' ? (() => {
+          const totalBudgetLimit = cats.reduce((s, c) => s + (Number((state.categoryBudgets && state.categoryBudgets[c]) || 2000)), 0);
+          const remainingBudget = totalBudgetLimit - totalSpent;
+          const totalUsedPct = totalBudgetLimit > 0 ? Math.min(100, Math.round((totalSpent / totalBudgetLimit) * 100)) : 0;
+          const isOverAll = remainingBudget < 0;
+
+          return `
+            <!-- Highlighted Remaining Budget Hero Card -->
+            <div class="rounded-3xl p-4 bg-gradient-to-br from-[#143724] via-[#0F291B] to-[#0A1C13] border ${isOverAll ? 'border-rose-500/40' : 'border-[#2AD87F]/35'} shadow-lg space-y-3">
+              <div class="flex items-start justify-between gap-2">
                 <div>
-                  <div class="flex justify-between text-xs mb-1">
-                    <span class="font-medium text-white flex items-center gap-1.5">${categoryMeta[c].icon} ${c}</span>
-                    <span class="${rawPct > 100 ? 'text-rose-400 font-semibold' : rawPct >= 80 ? 'text-amber-400 font-semibold' : 'text-[#849A8E]'}">${cur}${spent.toLocaleString()} / ${cur}${limit.toLocaleString()} (${rawPct}%)</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider ${isOverAll ? 'text-rose-400' : 'text-[#2AD87F]'}">
+                    ${isOverAll ? 'Over Monthly Budget' : 'Remaining Budget'}
+                  </span>
+                  <div class="text-3xl font-bold mt-1 ${isOverAll ? 'text-rose-400' : 'text-white'}">
+                    ${isOverAll ? '-' : ''}${cur}${Math.abs(remainingBudget).toLocaleString()}
                   </div>
-                  <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-                    <div class="h-full rounded-full" style="width:${pct}%; background:${rawPct > 100 ? '#FB7185' : rawPct >= 80 ? '#FBBF24' : categoryMeta[c].color}"></div>
+                  <div class="text-[11px] text-[#849A8E] mt-0.5">
+                    Spent <strong class="text-white">${cur}${totalSpent.toLocaleString()}</strong> of <strong class="text-white">${cur}${totalBudgetLimit.toLocaleString()}</strong> limit
                   </div>
                 </div>
-              `;
-            }).join('')}
-          </div>
-        ` : state.financeTab === 'Transactions' ? `
+                <button onclick="openEditBudgetsModal()" class="px-3 py-1.5 rounded-full bg-[#2AD87F] text-[#05120B] text-[11px] font-bold shadow-glow shrink-0">
+                  Edit Limits
+                </button>
+              </div>
+
+              <!-- Overall Utilization Bar -->
+              <div>
+                <div class="flex justify-between text-[10px] mb-1">
+                  <span class="text-[#849A8E]">Budget Used</span>
+                  <span class="font-bold ${isOverAll ? 'text-rose-400' : totalUsedPct >= 80 ? 'text-amber-400' : 'text-[#2AD87F]'}">${totalUsedPct}%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-500 ${isOverAll ? 'bg-rose-500' : totalUsedPct >= 80 ? 'bg-amber-400' : 'bg-[#2AD87F]'}" style="width:${totalUsedPct}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category Breakdown Cards with Remaining Pill -->
+            <div class="space-y-2.5">
+              <h2 class="text-sm font-semibold text-white">Category Breakdown</h2>
+              ${cats.map(c => {
+                const limit = Number((state.categoryBudgets && state.categoryBudgets[c]) || 2000);
+                const spent = catTotals[c];
+                const left = limit - spent;
+                const pct = limit > 0 ? Math.min(100, Math.round((spent / limit) * 100)) : 0;
+                const rawPct = limit > 0 ? Math.round((spent / limit) * 100) : 0;
+                const over = left < 0;
+                return `
+                  <div class="rounded-2xl bg-[#132019] border border-white/5 p-3.5 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl ${categoryMeta[c].bg} flex items-center justify-center shrink-0">${categoryMeta[c].icon}</div>
+                        <div>
+                          <div class="text-xs font-semibold text-white">${c}</div>
+                          <div class="text-[10px] text-[#849A8E]">${cur}${spent.toLocaleString()} / ${cur}${limit.toLocaleString()}</div>
+                        </div>
+                      </div>
+                      <span class="px-2.5 py-1 rounded-full text-[10px] font-bold ${over ? 'bg-rose-500/15 text-rose-400' : rawPct >= 80 ? 'bg-amber-500/15 text-amber-400' : 'bg-emerald-500/15 text-[#2AD87F]'}">
+                        ${over ? `${cur}${Math.abs(left).toLocaleString()} over` : `${cur}${left.toLocaleString()} left`}
+                      </span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+                      <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${over ? '#FB7185' : rawPct >= 80 ? '#FBBF24' : categoryMeta[c].color}"></div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        })() : state.financeTab === 'Transactions' ? `
           <!-- Full Transactions List -->
           <div class="space-y-2.5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between gap-2">
               <h2 class="text-sm font-semibold text-white">All Transactions (${state.transactions.length})</h2>
-              <button onclick="openFormModal('expense')" class="text-xs text-[#2AD87F] font-medium">+ Add New</button>
+              <div class="flex items-center gap-2">
+                <button onclick="openFormModal('income')" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-[11px] text-[#2AD87F] font-semibold">+ Income</button>
+                <button onclick="openFormModal('expense')" class="px-2.5 py-1 rounded-full bg-rose-500/15 text-[11px] text-rose-400 font-semibold">+ Expense</button>
+              </div>
             </div>
             ${state.transactions.length === 0 ? `
               <div class="rounded-2xl bg-[#132019] border border-white/5 p-8 text-center">
                 <p class="text-xs text-[#849A8E]">No transactions recorded yet.</p>
-                <button onclick="openFormModal('expense')" class="mt-3 px-4 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-semibold">+ Add First Expense</button>
+                <div class="flex justify-center gap-2 mt-3">
+                  <button onclick="openFormModal('income')" class="px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-[#2AD87F] text-xs font-semibold">+ Add Income</button>
+                  <button onclick="openFormModal('expense')" class="px-4 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-semibold">+ Add Expense</button>
+                </div>
               </div>
             ` : state.transactions.map(t => renderTransactionRow(t)).join('')}
           </div>
@@ -1792,9 +2012,15 @@
               <p class="text-xs text-[#849A8E]">This Month Spending</p>
               <span class="text-[11px] text-[#849A8E]">Balance: <strong class="text-white">${cur}${state.balance.toLocaleString()}</strong></span>
             </div>
-            <div class="flex items-baseline gap-2.5 mt-1">
-              <span class="text-3xl font-bold text-white">${cur}${totalSpent.toLocaleString()}</span>
-              <span class="text-xs font-semibold text-[#2AD87F]">${state.transactions.length} items</span>
+            <div class="flex items-center justify-between gap-2 mt-1">
+              <div class="flex items-baseline gap-2.5">
+                <span class="text-3xl font-bold text-white">${cur}${totalSpent.toLocaleString()}</span>
+                <span class="text-xs font-semibold text-[#2AD87F]">${expenseTx.length} expenses</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openFormModal('income')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-bold text-[#2AD87F] active:scale-95 transition">+ Income</button>
+                <button onclick="openFormModal('expense')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-[11px] font-bold text-rose-400 active:scale-95 transition">- Expense</button>
+              </div>
             </div>
 
             <!-- 8 Green Rounded Bars -->
@@ -1808,13 +2034,13 @@
 
             <!-- Income & Savings Footer -->
             <div class="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-white/5">
-              <div class="flex items-center gap-2">
+              <button onclick="openFormModal('income')" class="flex items-center gap-2 text-left hover:opacity-85 transition">
                 <span class="w-2.5 h-2.5 rounded-full bg-[#2AD87F]"></span>
                 <div>
-                  <div class="text-[10px] text-[#849A8E]">Income</div>
-                  <div class="text-xs font-bold text-white">${cur}${state.income.toLocaleString()}</div>
+                  <div class="text-[10px] text-[#849A8E]">Income (+ Add)</div>
+                  <div class="text-xs font-bold text-[#2AD87F]">${cur}${totalIncomeDisplay.toLocaleString()}</div>
                 </div>
-              </div>
+              </button>
               <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
                 <div>
@@ -1876,7 +2102,8 @@
     }
 
     function renderTransactionRow(t) {
-      const meta = categoryMeta[t.category] || categoryMeta.Others;
+      const isIncome = t.type === 'income';
+      const meta = categoryMeta[t.category] || (isIncome ? categoryMeta.Income : categoryMeta.Others);
       const cur = state.profile.currency || '₹';
       return `
         <div onclick="openEditItemModal('expense', ${JSON.stringify(t).replace(/"/g, '&quot;')})" class="cursor-pointer rounded-2xl bg-[#132019] border border-white/5 p-3 flex items-center justify-between gap-2 active:scale-[0.99] transition">
@@ -1884,11 +2111,11 @@
             <div class="w-9 h-9 rounded-xl ${meta.bg} flex items-center justify-center shrink-0">${meta.icon}</div>
             <div class="min-w-0">
               <div class="text-xs font-semibold text-white truncate">${t.title}${t.repeat && t.repeat !== 'none' ? ' <span class="text-[#2AD87F]" title="Repeating ' + t.repeat + '">↻</span>' : ''}</div>
-              <div class="text-[10px] text-[#849A8E]">${t.time}</div>
+              <div class="text-[10px] text-[#849A8E]">${t.category} • ${t.time}</div>
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <span class="text-xs font-bold text-rose-400">- ${cur}${t.amount}</span>
+            <span class="text-xs font-bold ${isIncome ? 'text-[#2AD87F]' : 'text-rose-400'}">${isIncome ? '+' : '-'} ${cur}${t.amount.toLocaleString()}</span>
             <button onclick="event.stopPropagation(); deleteItem('expense', ${t.id})" aria-label="Delete" class="p-1 text-zinc-500 hover:text-rose-400">✕</button>
           </div>
         </div>
@@ -2569,7 +2796,7 @@
       Object.keys(budgets).forEach(cat => {
         const limit = Number(budgets[cat]) || 0;
         if (limit <= 0) return;
-        const spent = state.transactions.filter(t => t.category === cat).reduce((s, t) => s + t.amount, 0);
+        const spent = state.transactions.filter(t => t.type !== 'income' && t.category === cat).reduce((s, t) => s + t.amount, 0);
         const pct = Math.round((spent / limit) * 100);
         if (pct >= 80) {
           alerts.push({ cat, spent, limit, pct, over: pct > 100 });
@@ -2986,18 +3213,22 @@
           </form>
         `;
       } else if (type === 'expense') {
+        const isInc = item.type === 'income';
+        const catOptions = isInc
+          ? ['Salary', 'Freelance', 'Business', 'Income']
+          : ['Food', 'Travel', 'Bills', 'Others'];
         box.innerHTML = `
-          <h3 class="text-sm font-bold text-white mb-3">Edit Expense</h3>
+          <h3 class="text-sm font-bold text-white mb-3">Edit ${isInc ? 'Income' : 'Expense'}</h3>
           <form onsubmit="saveEditedItem(event, 'expense', ${item.id})" class="space-y-3">
             <input id="edit-title" type="text" required value="${item.title}" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
             <div class="grid grid-cols-2 gap-2">
               <input id="edit-amount" type="number" required value="${item.amount}" class="rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
               <select id="edit-cat" class="rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white">
-                ${['Food', 'Travel', 'Bills', 'Others'].map(c => `<option value="${c}" ${item.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                ${catOptions.map(c => `<option value="${c}" ${item.category === c ? 'selected' : ''}>${c}</option>`).join('')}
               </select>
             </div>
             <select id="edit-repeat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white">
-              <option value="none" ${!item.repeat || item.repeat === 'none' ? 'selected' : ''}>One-time expense</option>
+              <option value="none" ${!item.repeat || item.repeat === 'none' ? 'selected' : ''}>One-time</option>
               <option value="daily" ${item.repeat === 'daily' ? 'selected' : ''}>Repeat Daily ↻</option>
               <option value="weekly" ${item.repeat === 'weekly' ? 'selected' : ''}>Repeat Weekly ↻</option>
               <option value="monthly" ${item.repeat === 'monthly' ? 'selected' : ''}>Repeat Monthly ↻</option>
@@ -3064,8 +3295,17 @@
       } else if (type === 'expense') {
         const tx = state.transactions.find(x => x.id === id);
         if (tx) {
+          const oldAmt = tx.amount;
+          const newAmt = Number(document.getElementById('edit-amount').value) || tx.amount;
+          const diff = newAmt - oldAmt;
+          if (tx.type === 'income') {
+            state.balance = Math.max(0, state.balance + diff);
+            state.income = Math.max(0, state.income + diff);
+          } else {
+            state.balance = Math.max(0, state.balance - diff);
+          }
           tx.title = document.getElementById('edit-title').value.trim();
-          tx.amount = Number(document.getElementById('edit-amount').value) || tx.amount;
+          tx.amount = newAmt;
           tx.category = document.getElementById('edit-cat').value;
           tx.repeat = document.getElementById('edit-repeat').value;
         }
@@ -3398,7 +3638,12 @@
         const idx = state.transactions.findIndex(t => t.id === id);
         if (idx > -1) {
           removed = state.transactions.splice(idx, 1)[0];
-          state.balance += removed.amount;
+          if (removed.type === 'income') {
+            state.balance = Math.max(0, state.balance - removed.amount);
+            state.income = Math.max(0, state.income - removed.amount);
+          } else {
+            state.balance += removed.amount;
+          }
         }
       } else if (type === 'task') {
         const idx = state.tasks.findIndex(t => t.id === id);
@@ -3573,8 +3818,12 @@
       document.getElementById('sheet-content').innerHTML = `
         <div class="text-xs font-semibold text-white/90 mb-3 text-center">Quick Create</div>
         <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="openFormModal('income')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
+            <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-[#2AD87F] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
+            <div><div class="text-xs font-semibold text-white">Income</div><div class="text-[10px] text-[#849A8E]">Add earnings</div></div>
+          </button>
           <button onclick="openFormModal('expense')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
-            <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-[#2AD87F] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a3 3 0 013-3h12a3 3 0 013 3v2h-5a3 3 0 000 6h5v2a3 3 0 01-3 3H6a3 3 0 01-3-3V6zm13 5a1 1 0 100 2h5v-2h-5z"/></svg></span>
+            <span class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a3 3 0 013-3h12a3 3 0 013 3v2h-5a3 3 0 000 6h5v2a3 3 0 01-3 3H6a3 3 0 01-3-3V6zm13 5a1 1 0 100 2h5v-2h-5z"/></svg></span>
             <div><div class="text-xs font-semibold text-white">Expense</div><div class="text-[10px] text-[#849A8E]">Log spending</div></div>
           </button>
           <button onclick="openFormModal('task')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
@@ -3589,48 +3838,13 @@
             <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V4zm4 7h6v1.5H9V11zm0 3.5h4V16H9v-1.5z"/></svg></span>
             <div><div class="text-xs font-semibold text-white">Note</div><div class="text-[10px] text-[#849A8E]">Save thought</div></div>
           </button>
-        </div>
-      `;
-    }
-
-    function openMoreMenu() {
-      openBackdrop();
-      const sheet = document.getElementById('quick-add-sheet');
-      sheet.classList.remove('hidden');
-      document.getElementById('sheet-content').innerHTML = `
-        <div class="text-xs font-semibold text-white/90 mb-3 text-center">Explore AURA</div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="navigate('habits')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
-            <span class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12a8 8 0 0114.93-4M20 12a8 8 0 01-14.93 4" stroke-linecap="round"/><path d="M19 4v4h-4M5 20v-4h4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            <div><div class="text-xs font-semibold text-white">Habits</div><div class="text-[10px] text-[#849A8E]">Daily streaks</div></div>
-          </button>
-          <button onclick="navigate('notes')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
-            <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V4zm4 7h6v1.5H9V11zm0 3.5h4V16H9v-1.5z"/></svg></span>
-            <div><div class="text-xs font-semibold text-white">Notes</div><div class="text-[10px] text-[#849A8E]">Ideas &amp; journal</div></div>
-          </button>
-          <button onclick="navigate('goals')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
+          <button onclick="openFormModal('goal')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
             <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-[#2AD87F] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
-            <div><div class="text-xs font-semibold text-white">Goals</div><div class="text-[10px] text-[#849A8E]">Savings targets</div></div>
+            <div><div class="text-xs font-semibold text-white">Goal</div><div class="text-[10px] text-[#849A8E]">Savings target</div></div>
           </button>
-          <button onclick="navigate('focus')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
-            <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg></span>
-            <div><div class="text-xs font-semibold text-white">Focus Timer</div><div class="text-[10px] text-[#849A8E]">15/25/45m</div></div>
-          </button>
-          <button onclick="navigate('insights')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
-            <span class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></span>
-            <div><div class="text-xs font-semibold text-white">Insights</div><div class="text-[10px] text-[#849A8E]">Progress analytics</div></div>
-          </button>
-          <button onclick="navigate('trash')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
-            <span class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></span>
-            <div><div class="text-xs font-semibold text-white">Trash</div><div class="text-[10px] text-[#849A8E]">${(state.trash || []).length} deleted</div></div>
-          </button>
-          <button onclick="openPinSettingsModal()" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
-            <span class="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>
-            <div><div class="text-xs font-semibold text-white">PIN Lock</div><div class="text-[10px] text-[#849A8E]">${state.pinCode ? 'Active' : 'Set code'}</div></div>
-          </button>
-          <button onclick="navigate('profile')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
-            <span class="w-8 h-8 rounded-full bg-emerald-500/15 text-[#2AD87F] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0114 0"/></svg></span>
-            <div><div class="text-xs font-semibold text-white">Profile</div><div class="text-[10px] text-[#849A8E]">Settings &amp; goals</div></div>
+          <button onclick="openFormModal('debtCredit')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left col-span-2">
+            <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+            <div><div class="text-xs font-semibold text-white">Debt / Credit / Upcoming Expense</div><div class="text-[10px] text-[#849A8E]">Track borrowed, lent &amp; future bills</div></div>
           </button>
         </div>
       `;
@@ -3644,7 +3858,61 @@
       const box = document.getElementById('form-modal-content');
       const cur = state.profile.currency || '₹';
 
-      if (type === 'expense') {
+      if (type === 'income') {
+        box.innerHTML = `
+          <h3 class="text-sm font-bold text-white mb-3">Add Income</h3>
+          <form onsubmit="submitIncome(event)" class="space-y-3">
+            <input id="inc-title" type="text" required placeholder="Source (e.g., Monthly Salary, Freelance)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            <input id="inc-amount" type="number" required min="1" placeholder="Amount (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="inc-cat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
+                <option value="Salary">Salary</option>
+                <option value="Freelance">Freelance</option>
+                <option value="Business">Business</option>
+                <option value="Income">Other Income</option>
+              </select>
+              <select id="inc-repeat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
+                <option value="none">One-time</option>
+                <option value="monthly">Monthly ↻</option>
+                <option value="weekly">Weekly ↻</option>
+                <option value="daily">Daily ↻</option>
+              </select>
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
+              <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Add Income</button>
+            </div>
+          </form>
+        `;
+      } else if (type === 'debtCredit') {
+        const defaultDue = getOffsetDateISO(3);
+        box.innerHTML = `
+          <h3 class="text-sm font-bold text-white mb-3">Add Debt, Credit or Upcoming</h3>
+          <form onsubmit="submitDebtCredit(event)" class="space-y-3">
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Entry Type</label>
+              <select id="dc-kind" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]">
+                <option value="debt">Debt (Money I Owe / To Pay)</option>
+                <option value="credit">Credit (Money Owed to Me / To Receive)</option>
+                <option value="upcoming">Upcoming Expense / Scheduled Bill</option>
+              </select>
+            </div>
+            <input id="dc-title" type="text" required placeholder="Title (e.g., Lent to Friend, Rent, EMI)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="dc-amount" type="number" required min="1" placeholder="Amount (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+              <input id="dc-person" type="text" placeholder="Person / Payee" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            </div>
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Due Date</label>
+              <input id="dc-date" type="date" value="${defaultDue}" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
+              <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Save Entry</button>
+            </div>
+          </form>
+        `;
+      } else if (type === 'expense') {
         box.innerHTML = `
           <h3 class="text-sm font-bold text-white mb-3">Add Expense</h3>
           <form onsubmit="submitExpense(event)" class="space-y-3">
@@ -3816,6 +4084,83 @@
       }
     }
 
+    function submitIncome(e) {
+      e.preventDefault();
+      const title = document.getElementById('inc-title').value.trim();
+      const amount = Number(document.getElementById('inc-amount').value);
+      const category = document.getElementById('inc-cat').value;
+      const repeat = document.getElementById('inc-repeat') ? document.getElementById('inc-repeat').value : 'none';
+      if (!title || amount <= 0) return;
+
+      state.transactions.unshift({ id: Date.now(), type: 'income', title, category, amount, time: 'Just now', repeat });
+      state.balance += amount;
+      state.income += amount;
+      saveState();
+      closeAllModals();
+      navigate('finance');
+      showToast(`Added +${state.profile.currency || '₹'}${amount.toLocaleString()} income`);
+    }
+
+    function submitDebtCredit(e) {
+      e.preventDefault();
+      const kind = document.getElementById('dc-kind').value;
+      const title = document.getElementById('dc-title').value.trim();
+      const amount = Number(document.getElementById('dc-amount').value);
+      const person = document.getElementById('dc-person').value.trim();
+      const dueDate = document.getElementById('dc-date').value || getOffsetDateISO(3);
+      if (!title || amount <= 0) return;
+
+      state.debtsCredits = state.debtsCredits || [];
+      state.debtsCredits.unshift({ id: Date.now(), kind, title, person, amount, dueDate, settled: false });
+      state.financeTab = 'Debts & Due';
+      saveState();
+      closeAllModals();
+      navigate('finance');
+      showToast('Added to Debts & Due');
+    }
+
+    function settleDebtCredit(id) {
+      const item = (state.debtsCredits || []).find(x => x.id === id);
+      if (!item || item.settled) return;
+      item.settled = true;
+
+      if (item.kind === 'credit') {
+        state.transactions.unshift({
+          id: Date.now(),
+          type: 'income',
+          title: `${item.title} (Received)`,
+          category: 'Income',
+          amount: item.amount,
+          time: 'Just now',
+          repeat: 'none'
+        });
+        state.balance += item.amount;
+        state.income += item.amount;
+        showToast(`Received +${state.profile.currency || '₹'}${item.amount.toLocaleString()} & added to balance!`);
+      } else {
+        state.transactions.unshift({
+          id: Date.now(),
+          type: 'expense',
+          title: item.title,
+          category: item.kind === 'upcoming' ? 'Bills' : 'Others',
+          amount: item.amount,
+          time: 'Just now',
+          repeat: 'none'
+        });
+        state.balance = Math.max(0, state.balance - item.amount);
+        showToast(`Marked paid & logged ${state.profile.currency || '₹'}${item.amount.toLocaleString()} expense`);
+      }
+      saveState();
+      renderScreen();
+    }
+
+    function deleteDebtCredit(id) {
+      state.debtsCredits = (state.debtsCredits || []).filter(x => x.id !== id);
+      saveState();
+      renderScreen();
+      showToast('Entry removed');
+    }
+
     function submitExpense(e) {
       e.preventDefault();
       const title = document.getElementById('exp-title').value.trim();
@@ -3824,7 +4169,7 @@
       const repeat = document.getElementById('exp-repeat') ? document.getElementById('exp-repeat').value : 'none';
       if (!title || amount <= 0) return;
 
-      state.transactions.unshift({ id: Date.now(), title, category, amount, time: 'Just now', repeat });
+      state.transactions.unshift({ id: Date.now(), type: 'expense', title, category, amount, time: 'Just now', repeat });
       state.balance = Math.max(0, state.balance - amount);
       state.monthlyBars[state.monthlyBars.length - 1] = Math.min(100, state.monthlyBars[state.monthlyBars.length - 1] + 8);
       saveState();

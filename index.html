@@ -767,10 +767,44 @@
 
   <script>
     // ==========================================
-    // 1. DEFAULT STATE & PERSISTENCE ENGINE
+    // 1. DEFAULT & CLEAN SLATE STATES + PERSISTENCE
     // ==========================================
     const STORAGE_KEY = 'aura_superapp_state_v1';
     const CLOUD_CONFIG_KEY = 'aura_cloud_config_v1';
+
+    const cleanSlateState = {
+      currentScreen: 'home',
+      darkMode: true,
+      financeTab: 'overview',
+      taskFilter: 'today',
+      taskSearchOpen: false,
+      taskSearchQuery: '',
+      habitFilter: 'all',
+      noteFilter: 'all',
+      noteSearchOpen: false,
+      noteSearchQuery: '',
+      insightsRange: '30D',
+
+      balance: 0,
+      monthlyIncome: 0,
+      transactions: [],
+      categoryBase: { Food: 0, Travel: 0, Bills: 0, Others: 0 },
+      budgets: [
+        { category: 'Food', limit: 3500, color: '#F59E0B' },
+        { category: 'Travel', limit: 2000, color: '#38BDF8' },
+        { category: 'Bills', limit: 1500, color: '#28D16C' },
+        { category: 'Others', limit: 1800, color: '#A855F7' }
+      ],
+      tasks: [],
+      habits: [],
+      notes: [],
+      insightsData: {
+        '7D': { score: '0%', delta: '0%', tasksDone: 0, streak: '0 days', notesAdded: 0, points: [0, 0, 0, 0, 0, 0, 0] },
+        '30D': { score: '0%', delta: '0%', tasksDone: 0, streak: '0 days', notesAdded: 0, points: [0, 0, 0, 0, 0, 0, 0] },
+        '3M': { score: '0%', delta: '0%', tasksDone: 0, streak: '0 days', notesAdded: 0, points: [0, 0, 0, 0, 0, 0, 0] },
+        '1Y': { score: '0%', delta: '0%', tasksDone: 0, streak: '0 days', notesAdded: 0, points: [0, 0, 0, 0, 0, 0, 0] }
+      }
+    };
 
     const defaultState = {
       currentScreen: 'home',
@@ -832,11 +866,11 @@
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
+        if (!raw) return structuredClone(cleanSlateState);
         const parsed = JSON.parse(raw);
-        return { ...structuredClone(defaultState), ...parsed };
+        return { ...structuredClone(cleanSlateState), ...parsed };
       } catch (e) {
-        return structuredClone(defaultState);
+        return structuredClone(cleanSlateState);
       }
     }
 
@@ -1124,7 +1158,7 @@
                   <path fill-rule="evenodd" d="M12.963 2.286a.75.75 0 00-1.071-.136 9.742 9.742 0 00-3.539 6.177A7.547 7.547 0 016.648 6.61a.75.75 0 00-1.152-.082A9 9 0 1015.68 4.534a7.46 7.46 0 01-2.717-2.248zM15.75 14.25a3.75 3.75 0 11-7.313-1.172c.628.465 1.35.81 2.133 1a5.99 5.99 0 011.925-3.545 3.75 3.75 0 013.255 3.717z" clip-rule="evenodd"/>
                 </svg>
               </div>
-              <div class="text-[14px] font-bold">7</div>
+              <div class="text-[14px] font-bold">${appState.habits.length ? Math.max(...appState.habits.map(h => h.streakDays)) : 0}</div>
               <div class="text-[10px] text-sage text-[#8FA899]">Day Streak</div>
             </button>
 
@@ -1135,8 +1169,8 @@
                   <path fill-rule="evenodd" d="M6.75 2.25A.75.75 0 017.5 3v1.5h9V3A.75.75 0 0118 3v1.5h.75a3 3 0 013 3v11.25a3 3 0 01-3 3H5.25a3 3 0 01-3-3V7.5a3 3 0 013-3H6V3a.75.75 0 01.75-.75zm13.5 9a1.5 1.5 0 00-1.5-1.5H5.25a1.5 1.5 0 00-1.5 1.5v7.5a1.5 1.5 0 001.5 1.5h13.5a1.5 1.5 0 001.5-1.5v-7.5z" clip-rule="evenodd"/>
                 </svg>
               </div>
-              <div class="text-[14px] font-bold">2</div>
-              <div class="text-[10px] text-sage text-[#8FA899]">This Week</div>
+              <div class="text-[14px] font-bold">${appState.tasks.filter(t => !t.completed).length}</div>
+              <div class="text-[10px] text-sage text-[#8FA899]">Pending</div>
             </button>
           </div>
 
@@ -1221,7 +1255,12 @@
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
                 </button>
               </div>
-            ` : ''}
+            ` : `
+              <button onclick="openCreateModal('task')" class="w-full card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] hover:border-[#28D16C]/50 px-3.5 py-3 flex items-center justify-between text-left transition">
+                <span class="text-[12.5px] text-sage text-[#8FA899]">No focus task yet — tap to add one</span>
+                <span class="text-xs font-semibold text-[#28D16C]">+ Add</span>
+              </button>
+            `}
           </div>
         </div>
       `;
@@ -1246,7 +1285,8 @@
         return seg;
       }).join('');
 
-      const bars = [26, 36, 40, 46, 52, 62, 74, 88];
+      const bars = totalSpending > 0 ? [26, 36, 40, 46, 52, 62, 74, 88] : [8, 8, 8, 8, 8, 8, 8, 8];
+      const spendingPct = appState.monthlyIncome > 0 ? Math.min(100, Math.round((totalSpending / appState.monthlyIncome) * 100)) : 0;
 
       return `
         <div class="animate-screen space-y-4 pb-3">
@@ -1255,13 +1295,10 @@
               <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
             </button>
             <h1 class="text-[17px] font-bold">Finance</h1>
-            <button onclick="navigateTo('insights')" class="p-1.5 rounded-xl hover:bg-white/5 text-[#28D16C]" title="Analytics">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                <rect x="4" y="13" width="3.2" height="7" rx="1"/>
-                <rect x="10.4" y="9" width="3.2" height="11" rx="1"/>
-                <rect x="16.8" y="5" width="3.2" height="15" rx="1"/>
-              </svg>
-            </button>
+            <div class="flex items-center gap-1">
+              <button onclick="openFinanceSetupModal()" class="px-2 py-1 rounded-lg bg-[#28D16C]/15 text-[#28D16C] text-[10px] font-semibold" title="Set Balance & Income">Edit</button>
+              <button onclick="confirmSectionReset('finance')" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-[10px] font-semibold" title="Reset Finance">Reset</button>
+            </div>
           </div>
 
           <div class="grid grid-cols-3 gap-2">
@@ -1277,7 +1314,7 @@
               <p class="text-[12px] text-sage text-[#8FA899]">This Month Spending</p>
               <div class="flex items-baseline gap-2.5 mt-1">
                 <span class="text-[28px] font-bold tracking-tight">₹${totalSpending.toLocaleString('en-IN')}</span>
-                <span class="text-[12px] font-semibold text-[#28D16C]">↓ 8%</span>
+                <span class="text-[12px] font-semibold text-[#28D16C]">Bal: ₹${appState.balance.toLocaleString('en-IN')}</span>
               </div>
 
               <div class="flex items-end justify-between gap-2 h-20 mt-4 px-1">
@@ -1312,7 +1349,7 @@
                 <div class="relative w-28 h-28 shrink-0">
                   <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">${donutSegments}</svg>
                   <div class="absolute inset-0 flex items-center justify-center">
-                    <span class="text-[16px] font-bold">62%</span>
+                    <span class="text-[16px] font-bold">${spendingPct}%</span>
                   </div>
                 </div>
                 <div class="flex-1 space-y-2">
@@ -1335,7 +1372,7 @@
                 <button onclick="setFinanceTab('transactions')" class="text-[11px] font-medium text-[#28D16C]">See All →</button>
               </div>
               <div class="space-y-2">
-                ${appState.transactions.slice(0, 3).map(tx => renderTransactionRow(tx)).join('')}
+                ${appState.transactions.length ? appState.transactions.slice(0, 3).map(tx => renderTransactionRow(tx)).join('') : `<div class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] p-4 text-center text-xs text-[#8FA899]">No transactions recorded yet. Tap + to add an expense.</div>`}
               </div>
             </div>
           ` : appState.financeTab === 'transactions' ? `
@@ -1344,7 +1381,7 @@
               <button onclick="openCreateModal('expense')" class="px-3 py-1.5 rounded-full bg-[#28D16C] text-[#05180D] text-[11px] font-bold">+ Add Expense</button>
             </div>
             <div class="space-y-2">
-              ${appState.transactions.map(tx => renderTransactionRow(tx)).join('')}
+              ${appState.transactions.length ? appState.transactions.map(tx => renderTransactionRow(tx)).join('') : `<div class="py-10 text-center text-xs text-[#8FA899]">No transactions yet.</div>`}
             </div>
           ` : `
             <div class="space-y-3">
@@ -1413,7 +1450,7 @@
       return `
         <div class="animate-screen space-y-4 pb-3">
           <div class="flex items-center justify-between pt-1">
-            <div class="w-8"></div>
+            <button onclick="confirmSectionReset('tasks')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-[10.5px] font-semibold">Reset</button>
             <h1 class="text-[17px] font-bold">Tasks</h1>
             <div class="flex items-center gap-1">
               <button onclick="toggleTaskSearch()" class="p-1.5 rounded-xl hover:bg-white/5 text-white/85" title="Search Tasks">
@@ -1468,9 +1505,47 @@
             <div class="flex items-center gap-3.5">
               <div class="w-11 h-11 rounded-2xl bg-amber-400/15 flex items-center justify-center shrink-0">
                 <svg class="w-7 h-7 text-amber-400 drop-shadow" viewBox="0 0 24 24" fill="currentColor">
-                  <path fill-rule="evenodd" d="M5.166 2.621v.858c-1.035.148-2.059.33-3.071.543a.75.75 0 00-.584.859 6.753 6.753 0 006.138 5.6 6.73 6.73 0 002.743 1.346A6.707 6.707 0 019.279 15H8.54c-1.036 0-1.875.84-1.875 1.875V19.5h-.75a2.25 2.25 0 00-2.25 2.25c0 .414.336.75.75.75h15a.75.75 0 00.75-.75 2.25 2.25 0 00-2.25-2.25h-.75v-2.625c0-1.036-.84-1.875-1.875-1.875h-.739a6.706 6.706 0 01-1.112-3.173 6.73 6.73 0 002.743-1.347 6.753 6.753 0 006.139-5.6.75.75 0 00-.585-.858 47.077 47.077 0 00-3.07-.543V2.62a.75.75 0 00-.658-.744 49.22 49.22 0 00-6.093-.377c-2.063 0-4.096.128-6.093.377a.75.75 0 00-.657.744zm0 2.629c0 1.196.312 2.32.857 3.294A5.266 5.266 0 013.16 5.337a45.6 45.6 0 012.006-.343v.256zm13.5 0v-.256c.674.1 1.343.214 2.006.343a5.265 5.265 0 01-2.863 3.207 6.72 6.72 0 00.857-3.294z" clip-rule="evenodd"/>
+                  <path fill-rule="evenodd" d="M5.166 2.621v.858c-1.035.148-2.059.33-3.071.543a.75.75 0 00-.584.859 6.753 6.753 0 006.138 5.6 6.73 6.73 0 002.743 1.346A6.707 6.707 0 019.279 15H8.54c-1.036 0-1.875.84-1.875 1.875V19.5h-.75a2.25 2.25 0 00-2.25 2.25c0 .414.336.75.75.75h15a.75.75 0 00.75-.75 2.25 2.25 0 00-2.25-2.25h-.75v-2.625c0-1.036-.84-1.875-1.875-1.875h-.739a6.706 6.706 0 01-1.112-3.173 6.73 6.73 0 002.743-1.347 6.753 6.753 0 006.139-5.6.75.75 0 00-.585-.858 47.077 47.077 0 00-3.07-.543V2.62a.75.75 0 00-.658-.744 49.22 49.22 0 00-6.093-.377c-2.063 0-4.096.128-6.093.377a.75.75 0 00-.657.744zm0 2.629c1.196.1 2.32.312 3.294.857A5.266 5.266 0 013.16 5.337a45.6 45.6 0 012.006-.343v.256zm13.5 0v-.256c.674.1 1.343.214 2.006.343a5.265 5.265 0 01-2.863 3.207 6.72 6.72 0 00.857-3.294z" clip-rule="evenodd"/>
                 </svg>
               </div>
+              <div>
+                <p class="text-[14px] font-bold text-white">${appState.habits.length ? Math.max(...appState.habits.map(h => h.streakDays)) : 0} Day Streak</p>
+                <p class="text-[11px] text-[#B7E4C7]">Keep going!</p>
+              </div>
+            </div>
+            <svg class="w-4 h-4 text-white/80 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHabitsScreen() {
+      const pct = getHabitCompletionPct();
+      const C = 276.46;
+      const offset = C - (pct / 100) * C;
+
+      const filteredHabits = appState.habits.filter(h => {
+        if (appState.habitFilter === 'active') return !h.completedToday;
+        if (appState.habitFilter === 'completed') return h.completedToday;
+        return true;
+      });
+
+      const iconMap = {
+        dumbbell: `<svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.5 6.5v11m11-11v11M4 8.5v7m16-7v7M6.5 12h11"/></svg>`,
+        book: `<svg class="w-5 h-5 text-blue-400" viewBox="0 0 24 24" fill="currentColor"><path d="M11.25 4.533A9.707 9.707 0 006 3a9.735 9.735 0 00-3.25.555.75.75 0 00-.5.707v14.25a.75.75 0 001 .707A8.237 8.237 0 016 18.75c1.995 0 3.823.707 5.25 1.886V4.533zM12.75 20.636A8.214 8.214 0 0118 18.75c.966 0 1.89.166 2.75.47a.75.75 0 001-.708V4.262a.75.75 0 00-.5-.707A9.735 9.735 0 0018 3a9.707 9.707 0 00-5.25 1.533v16.103z"/></svg>`,
+        droplet: `<svg class="w-5 h-5 text-cyan-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.25c-5.385 6.135-7.5 9.81-7.5 12.75a7.5 7.5 0 0015 0c0-2.94-2.115-6.615-7.5-12.75z"/></svg>`,
+        lotus: `<svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="2.5"/><path d="M7 15.5c0-2.5 2.2-4.5 5-4.5s5 2 5 4.5v1.5H7v-1.5zm-2 2.5h14a1 1 0 110 2H5a1 1 0 110-2z"/></svg>`
+      };
+
+      return `
+        <div class="animate-screen space-y-4 pb-3">
+          <div class="flex items-center justify-between pt-1">
+            <button onclick="navigateTo('home')" class="p-1.5 -ml-1.5 rounded-xl hover:bg-white/5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+            </button>
+            <h1 class="text-[17px] font-bold">Habits</h1>
+            <button onclick="confirmSectionReset('habits')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-[10.5px] font-semibold">Reset</button>
+          </div>
               <div>
                 <p class="text-[14px] font-bold text-white">7 Day Streak</p>
                 <p class="text-[11px] text-[#B7E4C7]">Keep going!</p>
@@ -1538,7 +1613,7 @@
           </div>
 
           <div class="divide-y divide-[#18281F]">
-            ${filteredHabits.map(h => `
+            ${filteredHabits.length ? filteredHabits.map(h => `
               <div class="py-3 flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3.5">
                   <div class="w-10 h-10 rounded-xl card-elevated bg-[#13221A] border border-[#203529] flex items-center justify-center shrink-0">
@@ -1553,7 +1628,7 @@
                   ${h.completedToday ? `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>` : ''}
                 </button>
               </div>
-            `).join('')}
+            `).join('') : `<div class="py-8 text-center text-xs text-[#8FA899]">No habits yet. Tap "+ Add Habit" below to start!</div>`}
           </div>
 
           <button onclick="openCreateModal('habit')" class="w-full py-3 rounded-2xl bg-[#28D16C] hover:bg-[#22BD60] text-[#05180D] font-bold text-[13.5px] flex items-center justify-center gap-1.5 shadow-glow-sm transition">
@@ -1588,9 +1663,7 @@
               <button onclick="toggleNoteSearch()" class="p-1.5 rounded-xl hover:bg-white/5">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
               </button>
-              <button onclick="openCreateModal('note')" class="p-1.5 rounded-xl hover:bg-white/5">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 6.75a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 6.75a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 6.75a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/></svg>
-              </button>
+              <button onclick="confirmSectionReset('notes')" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-[10px] font-semibold">Reset</button>
             </div>
           </div>
 
@@ -1607,11 +1680,50 @@
           </div>
 
           <div class="space-y-3">
-            ${filteredNotes.map(note => `
+            ${filteredNotes.length ? filteredNotes.map(note => `
               <div onclick="openEditNoteModal(${note.id})" class="card-surface rounded-2xl bg-[#111C16] border border-[#1E3127] hover:border-[#28D16C]/40 p-3.5 flex items-center gap-3.5 cursor-pointer transition">
                 <div class="w-16 h-16 rounded-2xl card-elevated bg-[#17261E] border border-[#23392D] flex items-center justify-center shrink-0">
                   ${noteIcon(note.icon)}
                 </div>
+                <div class="min-w-0 flex-1">
+                  <h3 class="text-[14px] font-bold truncate">${note.title}</h3>
+                  <p class="text-[11.5px] text-sage text-[#A5BBAE] line-clamp-2 leading-snug mt-0.5">${note.preview}</p>
+                  <p class="text-[10px] text-[#6D8577] mt-1.5">${note.date}</p>
+                </div>
+              </div>
+            `).join('') : `<div class="py-10 text-center text-xs text-[#8FA899]">No notes yet. Tap the green + button to capture an idea!</div>`}
+          </div>
+
+          <button onclick="openCreateModal('note')" title="New Note" class="absolute bottom-4 right-1 w-12 h-12 rounded-full bg-[#28D16C] hover:bg-[#22BD60] text-[#05180D] flex items-center justify-center shadow-glow hover:scale-105 transition z-20">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderInsightsScreen() {
+      const data = appState.insightsData[appState.insightsRange];
+      const { savings } = getExpenseTotals();
+      const topHabit = [...appState.habits].sort((a, b) => (b.consistency || 80) - (a.consistency || 80))[0];
+
+      const pts = data.points;
+      const stepX = 280 / (pts.length - 1);
+      const coords = pts.map((val, idx) => ({
+        x: 10 + idx * stepX,
+        y: 80 - (val / 100) * 68
+      }));
+      const polyPoints = coords.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const areaPath = `M${coords[0].x.toFixed(1)},82 L${coords.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' L')} L${coords[coords.length - 1].x.toFixed(1)},82 Z`;
+
+      return `
+        <div class="animate-screen space-y-4 pb-3">
+          <div class="flex items-center justify-between pt-1">
+            <button onclick="navigateTo('home')" class="p-1.5 -ml-1.5 rounded-xl hover:bg-white/5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+            </button>
+            <h1 class="text-[17px] font-bold">Insights</h1>
+            <button onclick="confirmSectionReset('insights')" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-[10.5px] font-semibold">Reset</button>
+          </div>
                 <div class="min-w-0 flex-1">
                   <h3 class="text-[14px] font-bold truncate">${note.title}</h3>
                   <p class="text-[11.5px] text-sage text-[#A5BBAE] line-clamp-2 leading-snug mt-0.5">${note.preview}</p>
@@ -1831,14 +1943,14 @@
               <svg class="w-4 h-4 text-[#6F8779]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
             </button>
 
-            <button onclick="resetDemoData()" class="w-full px-4 py-3 flex items-center justify-between hover:bg-white/[0.02] transition text-left">
+            <button onclick="confirmSectionReset('all')" class="w-full px-4 py-3 flex items-center justify-between hover:bg-white/[0.02] transition text-left">
               <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-full bg-purple-500/15 text-purple-400 flex items-center justify-center">
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm11.378-3.917c-.89-.777-2.366-.777-3.255 0a.75.75 0 01-.988-1.129c1.454-1.272 3.776-1.272 5.23 0 1.513 1.324 1.513 3.518 0 4.842a3.75 3.75 0 01-.837.552c-.676.328-1.028.774-1.028 1.152v.75a.75.75 0 01-1.5 0v-.75c0-1.279 1.06-2.107 1.875-2.502.182-.088.351-.199.503-.331.83-.727.83-1.857 0-2.584zM12 18a.75.75 0 100-1.5.75.75 0 000 1.5z" clip-rule="evenodd"/></svg>
+                <div class="w-8 h-8 rounded-full bg-rose-500/15 text-rose-400 flex items-center justify-center">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
                 </div>
                 <div>
-                  <p class="text-[13px] font-semibold">Reset Default Data</p>
-                  <p class="text-[10.5px] text-sage text-[#8FA899]">Restore original starter items</p>
+                  <p class="text-[13px] font-semibold text-rose-400">Reset All App Data</p>
+                  <p class="text-[10.5px] text-sage text-[#8FA899]">Clear all sections or load demo data</p>
                 </div>
               </div>
               <svg class="w-4 h-4 text-[#6F8779]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
@@ -2021,12 +2133,99 @@
       renderCurrentScreen();
     }
 
-    function resetDemoData() {
-      appState = structuredClone(defaultState);
+    function confirmSectionReset(section) {
+      closeAllModals();
+      const labels = {
+        all: 'All App Sections',
+        finance: 'Finance (Balance, Income & Expenses)',
+        tasks: 'Tasks List',
+        habits: 'Habits Tracker',
+        notes: 'Notes & Ideas',
+        insights: 'Insights & Progress Stats'
+      };
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      const modal = document.getElementById('form-modal');
+      modal.classList.remove('hidden');
+      modal.innerHTML = `
+        <h3 class="text-[16px] font-bold mb-2">Reset ${labels[section] || 'Section'}?</h3>
+        <p class="text-[12px] text-[#8FA899] mb-4 leading-relaxed">
+          Choose whether to clear this data to zero/empty or restore sample demo items.
+        </p>
+        <div class="space-y-2">
+          <button onclick="executeSectionReset('${section}', 'clear')" class="w-full py-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-xs font-bold text-rose-300 hover:bg-rose-500/30 transition">
+            Clear to Empty (₹0 / 0 items)
+          </button>
+          ${section === 'all' ? `
+            <button onclick="executeSectionReset('all', 'demo')" class="w-full py-2.5 rounded-xl bg-[#28D16C]/20 border border-[#28D16C]/40 text-xs font-bold text-[#A7F3D0] hover:bg-[#28D16C]/30 transition">
+              Load Sample Demo Data
+            </button>
+          ` : ''}
+          <button onclick="closeAllModals()" class="w-full py-2.5 rounded-xl bg-[#192920] text-xs font-semibold text-[#8FA899]">
+            Cancel
+          </button>
+        </div>
+      `;
+    }
+
+    function executeSectionReset(section, mode) {
+      if (section === 'all') {
+        const keepScreen = appState.currentScreen;
+        const keepDark = appState.darkMode;
+        appState = structuredClone(mode === 'demo' ? defaultState : cleanSlateState);
+        appState.currentScreen = keepScreen;
+        appState.darkMode = keepDark;
+      } else if (section === 'finance') {
+        appState.balance = 0;
+        appState.monthlyIncome = 0;
+        appState.transactions = [];
+        appState.categoryBase = { Food: 0, Travel: 0, Bills: 0, Others: 0 };
+      } else if (section === 'tasks') {
+        appState.tasks = [];
+      } else if (section === 'habits') {
+        appState.habits = [];
+      } else if (section === 'notes') {
+        appState.notes = [];
+      } else if (section === 'insights') {
+        appState.insightsData = structuredClone(cleanSlateState.insightsData);
+      }
       persistState();
-      applyThemeClass();
+      closeAllModals();
       renderCurrentScreen();
-      showToast('Default AURA data restored');
+      showToast(mode === 'demo' ? 'Demo data loaded' : `${section.toUpperCase()} reset to zero`);
+    }
+
+    function openFinanceSetupModal() {
+      closeAllModals();
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      const modal = document.getElementById('form-modal');
+      modal.classList.remove('hidden');
+      modal.innerHTML = `
+        <h3 class="text-[16px] font-bold mb-3">Set Balance & Income</h3>
+        <form onsubmit="saveFinanceSetup(event)" class="space-y-3">
+          <div>
+            <label class="block text-[11px] text-[#8FA899] mb-1">Current Balance (₹)</label>
+            <input id="fin-bal" type="number" min="0" value="${appState.balance}" required class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs text-white"/>
+          </div>
+          <div>
+            <label class="block text-[11px] text-[#8FA899] mb-1">Monthly Income (₹)</label>
+            <input id="fin-inc" type="number" min="0" value="${appState.monthlyIncome}" required class="w-full rounded-xl bg-[#0A130F] border border-[#233B2E] px-3.5 py-2 text-xs text-white"/>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button type="button" onclick="closeAllModals()" class="flex-1 py-2.5 rounded-xl bg-[#192920] text-xs font-semibold text-[#8FA899]">Cancel</button>
+            <button type="submit" class="flex-1 py-2.5 rounded-xl bg-[#28D16C] text-xs font-bold text-[#05180D]">Save</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function saveFinanceSetup(e) {
+      e.preventDefault();
+      appState.balance = Number(document.getElementById('fin-bal').value) || 0;
+      appState.monthlyIncome = Number(document.getElementById('fin-inc').value) || 0;
+      persistState();
+      closeAllModals();
+      renderCurrentScreen();
+      showToast('Balance & Income updated!');
     }
 
     // ==========================================

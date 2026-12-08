@@ -157,6 +157,7 @@
     .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
     .px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
     .px-7 { padding-left: 1.75rem; padding-right: 1.75rem; }
+    .py-0\.2 { padding-top: 0.1rem; padding-bottom: 0.1rem; }
     .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
     .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
     .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
@@ -394,6 +395,7 @@
     .bg-sky-500\/15 { background-color: rgba(14, 165, 233, 0.15); }
     .bg-purple-500\/15 { background-color: rgba(168, 85, 247, 0.15); }
     .bg-amber-400\/15 { background-color: rgba(251, 191, 36, 0.15); }
+    .bg-amber-500\/10 { background-color: rgba(245, 158, 11, 0.1); }
     .bg-amber-500\/15 { background-color: rgba(245, 158, 11, 0.15); }
     .bg-amber-500\/20 { background-color: rgba(245, 158, 11, 0.2); }
     .bg-indigo-500\/15 { background-color: rgba(99, 102, 241, 0.15); }
@@ -425,6 +427,7 @@
     .border-\[\#2AD87F\]\/30 { border-color: rgba(42, 216, 127, 0.3); }
     .border-\[\#2AD87F\]\/35 { border-color: rgba(42, 216, 127, 0.35); }
     .border-\[\#2AD87F\]\/40 { border-color: rgba(42, 216, 127, 0.4); }
+    .border-\[\#2AD87F\]\/45 { border-color: rgba(42, 216, 127, 0.45); }
     .border-emerald-400\/20 { border-color: rgba(52, 211, 153, 0.2); }
     .border-emerald-500\/20 { border-color: rgba(16, 185, 129, 0.2); }
     .border-emerald-500\/25 { border-color: rgba(16, 185, 129, 0.25); }
@@ -435,6 +438,7 @@
     .border-amber-500\/25 { border-color: rgba(245, 158, 11, 0.25); }
     .border-amber-500\/35 { border-color: rgba(245, 158, 11, 0.35); }
     .border-amber-500\/40 { border-color: rgba(245, 158, 11, 0.4); }
+    .border-rose-500\/20 { border-color: rgba(244, 63, 94, 0.2); }
     .border-rose-500\/25 { border-color: rgba(244, 63, 94, 0.25); }
     .border-rose-500\/30 { border-color: rgba(244, 63, 94, 0.3); }
     .border-rose-500\/35 { border-color: rgba(244, 63, 94, 0.35); }
@@ -643,7 +647,6 @@
       animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Striking Animated Daily Focus & Date Hero */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-4px); }
@@ -754,7 +757,6 @@
 
     <!-- ==================== SPLASH SCREEN OVERLAY ==================== -->
     <section id="splash-screen" onclick="enterApp()" class="cursor-pointer absolute inset-0 z-40 flex flex-col justify-between overflow-hidden bg-[#07130d] transition-opacity duration-500">
-      <!-- Atmospheric Night Mosque & Lake SVG Illustration -->
       <svg class="pointer-events-none absolute inset-0 w-full h-full object-cover" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="skyGlow" cx="50%" cy="32%" r="65%">
@@ -778,22 +780,14 @@
             <stop offset="100%" stop-color="#06160E" stop-opacity="0" />
           </radialGradient>
         </defs>
-
-        <!-- Background Sky -->
         <rect width="390" height="844" fill="url(#skyGlow)" />
-
-        <!-- Subtle Stars -->
         <g fill="#B7F7D4" opacity="0.55">
           <circle cx="52" cy="110" r="1.2" /><circle cx="115" cy="82" r="1" /><circle cx="290" cy="95" r="1.4" />
           <circle cx="342" cy="145" r="1" /><circle cx="74" cy="210" r="1.1" /><circle cx="322" cy="225" r="1.3" />
           <circle cx="165" cy="64" r="0.9" /><circle cx="242" cy="175" r="1.1" /><circle cx="44" cy="295" r="1" />
         </g>
-
-        <!-- Crescent Moon & Glow -->
         <circle cx="195" cy="525" r="115" fill="url(#moonHalo)" />
         <path d="M188 490 A32 32 0 1 0 222 536 A26 26 0 1 1 188 490 Z" fill="#FDE68A" opacity="0.92" />
-
-        <!-- Distant Mosque Silhouette -->
         <g fill="#081D13" opacity="0.92">
           <path d="M210 575 Q245 520 280 575 Z" />
           <rect x="243" y="532" width="4" height="14" />
@@ -807,8 +801,6 @@
           <path d="M133 548 L137.5 538 L142 548 Z" />
           <rect x="125" y="575" width="235" height="22" />
         </g>
-
-        <!-- Calm Lake & Reflection -->
         <rect x="0" y="595" width="390" height="249" fill="url(#lakeGrad)" />
         <ellipse cx="198" cy="645" rx="95" ry="52" fill="url(#waterMoon)" />
         <g stroke="#6EE7B7" stroke-opacity="0.22" stroke-width="1.2" stroke-linecap="round">
@@ -818,8 +810,6 @@
           <line x1="162" y1="654" x2="230" y2="654" />
           <line x1="180" y1="670" x2="212" y2="670" />
         </g>
-
-        <!-- Framing Palm Silhouettes -->
         <g fill="#040D08">
           <path d="M0 440 Q25 495 12 585 L0 585 Z" />
           <path d="M15 470 Q52 455 72 478 Q45 472 15 480 Z" />
@@ -829,8 +819,6 @@
           <path d="M375 482 Q336 468 316 490 Q344 484 375 492 Z" />
           <path d="M378 475 Q346 446 322 458 Q350 462 378 482 Z" />
         </g>
-
-        <!-- Foreground Rocky Ledge & Contemplative Figure Silhouette -->
         <path d="M0 645 Q65 642 115 665 Q148 678 132 692 Q90 704 42 715 L0 725 Z" fill="#040B07" />
         <g fill="#030805">
           <circle cx="95" cy="614" r="8.5" />
@@ -838,7 +826,6 @@
         </g>
       </svg>
 
-      <!-- Upper-Center Brand Emblem & Title -->
       <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-6 text-center pb-8">
         <div class="relative w-24 h-24 flex items-center justify-center aura-emblem-glow">
           <svg viewBox="0 0 140 140" class="w-full h-full overflow-visible">
@@ -855,34 +842,28 @@
             <path class="aura-leaf-sway" d="M 55 78 Q 76 62 100 66 Q 84 85 55 78 Z" fill="#3EE892" />
           </svg>
         </div>
-
         <h1 class="splash-title mt-5">AURA</h1>
         <p class="splash-tagline mt-3">
           Plan <span class="mx-1.5 text-[#2AD87F]">•</span> Focus <span class="mx-1.5 text-[#2AD87F]">•</span> Grow
         </p>
       </div>
 
-      <!-- Bottom Quote, Outlined Pill Button & Home Indicator Bar -->
       <div class="relative z-10 flex flex-col items-center pb-6 px-8 text-center">
         <p class="splash-quote">
           “A better you.<br />A brighter tomorrow.”
         </p>
-
         <button onclick="event.stopPropagation(); enterApp();" class="splash-enter-btn mt-4 px-7 py-2.5 rounded-full text-emerald-100 uppercase inline-flex items-center gap-2 active:scale-95 transition">
           <span>ENTER AURA</span>
           <span class="text-[#2AD87F] text-sm leading-none">→</span>
         </button>
-
         <div class="w-24 h-1 rounded-full bg-[#2AD87F]/55 mt-5"></div>
       </div>
     </section>
 
     <!-- ==================== SCROLLABLE SCREEN VIEWPORT ==================== -->
-    <div id="screen-container" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-36">
-      <!-- Dynamic Screen Content Injected Here -->
-    </div>
+    <div id="screen-container" class="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-36"></div>
 
-    <!-- Floating Quick-Access AI Assistant Pill (Always reachable on every screen) -->
+    <!-- Floating Quick-Access AI Assistant Pill -->
     <button id="floating-ai-btn" onclick="navigate('ai')" aria-label="Open AURA AI Assistant" class="fixed bottom-24 right-4 z-30 px-3.5 py-2.5 rounded-full bg-[#112B1E]/95 hover:bg-[#163827] border border-[#2AD87F]/50 text-[#2AD87F] text-xs font-bold shadow-glow backdrop-blur-md flex items-center gap-1.5 active:scale-95 transition">
       <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4.3 10.7l5.8-1.9L12 3z"/><path d="M19 3v3M20.5 4.5h-3"/></svg>
       <span>Ask AI</span>
@@ -907,7 +888,6 @@
         <span class="text-[10px] font-medium">Finance</span>
       </button>
 
-      <!-- Center Raised Green + Button -->
       <button onclick="openQuickAddModal()" aria-label="Quick Add" class="-mt-5 w-12 h-12 rounded-full bg-[#2AD87F] text-[#05120B] flex items-center justify-center shadow-fab active:scale-95 transition">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
           <path d="M12 5v14M5 12h14" />
@@ -936,18 +916,15 @@
     <!-- ==================== MODALS & BOTTOM SHEETS ==================== -->
     <div id="modal-backdrop" onclick="closeAllModals()" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm transition-opacity"></div>
 
-    <!-- Quick Add & More Menu Bottom Sheet -->
     <div id="quick-add-sheet" class="hidden absolute bottom-0 left-0 right-0 z-50 bg-[#111E17] border-t border-white/10 rounded-t-3xl p-5 pb-6 shadow-2xl">
       <div class="w-10 h-1 rounded-full bg-white/20 mx-auto mb-4"></div>
       <div id="sheet-content"></div>
     </div>
 
-    <!-- Dynamic Form Modal -->
     <div id="form-modal" class="hidden absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[86%] max-w-[360px] bg-[#132019] border border-white/15 rounded-3xl p-5 shadow-2xl">
       <div id="form-modal-content"></div>
     </div>
 
-    <!-- Global Search Modal -->
     <div id="search-modal" class="hidden fixed inset-0 z-50 bg-[#050C08]/80 backdrop-blur-sm flex items-start justify-center p-4 pt-12">
       <div class="w-full max-w-[390px] rounded-3xl bg-[#132019] border border-white/15 p-4 shadow-2xl">
         <div class="flex items-center gap-2.5 bg-[#0C1812] border border-white/10 rounded-2xl px-3.5 py-2.5">
@@ -961,13 +938,11 @@
       </div>
     </div>
 
-    <!-- 6-Second Undo Toast -->
     <div id="undo-toast" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[380px] rounded-2xl bg-[#16261E] border border-[#2AD87F]/40 px-4 py-3 shadow-2xl flex items-center justify-between gap-3">
       <span id="undo-toast-text" class="text-xs text-white truncate">Item deleted</span>
       <button onclick="undoLastDelete()" class="px-3 py-1 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold shrink-0">Undo</button>
     </div>
 
-    <!-- PIN Lock Screen Overlay -->
     <div id="pin-lock-overlay" class="hidden fixed inset-0 z-50 bg-[#070D0A] flex flex-col items-center justify-center p-6 text-center">
       <div class="w-12 h-12 rounded-2xl bg-[#2AD87F]/15 border border-[#2AD87F]/30 flex items-center justify-center text-[#2AD87F] mb-3">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -997,12 +972,10 @@
         <button onclick="clearPinKey()" class="h-12 rounded-2xl bg-white/5 text-xs font-medium text-[#849A8E] active:scale-95">Clear</button>
       </div>
 
-      <!-- Forgot PIN Trigger -->
       <button id="forgot-pin-btn" type="button" onclick="toggleForgotPinPanel(true)" class="mt-5 text-xs font-semibold text-[#2AD87F] hover:underline">
         Forgot PIN?
       </button>
 
-      <!-- Recovery Panel -->
       <div id="forgot-pin-panel" class="hidden w-full max-w-[300px] mt-4 rounded-2xl bg-[#132019] border border-white/10 p-4 text-left space-y-3">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-white">Recover PIN</span>
@@ -1012,7 +985,6 @@
       </div>
     </div>
 
-    <!-- Toast Notification Banner -->
     <div id="toast" class="hidden absolute top-10 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#182E22] border border-[#2AD87F]/40 text-xs font-medium text-emerald-100 shadow-lg whitespace-nowrap">
       Action completed
     </div>
@@ -1073,6 +1045,7 @@
           Others: 1500
         },
         transactions: [],
+        expectedItems: [],
         debtsCredits: [],
         tasks: [],
         habits: [],
@@ -1098,35 +1071,34 @@
         income: 15000,
         monthlyBars: [28, 36, 42, 48, 56, 65, 76, 94],
         transactions: [
-          { id: 1, title: 'Lunch', category: 'Food', amount: 120, time: 'Today • 1:12 PM', repeat: 'none' },
-          { id: 2, title: 'Bus Travel', category: 'Travel', amount: 40, time: 'Today • 8:30 AM', repeat: 'daily' },
-          { id: 3, title: 'Groceries & Fruits', category: 'Food', amount: 2330, time: 'Yesterday', repeat: 'weekly' },
-          { id: 4, title: 'Fiber Internet', category: 'Bills', amount: 1000, time: 'Dec 03', repeat: 'monthly' },
-          { id: 5, title: 'Metro & Cab', category: 'Travel', amount: 1210, time: 'Dec 02', repeat: 'none' },
-          { id: 6, title: 'Books & Stationery', category: 'Others', amount: 1050, time: 'Dec 01', repeat: 'none' }
+          { id: 1, type: 'expense', title: 'Lunch', category: 'Food', amount: 120, date: getTodayISO(), time: 'Today • 1:12 PM', repeat: 'none' },
+          { id: 2, type: 'expense', title: 'Bus Travel', category: 'Travel', amount: 40, date: getTodayISO(), time: 'Today • 8:30 AM', repeat: 'daily' },
+          { id: 3, type: 'expense', title: 'Groceries & Fruits', category: 'Food', amount: 2330, date: getOffsetDateISO(-1), time: 'Yesterday', repeat: 'weekly' },
+          { id: 4, type: 'expense', title: 'Fiber Internet', category: 'Bills', amount: 1000, date: getOffsetDateISO(-3), time: 'Dec 05', repeat: 'monthly' }
+        ],
+        expectedItems: [
+          { id: 201, kind: 'income', title: 'Client Retainer Payout', category: 'Freelance', amount: 12000, expectedDate: getOffsetDateISO(4), completed: false },
+          { id: 202, kind: 'expense', title: 'Apartment Rent & Maintenance', category: 'Bills', amount: 6500, expectedDate: getOffsetDateISO(6), completed: false },
+          { id: 203, kind: 'expense', title: 'Electricity & Water Bill', category: 'Bills', amount: 1150, expectedDate: getOffsetDateISO(9), completed: false }
         ],
         debtsCredits: [
           { id: 101, kind: 'credit', title: 'Lent to Rahul', person: 'Rahul', amount: 1500, dueDate: getOffsetDateISO(3), settled: false },
-          { id: 102, kind: 'debt', title: 'Bike Service Balance', person: 'Auto Care', amount: 850, dueDate: getOffsetDateISO(5), settled: false },
-          { id: 103, kind: 'upcoming', title: 'Electricity Bill Due', person: 'KSEB', amount: 1200, dueDate: getOffsetDateISO(7), settled: false }
+          { id: 102, kind: 'debt', title: 'Bike Service Balance', person: 'Auto Care', amount: 850, dueDate: getOffsetDateISO(5), settled: false }
         ],
         tasks: [
           { id: 1, title: 'Exercise for 15 min', time: '08:00 AM', dueDate: getTodayISO(), folder: 'Personal', phone: '', note: '', steps: [{ id: 101, text: '5 min warm-up stretch', done: true }, { id: 102, text: '10 min cardio', done: true }], done: true, badge: 'none', group: 'Today', repeat: 'daily' },
           { id: 2, title: 'Read 20 pages', time: '10:00 AM', dueDate: getTodayISO(), folder: 'Study', phone: '', note: '', steps: [{ id: 201, text: 'Chapter 4 summary', done: false }], done: false, badge: 'star', group: 'Today', repeat: 'daily' },
           { id: 3, title: 'Finish project draft', time: '01:00 PM', dueDate: getTodayISO(), folder: 'Work', phone: '', note: 'Send PDF summary to team', steps: [{ id: 301, text: 'Review metrics', done: true }, { id: 302, text: 'Export final PDF', done: false }], done: false, badge: 'urgent', group: 'Today', repeat: 'none' },
-          { id: 4, title: 'Call supplier regarding order', time: '04:30 PM', dueDate: getTodayISO(), folder: 'Call', phone: '+91 98765 43210', note: 'Confirm Friday delivery slot', steps: [{ id: 401, text: 'Ask about invoice #402', done: false }, { id: 402, text: 'Confirm delivery address', done: false }], done: false, badge: 'star', group: 'Today', repeat: 'none' },
-          { id: 5, title: 'Review monthly savings goal', time: '09:00 AM', dueDate: getOffsetDateISO(2), folder: 'Work', phone: '', note: '', steps: [], done: false, badge: 'star', group: 'Upcoming', repeat: 'monthly' }
+          { id: 4, title: 'Call supplier regarding order', time: '04:30 PM', dueDate: getTodayISO(), folder: 'Call', phone: '+91 98765 43210', note: 'Confirm Friday delivery slot', steps: [{ id: 401, text: 'Ask about invoice #402', done: false }, { id: 402, text: 'Confirm delivery address', done: false }], done: false, badge: 'star', group: 'Today', repeat: 'none' }
         ],
         habits: [
           { id: 1, title: 'Exercise 15 min', streak: '7/7 days', done: true, icon: 'dumbbell', rate: 92 },
           { id: 2, title: 'Read Book', streak: '5/7 days', done: false, icon: 'book', rate: 78 },
-          { id: 3, title: 'Drink 2L Water', streak: '7/7 days', done: true, icon: 'water', rate: 95 },
-          { id: 4, title: 'Meditate', streak: '3/7 days', done: false, icon: 'meditate', rate: 64 }
+          { id: 3, title: 'Drink 2L Water', streak: '7/7 days', done: true, icon: 'water', rate: 95 }
         ],
         notes: [
           { id: 1, title: 'Business Ideas', body: 'Create a Malayalam learning toy for kids with interactive audio.', tag: 'Ideas', date: 'Today • 4:20 PM', icon: 'bulb' },
-          { id: 2, title: 'Study Notes', body: 'Islamic theology & AI — key ethical points to explore.', tag: 'Journal', date: 'Yesterday', icon: 'book' },
-          { id: 3, title: 'Personal', body: 'Be consistent. Small daily steps compound into real growth.', tag: 'Journal', date: 'Nov 30', icon: 'pencil' }
+          { id: 2, title: 'Personal', body: 'Be consistent. Small daily steps compound into real growth.', tag: 'Journal', date: 'Nov 30', icon: 'pencil' }
         ],
         goals: [
           { id: 1, title: 'New laptop', saved: 18500, target: 65000, deadline: 'Aug 2027' }
@@ -1249,7 +1221,6 @@
       }
     }
 
-    // Category Colors & Icons (Clean Vector SVGs)
     const categoryMeta = {
       Food: {
         color: '#FB923C',
@@ -1316,8 +1287,10 @@
       if (!isoDate) return 'Today';
       const today = getTodayISO();
       const tomorrow = getOffsetDateISO(1);
+      const yesterday = getOffsetDateISO(-1);
       if (isoDate === today) return 'Today';
       if (isoDate === tomorrow) return 'Tomorrow';
+      if (isoDate === yesterday) return 'Yesterday';
       const parsed = new Date(isoDate + 'T00:00:00');
       if (isNaN(parsed.getTime())) return isoDate;
       return parsed.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
@@ -1425,9 +1398,6 @@
       document.documentElement.style.setProperty('--aura-accent', color);
     }
 
-    /* ==========================================================================
-       SPLASH & NAVIGATION CONTROLLER
-       ========================================================================== */
     function enterApp() {
       const splash = document.getElementById('splash-screen');
       if (!splash) return;
@@ -1487,9 +1457,6 @@
       window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
     }
 
-    /* ==========================================================================
-       SCREEN RENDERERS
-       ========================================================================== */
     function renderScreen() {
       const container = document.getElementById('screen-container');
       if (!container) return;
@@ -1541,7 +1508,6 @@
       const alerts = getBudgetAlerts();
 
       return `
-        <!-- Top Greeting Header + AI & Search Buttons -->
         <header class="flex items-center justify-between pt-1">
           <div>
             <p class="text-xs text-[#849A8E]">${state.profile.greeting || 'Assalamu Alaikum,'}</p>
@@ -1571,9 +1537,7 @@
             ${alerts.slice(0, 2).map(a => `
               <div onclick="state.financeTab='Budgets'; navigate('finance')" class="cursor-pointer rounded-2xl p-3 border flex items-center justify-between gap-2 ${a.over ? 'bg-rose-500/15 border-rose-500/50 text-rose-200' : 'bg-amber-500/15 border-amber-500/40 text-amber-200'}">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${a.over ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-400'}">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                  </span>
+                  <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${a.over ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-400'}">!</span>
                   <div class="min-w-0">
                     <div class="text-xs font-semibold truncate">${a.cat} budget at ${a.pct}%</div>
                     <div class="text-[11px] opacity-80">${state.profile.currency || '₹'}${a.spent.toLocaleString()} of ${state.profile.currency || '₹'}${a.limit.toLocaleString()}</div>
@@ -1585,7 +1549,6 @@
           </div>
         ` : ''}
 
-        <!-- Animated Date & Daily Tasks Hero Card -->
         <div class="relative overflow-hidden rounded-3xl p-4 pb-6 bg-gradient-to-b from-[#0E2619] to-[#08160E] border border-[#2AD87F]/30 shadow-lg">
           <div class="hero-aurora pointer-events-none absolute -right-6 -top-6 w-32 h-32 rounded-full bg-[#2AD87F]/15 blur-xl"></div>
 
@@ -1664,7 +1627,6 @@
                   <div class="flex items-center gap-1.5 shrink-0">
                     ${cleanTel ? `
                       <a href="tel:${cleanTel}" onclick="event.stopPropagation()" aria-label="Call ${t.phone}" class="px-2 py-1 rounded-lg bg-[#2AD87F]/20 border border-[#2AD87F]/40 text-[#2AD87F] text-[10px] font-bold flex items-center gap-1">
-                        <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                         Call
                       </a>
                     ` : ''}
@@ -1695,7 +1657,6 @@
           </svg>
         </div>
 
-        <!-- 3 Mini Metric Cards -->
         <div class="grid grid-cols-3 gap-2.5">
           <button onclick="navigate('tasks')" class="rounded-2xl bg-[#132019] border border-white/5 p-3 flex flex-col items-start text-left active:scale-95 transition">
             <div class="w-7 h-7 rounded-full bg-emerald-500/15 flex items-center justify-center text-[#2AD87F] mb-2">
@@ -1722,7 +1683,6 @@
           </button>
         </div>
 
-        <!-- Quick Access Section -->
         <div>
           <div class="flex items-center justify-between mb-2.5">
             <h2 class="text-sm font-semibold text-white">Quick Access</h2>
@@ -1762,7 +1722,6 @@
           </div>
         </div>
 
-        <!-- Daily Inspiration Sprout Card -->
         <div onclick="navigate('insights')" class="cursor-pointer relative overflow-hidden rounded-2xl p-4 bg-gradient-to-r from-[#163620] via-[#214B24] to-[#2F5B28] border border-emerald-500/20 flex items-center justify-between">
           <div class="relative z-10">
             <p class="font-serif italic text-base text-white leading-snug">
@@ -1770,7 +1729,6 @@
               <span class="text-[#6EE7B7] not-italic font-sans font-semibold text-sm">Big changes!”</span>
             </p>
           </div>
-
           <div class="flex items-center gap-2 shrink-0">
             <svg class="w-16 h-14" viewBox="0 0 72 56" fill="none">
               <path d="M6 52 Q36 38 66 52 Z" fill="#3E2723" />
@@ -1785,15 +1743,27 @@
       `;
     }
 
-    /* SCREEN 3: FINANCE */
+    /* SCREEN 3: FINANCE (HIGHLIGHTED BALANCE & EXPENSES, DATE-BASED LOGGING & EXPECTED CASHFLOW) */
     function renderFinanceScreen() {
       const expenseTx = state.transactions.filter(t => t.type !== 'income');
       const incomeTx = state.transactions.filter(t => t.type === 'income');
       const totalSpent = expenseTx.reduce((acc, t) => acc + t.amount, 0);
       const loggedIncome = incomeTx.reduce((acc, t) => acc + t.amount, 0);
       const totalIncomeDisplay = Math.max(state.income, loggedIncome);
-      const savings = Math.max(0, totalIncomeDisplay - totalSpent);
       const cur = state.profile.currency || '₹';
+
+      const expectedList = state.expectedItems || [];
+      const pendingExpected = expectedList.filter(x => !x.completed);
+      const expectedIncomeTotal = pendingExpected.filter(x => x.kind === 'income').reduce((s, x) => s + x.amount, 0);
+      const expectedExpenseTotal = pendingExpected.filter(x => x.kind === 'expense').reduce((s, x) => s + x.amount, 0);
+      const projectedBalance = state.balance + expectedIncomeTotal - expectedExpenseTotal;
+
+      const sortedTransactions = [...state.transactions].sort((a, b) => {
+        const da = a.date || getTodayISO();
+        const db = b.date || getTodayISO();
+        if (db !== da) return db.localeCompare(da);
+        return (b.id || 0) - (a.id || 0);
+      });
 
       const cats = ['Food', 'Travel', 'Bills', 'Others'];
       const catTotals = {};
@@ -1832,14 +1802,50 @@
           </div>
         </header>
 
+        <!-- Highlighted Balance & Total Expenses Hero Cards -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div onclick="openBudgetEditModal()" class="cursor-pointer rounded-3xl p-4 bg-gradient-to-br from-[#16422B] via-[#0F2C1D] to-[#0A1E13] border border-[#2AD87F]/45 shadow-lg flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#2AD87F]">Current Balance</span>
+              <span class="w-6 h-6 rounded-lg bg-[#2AD87F]/20 text-[#2AD87F] flex items-center justify-center text-xs font-bold">${cur}</span>
+            </div>
+            <div class="mt-2">
+              <div class="text-2xl font-extrabold text-white tracking-tight">${cur}${state.balance.toLocaleString()}</div>
+              <div class="text-[10px] text-emerald-200/80 mt-0.5">Projected: <strong class="text-[#2AD87F]">${cur}${projectedBalance.toLocaleString()}</strong></div>
+            </div>
+          </div>
+
+          <div onclick="setFinanceTab('History')" class="cursor-pointer rounded-3xl p-4 bg-gradient-to-b from-[#231419] to-[#140D10] border border-rose-500/40 shadow-lg flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400">Total Expenses</span>
+              <span class="px-1.5 py-0.5 rounded-md bg-rose-500/20 text-rose-400 text-[9px] font-bold">${expenseTx.length}</span>
+            </div>
+            <div class="mt-2">
+              <div class="text-2xl font-extrabold text-rose-400 tracking-tight">${cur}${totalSpent.toLocaleString()}</div>
+              <div class="text-[10px] text-[#849A8E] mt-0.5">Income: <strong class="text-white">${cur}${totalIncomeDisplay.toLocaleString()}</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Action Strip -->
+        <div class="grid grid-cols-3 gap-2">
+          <button onclick="openFormModal('expense')" class="py-2.5 px-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/20 border border-rose-500/35 text-xs font-bold text-rose-400 flex items-center justify-center gap-1 active:scale-95 transition">
+            <span>- Expense</span>
+          </button>
+          <button onclick="openFormModal('income')" class="py-2.5 px-2 rounded-2xl bg-[#2AD87F] text-[#05120B] text-xs font-bold shadow-glow flex items-center justify-center gap-1 active:scale-95 transition">
+            <span>+ Income</span>
+          </button>
+          <button onclick="openFormModal('expected')" class="py-2.5 px-2 rounded-2xl bg-sky-500/15 hover:bg-sky-500/20 border border-sky-500/25 text-xs font-bold text-sky-400 flex items-center justify-center gap-1 active:scale-95 transition">
+            <span>+ Expected</span>
+          </button>
+        </div>
+
         ${alerts.length > 0 ? `
           <div class="space-y-2">
             ${alerts.map(a => `
               <div class="rounded-2xl p-3 border flex items-center justify-between gap-2 ${a.over ? 'bg-rose-500/15 border-rose-500/50 text-rose-200' : 'bg-amber-500/15 border-amber-500/40 text-amber-200'}">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${a.over ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-400'}">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                  </span>
+                  <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 ${a.over ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-400'}">!</span>
                   <div class="min-w-0">
                     <div class="text-xs font-semibold truncate">${a.cat} budget ${a.over ? 'exceeded' : 'warning'} (${a.pct}%)</div>
                     <div class="text-[11px] opacity-80">${cur}${a.spent.toLocaleString()} spent of ${cur}${a.limit.toLocaleString()}</div>
@@ -1851,61 +1857,119 @@
           </div>
         ` : ''}
 
-        <div class="grid grid-cols-4 gap-1.5">
-          ${['Overview', 'Transactions', 'Budgets', 'Debts & Due'].map(tab => `
-            <button onclick="setFinanceTab('${tab}')" class="py-1.5 px-1 rounded-full text-[11px] font-medium transition truncate ${state.financeTab === tab ? 'bg-[#2AD87F] text-[#05120B] font-semibold' : 'bg-[#132019] text-[#849A8E]'}">
+        <!-- Rearranged 5-Section Finance Tabs -->
+        <div class="grid grid-cols-5 gap-1">
+          ${['Overview', 'Expected', 'History', 'Budgets', 'Debts'].map(tab => `
+            <button onclick="setFinanceTab('${tab}')" class="py-1.5 px-1 rounded-full text-[10px] font-semibold transition truncate ${state.financeTab === tab ? 'bg-[#2AD87F] text-[#05120B] font-bold' : 'bg-[#132019] text-[#849A8E]'}">
               ${tab}
             </button>
           `).join('')}
         </div>
 
-        ${state.financeTab === 'Debts & Due' ? (() => {
+        ${state.financeTab === 'Expected' ? (() => {
+          const expIncItems = expectedList.filter(x => x.kind === 'income');
+          const expExpItems = expectedList.filter(x => x.kind === 'expense');
+          return `
+            <div class="rounded-3xl bg-[#132019] border border-white/10 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="text-sm font-bold text-white">Expected Cashflow</h2>
+                  <p class="text-[11px] text-[#849A8E]">Upcoming income &amp; planned expenses</p>
+                </div>
+                <button onclick="openFormModal('expected')" class="px-3 py-1.5 rounded-full bg-[#2AD87F] text-[#05120B] text-[11px] font-bold shadow-glow">+ Add Expected</button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/25 p-3">
+                  <div class="text-[10px] font-bold uppercase text-[#2AD87F]">Expected Income</div>
+                  <div class="text-lg font-extrabold text-white mt-0.5">+${cur}${expectedIncomeTotal.toLocaleString()}</div>
+                  <div class="text-[10px] text-[#849A8E]">${expIncItems.filter(x => !x.completed).length} pending</div>
+                </div>
+                <div class="rounded-2xl bg-amber-500/10 border border-amber-500/25 p-3">
+                  <div class="text-[10px] font-bold uppercase text-amber-400">Expected Expense</div>
+                  <div class="text-lg font-extrabold text-white mt-0.5">-${cur}${expectedExpenseTotal.toLocaleString()}</div>
+                  <div class="text-[10px] text-[#849A8E]">${expExpItems.filter(x => !x.completed).length} pending</div>
+                </div>
+              </div>
+            </div>
+
+            ${expectedList.length === 0 ? `
+              <div class="rounded-2xl bg-[#132019] border border-white/5 p-8 text-center">
+                <p class="text-xs text-[#849A8E]">No expected income or expenses scheduled yet.</p>
+                <button onclick="openFormModal('expected')" class="mt-3 px-4 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">+ Add Expected Income / Expense</button>
+              </div>
+            ` : `
+              <div class="space-y-2.5">
+                ${[...expectedList].sort((a, b) => (a.expectedDate || '9999').localeCompare(b.expectedDate || '9999')).map(item => {
+                  const isInc = item.kind === 'income';
+                  return `
+                    <div class="rounded-2xl bg-[#132019] border ${item.completed ? 'border-white/5 opacity-60' : isInc ? 'border-emerald-500/25' : 'border-amber-500/25'} p-3.5 flex items-center justify-between gap-2.5">
+                      <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="px-2 py-0.5 rounded-md text-[9px] font-bold uppercase ${isInc ? 'bg-emerald-500/15 text-[#2AD87F]' : 'bg-amber-500/15 text-amber-400'}">
+                            ${isInc ? 'Expected Income' : 'Expected Expense'}
+                          </span>
+                          <span class="text-[10px] text-[#849A8E]">Date: ${formatTaskDateLabel(item.expectedDate)}</span>
+                        </div>
+                        <div class="text-xs font-bold text-white mt-1 truncate ${item.completed ? 'line-through text-[#849A8E]' : ''}">${item.title}</div>
+                        <div class="text-[10px] text-[#849A8E] mt-0.5">Category: ${item.category}</div>
+                      </div>
+
+                      <div class="flex flex-col items-end gap-1.5 shrink-0">
+                        <span class="text-xs font-extrabold ${isInc ? 'text-[#2AD87F]' : 'text-amber-400'}">
+                          ${isInc ? '+' : '-'}${cur}${item.amount.toLocaleString()}
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                          ${!item.completed ? `
+                            <button onclick="completeExpectedItem(${item.id})" class="px-2.5 py-1 rounded-lg bg-[#2AD87F]/20 border border-[#2AD87F]/40 text-[#2AD87F] text-[10px] font-bold">
+                              ${isInc ? 'Received ✓' : 'Log Paid ✓'}
+                            </button>
+                          ` : `
+                            <span class="text-[10px] font-semibold text-[#2AD87F]">Logged ✓</span>
+                          `}
+                          <button onclick="deleteExpectedItem(${item.id})" aria-label="Delete" class="p-1 text-zinc-500 hover:text-rose-400 text-xs">✕</button>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            `}
+          `;
+        })() : (state.financeTab === 'Debts' || state.financeTab === 'Debts & Due') ? (() => {
           const items = state.debtsCredits || [];
           const activeItems = items.filter(x => !x.settled);
           const totalCredit = activeItems.filter(x => x.kind === 'credit').reduce((s, x) => s + x.amount, 0);
           const totalDebt = activeItems.filter(x => x.kind === 'debt').reduce((s, x) => s + x.amount, 0);
-          const totalUpcoming = activeItems.filter(x => x.kind === 'upcoming').reduce((s, x) => s + x.amount, 0);
 
           return `
-            <div class="grid grid-cols-3 gap-2">
+            <div class="grid grid-cols-2 gap-2.5">
               <div class="rounded-2xl bg-[#132019] border border-emerald-500/25 p-3">
-                <div class="text-[10px] font-semibold text-[#2AD87F] uppercase">To Receive</div>
-                <div class="text-sm font-bold text-white mt-0.5">${cur}${totalCredit.toLocaleString()}</div>
-                <div class="text-[9px] text-[#849A8E]">Credit owed</div>
+                <div class="text-[10px] font-semibold text-[#2AD87F] uppercase">Credit (To Receive)</div>
+                <div class="text-base font-bold text-white mt-0.5">${cur}${totalCredit.toLocaleString()}</div>
               </div>
               <div class="rounded-2xl bg-[#132019] border border-rose-500/25 p-3">
-                <div class="text-[10px] font-semibold text-rose-400 uppercase">To Pay</div>
-                <div class="text-sm font-bold text-white mt-0.5">${cur}${totalDebt.toLocaleString()}</div>
-                <div class="text-[9px] text-[#849A8E]">Debt owed</div>
-              </div>
-              <div class="rounded-2xl bg-[#132019] border border-amber-500/25 p-3">
-                <div class="text-[10px] font-semibold text-amber-400 uppercase">Upcoming</div>
-                <div class="text-sm font-bold text-white mt-0.5">${cur}${totalUpcoming.toLocaleString()}</div>
-                <div class="text-[9px] text-[#849A8E]">Planned bills</div>
+                <div class="text-[10px] font-semibold text-rose-400 uppercase">Debt (To Pay)</div>
+                <div class="text-base font-bold text-white mt-0.5">${cur}${totalDebt.toLocaleString()}</div>
               </div>
             </div>
 
             <div class="flex items-center justify-between">
-              <h2 class="text-sm font-semibold text-white">Debts, Credits &amp; Upcoming</h2>
-              <button onclick="openFormModal('debtCredit')" class="px-3 py-1.5 rounded-full bg-[#2AD87F] text-[#05120B] text-[11px] font-bold shadow-glow">+ Add Entry</button>
+              <h2 class="text-sm font-semibold text-white">Debts &amp; Credits</h2>
+              <button onclick="openFormModal('debtCredit')" class="px-3 py-1.5 rounded-full bg-[#2AD87F] text-[#05120B] text-[11px] font-bold shadow-glow">+ Add Debt/Credit</button>
             </div>
 
             ${items.length === 0 ? `
               <div class="rounded-2xl bg-[#132019] border border-white/5 p-8 text-center">
-                <p class="text-xs text-[#849A8E]">Track money lent (Credit), money borrowed (Debt), and upcoming bills here.</p>
+                <p class="text-xs text-[#849A8E]">Track money lent (Credit) or borrowed (Debt) here.</p>
                 <button onclick="openFormModal('debtCredit')" class="mt-3 px-4 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-semibold">+ Add First Entry</button>
               </div>
             ` : `
               <div class="space-y-2.5">
                 ${items.map(dc => {
                   const isCredit = dc.kind === 'credit';
-                  const isDebt = dc.kind === 'debt';
-                  const badgeLabel = isCredit ? 'Credit (To Receive)' : isDebt ? 'Debt (To Pay)' : 'Upcoming Expense';
-                  const badgeClass = isCredit
-                    ? 'bg-emerald-500/15 text-[#2AD87F]'
-                    : isDebt
-                      ? 'bg-rose-500/15 text-rose-400'
-                      : 'bg-amber-500/15 text-amber-400';
+                  const badgeLabel = isCredit ? 'Credit (To Receive)' : 'Debt (To Pay)';
+                  const badgeClass = isCredit ? 'bg-emerald-500/15 text-[#2AD87F]' : 'bg-rose-500/15 text-rose-400';
                   const dueLabel = dc.dueDate ? formatTaskDateLabel(dc.dueDate) : 'No due date';
                   return `
                     <div class="rounded-2xl bg-[#132019] border ${dc.settled ? 'border-white/5 opacity-60' : 'border-white/10'} p-3.5 flex items-center justify-between gap-2.5">
@@ -1915,11 +1979,11 @@
                           <span class="text-[10px] text-[#849A8E]">Due: ${dueLabel}</span>
                         </div>
                         <div class="text-xs font-bold text-white mt-1 truncate ${dc.settled ? 'line-through text-[#849A8E]' : ''}">${dc.title}</div>
-                        ${dc.person ? `<div class="text-[10px] text-[#849A8E] mt-0.5">Person / Payee: <span class="text-white/80">${dc.person}</span></div>` : ''}
+                        ${dc.person ? `<div class="text-[10px] text-[#849A8E] mt-0.5">Person: <span class="text-white/80">${dc.person}</span></div>` : ''}
                       </div>
 
                       <div class="flex flex-col items-end gap-1.5 shrink-0">
-                        <span class="text-xs font-bold ${isCredit ? 'text-[#2AD87F]' : isDebt ? 'text-rose-400' : 'text-amber-400'}">
+                        <span class="text-xs font-bold ${isCredit ? 'text-[#2AD87F]' : 'text-rose-400'}">
                           ${isCredit ? '+' : '-'}${cur}${dc.amount.toLocaleString()}
                         </span>
                         <div class="flex items-center gap-1.5">
@@ -2011,66 +2075,53 @@
               }).join('')}
             </div>
           `;
-        })() : state.financeTab === 'Transactions' ? `
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <h2 class="text-sm font-semibold text-white">All Transactions (${state.transactions.length})</h2>
-              <div class="flex items-center gap-2">
-                <button onclick="openFormModal('income')" class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-[11px] text-[#2AD87F] font-semibold">+ Income</button>
-                <button onclick="openFormModal('expense')" class="px-2.5 py-1 rounded-full bg-rose-500/15 text-[11px] text-rose-400 font-semibold">+ Expense</button>
-              </div>
-            </div>
-            ${state.transactions.length === 0 ? `
-              <div class="rounded-2xl bg-[#132019] border border-white/5 p-8 text-center">
-                <p class="text-xs text-[#849A8E]">No transactions recorded yet.</p>
-                <div class="flex justify-center gap-2 mt-3">
-                  <button onclick="openFormModal('income')" class="px-4 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-[#2AD87F] text-xs font-semibold">+ Add Income</button>
-                  <button onclick="openFormModal('expense')" class="px-4 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-semibold">+ Add Expense</button>
-                </div>
-              </div>
-            ` : state.transactions.map(t => renderTransactionRow(t)).join('')}
-          </div>
-        ` : `
-          <div class="rounded-3xl bg-[#132019] border border-white/5 p-4">
-            <div class="flex items-center justify-between">
-              <p class="text-xs text-[#849A8E]">This Month Spending</p>
-              <span class="text-[11px] text-[#849A8E]">Balance: <strong class="text-white">${cur}${state.balance.toLocaleString()}</strong></span>
-            </div>
-            <div class="flex items-center justify-between gap-2 mt-1">
-              <div class="flex items-baseline gap-2.5">
-                <span class="text-3xl font-bold text-white">${cur}${totalSpent.toLocaleString()}</span>
-                <span class="text-xs font-semibold text-[#2AD87F]">${expenseTx.length} expenses</span>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button onclick="openFormModal('income')" class="px-2.5 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-[11px] font-bold text-[#2AD87F] active:scale-95 transition">+ Income</button>
-                <button onclick="openFormModal('expense')" class="px-2.5 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-[11px] font-bold text-rose-400 active:scale-95 transition">- Expense</button>
-              </div>
-            </div>
+        })() : (state.financeTab === 'History' || state.financeTab === 'Transactions') ? (() => {
+          const groups = {};
+          sortedTransactions.forEach(t => {
+            const dKey = t.date || getTodayISO();
+            if (!groups[dKey]) groups[dKey] = [];
+            groups[dKey].push(t);
+          });
+          const dateKeys = Object.keys(groups);
 
-            <div class="flex items-end justify-between gap-2 h-20 mt-4 px-1">
-              ${state.monthlyBars.map((val, idx) => `
-                <div class="flex-1 flex flex-col items-center justify-end h-full">
-                  <div class="w-full rounded-t-md bg-gradient-to-t from-[#137C46] to-[#2AD87F] transition-all duration-300" style="height: ${Math.max(val, 6)}%; opacity: ${val > 0 ? 0.55 + (idx * 0.06) : 0.2}"></div>
+          return `
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="text-sm font-semibold text-white">Date-Wise History (${sortedTransactions.length})</h2>
+                <button onclick="openFormModal('expense')" class="px-2.5 py-1 rounded-full bg-rose-500/15 text-[11px] text-rose-400 font-semibold">+ Add by Date</button>
+              </div>
+              ${sortedTransactions.length === 0 ? `
+                <div class="rounded-2xl bg-[#132019] border border-white/5 p-8 text-center">
+                  <p class="text-xs text-[#849A8E]">No transactions recorded yet.</p>
+                  <button onclick="openFormModal('expense')" class="mt-3 px-4 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-semibold">+ Log Expense by Date</button>
                 </div>
-              `).join('')}
+              ` : dateKeys.map(dKey => {
+                const dayItems = groups[dKey];
+                const dayExpenseTotal = dayItems.filter(x => x.type !== 'income').reduce((s, x) => s + x.amount, 0);
+                return `
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between px-1">
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-[#2AD87F]">${formatTaskDateLabel(dKey)} (${dKey})</span>
+                      ${dayExpenseTotal > 0 ? `<span class="text-[10px] font-semibold text-rose-400">Spent: -${cur}${dayExpenseTotal.toLocaleString()}</span>` : ''}
+                    </div>
+                    ${dayItems.map(t => renderTransactionRow(t)).join('')}
+                  </div>
+                `;
+              }).join('')}
             </div>
-
-            <div class="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-white/5">
-              <button onclick="openFormModal('income')" class="flex items-center gap-2 text-left hover:opacity-85 transition">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#2AD87F]"></span>
-                <div>
-                  <div class="text-[10px] text-[#849A8E]">Income (+ Add)</div>
-                  <div class="text-xs font-bold text-[#2AD87F]">${cur}${totalIncomeDisplay.toLocaleString()}</div>
-                </div>
-              </button>
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>
-                <div>
-                  <div class="text-[10px] text-[#849A8E]">Savings</div>
-                  <div class="text-xs font-bold text-white">${cur}${savings.toLocaleString()}</div>
+          `;
+        })() : `
+          <div onclick="setFinanceTab('Expected')" class="cursor-pointer rounded-2xl bg-[#132019] border border-white/10 p-3.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center font-bold text-xs shrink-0">⇄</div>
+              <div>
+                <div class="text-xs font-bold text-white">Expected Income &amp; Bills</div>
+                <div class="text-[10px] text-[#849A8E] mt-0.5">
+                  <span class="text-[#2AD87F] font-semibold">+${cur}${expectedIncomeTotal.toLocaleString()}</span> incoming • <span class="text-amber-400 font-semibold">-${cur}${expectedExpenseTotal.toLocaleString()}</span> upcoming
                 </div>
               </div>
             </div>
+            <span class="text-xs font-bold text-[#2AD87F]">Open ›</span>
           </div>
 
           <div>
@@ -2102,16 +2153,16 @@
 
           <div>
             <div class="flex items-center justify-between mb-2">
-              <h2 class="text-sm font-semibold text-white">Recent Transactions</h2>
-              <button onclick="setFinanceTab('Transactions')" class="text-xs font-medium text-[#2AD87F]">See All →</button>
+              <h2 class="text-sm font-semibold text-white">Recent Activity</h2>
+              <button onclick="setFinanceTab('History')" class="text-xs font-medium text-[#2AD87F]">All by Date →</button>
             </div>
-            ${state.transactions.length === 0 ? `
+            ${sortedTransactions.length === 0 ? `
               <div class="rounded-2xl bg-[#132019] border border-white/5 p-4 text-center text-xs text-[#849A8E]">
-                No expenses yet. Tap <span class="text-[#2AD87F] font-semibold">+</span> below to log one.
+                No entries yet. Tap <strong class="text-rose-400">- Expense</strong> or <strong class="text-[#2AD87F]">+ Income</strong> above.
               </div>
             ` : `
               <div class="space-y-2">
-                ${state.transactions.slice(0, 2).map(t => renderTransactionRow(t)).join('')}
+                ${sortedTransactions.slice(0, 3).map(t => renderTransactionRow(t)).join('')}
               </div>
             `}
           </div>
@@ -2123,17 +2174,21 @@
       const isIncome = t.type === 'income';
       const meta = categoryMeta[t.category] || (isIncome ? categoryMeta.Income : categoryMeta.Others);
       const cur = state.profile.currency || '₹';
+      const dateBadge = t.date ? formatTaskDateLabel(t.date) : (t.time || 'Today');
       return `
-        <div onclick="openEditItemModal('expense', ${JSON.stringify(t).replace(/"/g, '&quot;')})" class="cursor-pointer rounded-2xl bg-[#132019] border border-white/5 p-3 flex items-center justify-between gap-2 active:scale-[0.99] transition">
+        <div onclick="openEditItemModal('expense', ${JSON.stringify(t).replace(/"/g, '&quot;')})" class="cursor-pointer rounded-2xl bg-[#132019] border ${isIncome ? 'border-emerald-500/20' : 'border-rose-500/20'} p-3 flex items-center justify-between gap-2 active:scale-[0.99] transition">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-9 h-9 rounded-xl ${meta.bg} flex items-center justify-center shrink-0">${meta.icon}</div>
             <div class="min-w-0">
               <div class="text-xs font-semibold text-white truncate">${t.title}${t.repeat && t.repeat !== 'none' ? ' <span class="text-[#2AD87F]" title="Repeating ' + t.repeat + '">↻</span>' : ''}</div>
-              <div class="text-[10px] text-[#849A8E]">${t.category} • ${t.time}</div>
+              <div class="text-[10px] text-[#849A8E] flex items-center gap-1.5 mt-0.5">
+                <span class="px-1.5 py-0.2 rounded bg-white/5 text-white/80 font-medium">${dateBadge}</span>
+                <span>• ${t.category}</span>
+              </div>
             </div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <span class="text-xs font-bold ${isIncome ? 'text-[#2AD87F]' : 'text-rose-400'}">${isIncome ? '+' : '-'} ${cur}${t.amount.toLocaleString()}</span>
+            <span class="px-2 py-1 rounded-lg text-xs font-extrabold ${isIncome ? 'bg-emerald-500/15 text-[#2AD87F]' : 'bg-rose-500/15 text-rose-400'}">${isIncome ? '+' : '-'} ${cur}${t.amount.toLocaleString()}</span>
             <button onclick="event.stopPropagation(); deleteItem('expense', ${t.id})" aria-label="Delete" class="p-1 text-zinc-500 hover:text-rose-400">✕</button>
           </div>
         </div>
@@ -2995,9 +3050,14 @@
                 <span class="text-xl">${activePage.icon || '📄'}</span>
                 <input type="text" value="${activePage.title.replace(/"/g, '&quot;')}" onchange="renameNotionPage(${activePage.id}, this.value)" class="flex-1 bg-transparent text-sm font-bold text-white focus:outline-none" />
               </div>
-              <button onclick="syncNotionTodosToTasks(${activePage.id})" title="Send unchecked to-do blocks to Tasks" class="px-2.5 py-1 rounded-lg bg-[#2AD87F]/15 text-[#2AD87F] text-[10px] font-bold shrink-0">
-                Sync → Tasks
-              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="syncNotionTodosToTasks(${activePage.id})" title="Send unchecked to-do blocks to Tasks" class="px-2.5 py-1 rounded-lg bg-[#2AD87F]/15 text-[#2AD87F] text-[10px] font-bold">
+                  Sync → Tasks
+                </button>
+                <button onclick="deleteNotionPage(${activePage.id})" title="Delete Notion Page" aria-label="Delete Notion Page" class="w-7 h-7 rounded-lg bg-rose-500/15 text-rose-400 flex items-center justify-center text-xs font-bold">
+                  ✕
+                </button>
+              </div>
             </div>
 
             <div class="space-y-2">
@@ -3272,6 +3332,25 @@
         p.title = newTitle.trim();
         saveState();
       }
+    }
+
+    function deleteNotionPage(pageId) {
+      const pages = state.notionPages || [];
+      const idx = pages.findIndex(x => x.id === pageId);
+      if (idx === -1) return;
+      const removed = pages.splice(idx, 1)[0];
+      state.trash = state.trash || [];
+      const entry = {
+        type: 'notionPage',
+        item: removed,
+        deletedAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      };
+      state.trash.unshift(entry);
+      lastDeletedEntry = entry;
+      state.activeNotionPageId = pages.length > 0 ? pages[0].id : null;
+      saveState();
+      renderScreen();
+      showUndoToast(`Deleted page "${removed.title}"`);
     }
 
     function addNotionBlock(pageId, type) {
@@ -3592,6 +3671,11 @@
       if (entry.type === 'habit') state.habits.push(entry.item);
       if (entry.type === 'note') state.notes.unshift(entry.item);
       if (entry.type === 'goal') state.goals.push(entry.item);
+      if (entry.type === 'notionPage') {
+        state.notionPages = state.notionPages || [];
+        state.notionPages.unshift(entry.item);
+        state.activeNotionPageId = entry.item.id;
+      }
       saveState();
       renderScreen();
       showToast('Item restored!');
@@ -3764,6 +3848,7 @@
         const catOptions = isInc
           ? ['Salary', 'Freelance', 'Business', 'Income']
           : ['Food', 'Travel', 'Bills', 'Others'];
+        const currentDate = item.date || getTodayISO();
         box.innerHTML = `
           <h3 class="text-sm font-bold text-white mb-3">Edit ${isInc ? 'Income' : 'Expense'}</h3>
           <form onsubmit="saveEditedItem(event, 'expense', ${item.id})" class="space-y-3">
@@ -3774,12 +3859,15 @@
                 ${catOptions.map(c => `<option value="${c}" ${item.category === c ? 'selected' : ''}>${c}</option>`).join('')}
               </select>
             </div>
-            <select id="edit-repeat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white">
-              <option value="none" ${!item.repeat || item.repeat === 'none' ? 'selected' : ''}>One-time</option>
-              <option value="daily" ${item.repeat === 'daily' ? 'selected' : ''}>Repeat Daily ↻</option>
-              <option value="weekly" ${item.repeat === 'weekly' ? 'selected' : ''}>Repeat Weekly ↻</option>
-              <option value="monthly" ${item.repeat === 'monthly' ? 'selected' : ''}>Repeat Monthly ↻</option>
-            </select>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="edit-date" type="date" value="${currentDate}" class="rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white" />
+              <select id="edit-repeat" class="rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white">
+                <option value="none" ${!item.repeat || item.repeat === 'none' ? 'selected' : ''}>One-time</option>
+                <option value="daily" ${item.repeat === 'daily' ? 'selected' : ''}>Repeat Daily ↻</option>
+                <option value="weekly" ${item.repeat === 'weekly' ? 'selected' : ''}>Repeat Weekly ↻</option>
+                <option value="monthly" ${item.repeat === 'monthly' ? 'selected' : ''}>Repeat Monthly ↻</option>
+              </select>
+            </div>
             <div class="flex gap-2 pt-1">
               <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
               <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Update</button>
@@ -3851,9 +3939,12 @@
           } else {
             state.balance = Math.max(0, state.balance - diff);
           }
+          const newDate = document.getElementById('edit-date') ? document.getElementById('edit-date').value : tx.date;
           tx.title = document.getElementById('edit-title').value.trim();
           tx.amount = newAmt;
           tx.category = document.getElementById('edit-cat').value;
+          tx.date = newDate || getTodayISO();
+          tx.time = formatTaskDateLabel(tx.date);
           tx.repeat = document.getElementById('edit-repeat').value;
         }
       } else if (type === 'note') {
@@ -4242,7 +4333,7 @@
 
     function confirmSectionReset(section) {
       const labels = {
-        finance: 'Reset Finance (Balance, Income & Transactions) to ₹0?',
+        finance: 'Reset Finance (Balance, Income, Expected & Transactions) to ₹0?',
         tasks: 'Clear all Tasks in this section?',
         habits: 'Clear all Habits in this section?',
         notes: 'Clear all Notes in this section?',
@@ -4276,6 +4367,8 @@
         state.balance = 0;
         state.income = 0;
         state.transactions = [];
+        state.expectedItems = [];
+        state.debtsCredits = [];
         state.monthlyBars = [0, 0, 0, 0, 0, 0, 0, 0];
       } else if (section === 'tasks') {
         state.tasks = [];
@@ -4366,17 +4459,17 @@
             <span class="w-8 h-8 rounded-xl bg-[#2AD87F] text-[#05120B] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.4l-1.9-5.8L4.3 10.7l5.8-1.9L12 3z"/></svg></span>
             <div><div class="text-xs font-bold text-white">AI Day Plan</div><div class="text-[10px] text-emerald-200/80">Auto schedule</div></div>
           </button>
-          <button onclick="state.aiTab='Budget Planner'; navigate('ai')" class="p-3 rounded-2xl bg-[#2AD87F]/15 border border-[#2AD87F]/35 hover:bg-[#2AD87F]/20 flex items-center gap-2.5 text-left">
-            <span class="w-8 h-8 rounded-xl bg-[#2AD87F] text-[#05120B] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="6" width="20" height="14" rx="3"/><path d="M16 13h2"/></svg></span>
-            <div><div class="text-xs font-bold text-white">AI Budget</div><div class="text-[10px] text-emerald-200/80">Smart limits</div></div>
+          <button onclick="openFormModal('expected')" class="p-3 rounded-2xl bg-sky-500/15 border border-sky-500/25 hover:bg-sky-500/20 flex items-center gap-2.5 text-left">
+            <span class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center shrink-0 font-bold text-xs">⇄</span>
+            <div><div class="text-xs font-bold text-white">Expected</div><div class="text-[10px] text-sky-400">Income / Bill</div></div>
           </button>
           <button onclick="openFormModal('income')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
             <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-[#2AD87F] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>
-            <div><div class="text-xs font-semibold text-white">Income</div><div class="text-[10px] text-[#849A8E]">Add earnings</div></div>
+            <div><div class="text-xs font-semibold text-white">Income</div><div class="text-[10px] text-[#849A8E]">Add by date</div></div>
           </button>
           <button onclick="openFormModal('expense')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
             <span class="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a3 3 0 013-3h12a3 3 0 013 3v2h-5a3 3 0 000 6h5v2a3 3 0 01-3 3H6a3 3 0 01-3-3V6zm13 5a1 1 0 100 2h5v-2h-5z"/></svg></span>
-            <div><div class="text-xs font-semibold text-white">Expense</div><div class="text-[10px] text-[#849A8E]">Log spending</div></div>
+            <div><div class="text-xs font-semibold text-white">Expense</div><div class="text-[10px] text-[#849A8E]">Log by date</div></div>
           </button>
           <button onclick="openFormModal('task')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
             <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm13.36-1.814a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd"/></svg></span>
@@ -4390,13 +4483,9 @@
             <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2H7a2 2 0 01-2-2V4zm4 7h6v1.5H9V11zm0 3.5h4V16H9v-1.5z"/></svg></span>
             <div><div class="text-xs font-semibold text-white">Note</div><div class="text-[10px] text-[#849A8E]">Save thought</div></div>
           </button>
-          <button onclick="openFormModal('goal')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
-            <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-[#2AD87F] flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
-            <div><div class="text-xs font-semibold text-white">Goal</div><div class="text-[10px] text-[#849A8E]">Savings target</div></div>
-          </button>
-          <button onclick="openFormModal('debtCredit')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left col-span-2">
+          <button onclick="openFormModal('debtCredit')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
             <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
-            <div><div class="text-xs font-semibold text-white">Debt / Credit / Upcoming Expense</div><div class="text-[10px] text-[#849A8E]">Track borrowed, lent &amp; future bills</div></div>
+            <div><div class="text-xs font-semibold text-white">Debt / Credit</div><div class="text-[10px] text-[#849A8E]">Lent &amp; borrowed</div></div>
           </button>
         </div>
       `;
@@ -4458,11 +4547,15 @@
       const cur = state.profile.currency || '₹';
 
       if (type === 'income') {
+        const todayISO = getTodayISO();
         box.innerHTML = `
-          <h3 class="text-sm font-bold text-white mb-3">Add Income</h3>
+          <h3 class="text-sm font-bold text-white mb-3">Add Income by Date</h3>
           <form onsubmit="submitIncome(event)" class="space-y-3">
             <input id="inc-title" type="text" required placeholder="Source (e.g., Monthly Salary, Freelance)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
-            <input id="inc-amount" type="number" required min="1" placeholder="Amount (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="inc-amount" type="number" required min="1" placeholder="Amount (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+              <input id="inc-date" type="date" value="${todayISO}" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            </div>
             <div class="grid grid-cols-2 gap-2">
               <select id="inc-cat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
                 <option value="Salary">Salary</option>
@@ -4483,20 +4576,54 @@
             </div>
           </form>
         `;
+      } else if (type === 'expected') {
+        const defaultExpDate = getOffsetDateISO(5);
+        box.innerHTML = `
+          <h3 class="text-sm font-bold text-white mb-3">Add Expected Income or Expense</h3>
+          <form onsubmit="submitExpectedItem(event)" class="space-y-3">
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Type</label>
+              <select id="expd-kind" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]">
+                <option value="income">Expected Income (Salary, Client Payout, Refund)</option>
+                <option value="expense">Expected Expense (Rent, EMI, Upcoming Bill)</option>
+              </select>
+            </div>
+            <input id="expd-title" type="text" required placeholder="Title (e.g., Client Invoice, House Rent)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            <div class="grid grid-cols-2 gap-2">
+              <input id="expd-amount" type="number" required min="1" placeholder="Amount (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+              <select id="expd-cat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
+                <option value="Salary">Salary</option>
+                <option value="Freelance">Freelance</option>
+                <option value="Business">Business</option>
+                <option value="Bills">Bills</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Others">Others</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Expected Date</label>
+              <input id="expd-date" type="date" value="${defaultExpDate}" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            </div>
+            <div class="flex gap-2 pt-1">
+              <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
+              <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Save Expected</button>
+            </div>
+          </form>
+        `;
       } else if (type === 'debtCredit') {
         const defaultDue = getOffsetDateISO(3);
         box.innerHTML = `
-          <h3 class="text-sm font-bold text-white mb-3">Add Debt, Credit or Upcoming</h3>
+          <h3 class="text-sm font-bold text-white mb-3">Add Debt or Credit</h3>
           <form onsubmit="submitDebtCredit(event)" class="space-y-3">
             <div>
               <label class="text-[10px] text-[#849A8E] block mb-1">Entry Type</label>
               <select id="dc-kind" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]">
                 <option value="debt">Debt (Money I Owe / To Pay)</option>
                 <option value="credit">Credit (Money Owed to Me / To Receive)</option>
-                <option value="upcoming">Upcoming Expense / Scheduled Bill</option>
               </select>
             </div>
-            <input id="dc-title" type="text" required placeholder="Title (e.g., Lent to Friend, Rent, EMI)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            <input id="dc-title" type="text" required placeholder="Title (e.g., Lent to Friend, Balance)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
             <div class="grid grid-cols-2 gap-2">
               <input id="dc-amount" type="number" required min="1" placeholder="Amount (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
               <input id="dc-person" type="text" placeholder="Person / Payee" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
@@ -4512,28 +4639,42 @@
           </form>
         `;
       } else if (type === 'expense') {
+        const todayISO = getTodayISO();
+        const yesterdayISO = getOffsetDateISO(-1);
         box.innerHTML = `
-          <h3 class="text-sm font-bold text-white mb-3">Add Expense</h3>
+          <h3 class="text-sm font-bold text-white mb-3">Add Expense by Date</h3>
           <form onsubmit="submitExpense(event)" class="space-y-3">
-            <input id="exp-title" type="text" required placeholder="Title (e.g., Coffee)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
-            <input id="exp-amount" type="number" required min="1" placeholder="Amount (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            <input id="exp-title" type="text" required placeholder="Title (e.g., Coffee, Groceries)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
             <div class="grid grid-cols-2 gap-2">
+              <input id="exp-amount" type="number" required min="1" placeholder="Amount (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
               <select id="exp-cat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
                 <option value="Food">Food</option>
                 <option value="Travel">Travel</option>
                 <option value="Bills">Bills</option>
                 <option value="Others">Others</option>
               </select>
-              <select id="exp-repeat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
-                <option value="none">No repeat</option>
-                <option value="daily">Daily ↻</option>
-                <option value="weekly">Weekly ↻</option>
-                <option value="monthly">Monthly ↻</option>
-              </select>
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="text-[10px] text-[#849A8E]">Expense Date</label>
+                <div class="flex gap-1.5">
+                  <button type="button" onclick="document.getElementById('exp-date').value='${todayISO}'" class="px-2 py-0.5 rounded-md bg-emerald-500/15 text-[10px] font-semibold text-[#2AD87F]">Today</button>
+                  <button type="button" onclick="document.getElementById('exp-date').value='${yesterdayISO}'" class="px-2 py-0.5 rounded-md bg-white/10 text-[10px] font-semibold text-white/80">Yesterday</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <input id="exp-date" type="date" value="${todayISO}" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+                <select id="exp-repeat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
+                  <option value="none">No repeat</option>
+                  <option value="daily">Daily ↻</option>
+                  <option value="weekly">Weekly ↻</option>
+                  <option value="monthly">Monthly ↻</option>
+                </select>
+              </div>
             </div>
             <div class="flex gap-2 pt-1">
               <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
-              <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Save</button>
+              <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Save Expense</button>
             </div>
           </form>
         `;
@@ -4684,16 +4825,80 @@
       const title = document.getElementById('inc-title').value.trim();
       const amount = Number(document.getElementById('inc-amount').value);
       const category = document.getElementById('inc-cat').value;
+      const date = document.getElementById('inc-date') ? document.getElementById('inc-date').value : getTodayISO();
       const repeat = document.getElementById('inc-repeat') ? document.getElementById('inc-repeat').value : 'none';
       if (!title || amount <= 0) return;
 
-      state.transactions.unshift({ id: Date.now(), type: 'income', title, category, amount, time: 'Just now', repeat });
+      state.transactions.unshift({ id: Date.now(), type: 'income', title, category, amount, date, time: formatTaskDateLabel(date), repeat });
       state.balance += amount;
       state.income += amount;
       saveState();
       closeAllModals();
       navigate('finance');
       showToast(`Added +${state.profile.currency || '₹'}${amount.toLocaleString()} income`);
+    }
+
+    function submitExpectedItem(e) {
+      e.preventDefault();
+      const kind = document.getElementById('expd-kind').value;
+      const title = document.getElementById('expd-title').value.trim();
+      const amount = Number(document.getElementById('expd-amount').value);
+      const category = document.getElementById('expd-cat').value;
+      const expectedDate = document.getElementById('expd-date').value || getOffsetDateISO(5);
+      if (!title || amount <= 0) return;
+
+      state.expectedItems = state.expectedItems || [];
+      state.expectedItems.unshift({ id: Date.now(), kind, title, category, amount, expectedDate, completed: false });
+      state.financeTab = 'Expected';
+      saveState();
+      closeAllModals();
+      navigate('finance');
+      showToast(`Added expected ${kind}`);
+    }
+
+    function completeExpectedItem(id) {
+      const item = (state.expectedItems || []).find(x => x.id === id);
+      if (!item || item.completed) return;
+      item.completed = true;
+      const todayISO = getTodayISO();
+
+      if (item.kind === 'income') {
+        state.transactions.unshift({
+          id: Date.now(),
+          type: 'income',
+          title: item.title,
+          category: item.category || 'Income',
+          amount: item.amount,
+          date: todayISO,
+          time: 'Today',
+          repeat: 'none'
+        });
+        state.balance += item.amount;
+        state.income += item.amount;
+        showToast(`Received +${state.profile.currency || '₹'}${item.amount.toLocaleString()} & added to balance!`);
+      } else {
+        state.transactions.unshift({
+          id: Date.now(),
+          type: 'expense',
+          title: item.title,
+          category: ['Food', 'Travel', 'Bills', 'Others'].includes(item.category) ? item.category : 'Bills',
+          amount: item.amount,
+          date: todayISO,
+          time: 'Today',
+          repeat: 'none'
+        });
+        state.balance = Math.max(0, state.balance - item.amount);
+        showToast(`Paid & logged -${state.profile.currency || '₹'}${item.amount.toLocaleString()} expense`);
+      }
+      saveState();
+      renderScreen();
+    }
+
+    function deleteExpectedItem(id) {
+      state.expectedItems = (state.expectedItems || []).filter(x => x.id !== id);
+      saveState();
+      renderScreen();
+      showToast('Expected entry removed');
     }
 
     function submitDebtCredit(e) {
@@ -4707,17 +4912,18 @@
 
       state.debtsCredits = state.debtsCredits || [];
       state.debtsCredits.unshift({ id: Date.now(), kind, title, person, amount, dueDate, settled: false });
-      state.financeTab = 'Debts & Due';
+      state.financeTab = 'Debts';
       saveState();
       closeAllModals();
       navigate('finance');
-      showToast('Added to Debts & Due');
+      showToast('Added to Debts & Credits');
     }
 
     function settleDebtCredit(id) {
       const item = (state.debtsCredits || []).find(x => x.id === id);
       if (!item || item.settled) return;
       item.settled = true;
+      const todayISO = getTodayISO();
 
       if (item.kind === 'credit') {
         state.transactions.unshift({
@@ -4726,7 +4932,8 @@
           title: `${item.title} (Received)`,
           category: 'Income',
           amount: item.amount,
-          time: 'Just now',
+          date: todayISO,
+          time: 'Today',
           repeat: 'none'
         });
         state.balance += item.amount;
@@ -4737,9 +4944,10 @@
           id: Date.now(),
           type: 'expense',
           title: item.title,
-          category: item.kind === 'upcoming' ? 'Bills' : 'Others',
+          category: 'Others',
           amount: item.amount,
-          time: 'Just now',
+          date: todayISO,
+          time: 'Today',
           repeat: 'none'
         });
         state.balance = Math.max(0, state.balance - item.amount);
@@ -4761,16 +4969,17 @@
       const title = document.getElementById('exp-title').value.trim();
       const amount = Number(document.getElementById('exp-amount').value);
       const category = document.getElementById('exp-cat').value;
+      const date = document.getElementById('exp-date') ? document.getElementById('exp-date').value : getTodayISO();
       const repeat = document.getElementById('exp-repeat') ? document.getElementById('exp-repeat').value : 'none';
       if (!title || amount <= 0) return;
 
-      state.transactions.unshift({ id: Date.now(), type: 'expense', title, category, amount, time: 'Just now', repeat });
+      state.transactions.unshift({ id: Date.now(), type: 'expense', title, category, amount, date, time: formatTaskDateLabel(date), repeat });
       state.balance = Math.max(0, state.balance - amount);
       state.monthlyBars[state.monthlyBars.length - 1] = Math.min(100, state.monthlyBars[state.monthlyBars.length - 1] + 8);
       saveState();
       closeAllModals();
       navigate('finance');
-      showToast(`Added ${state.profile.currency || '₹'}${amount} expense`);
+      showToast(`Added ${state.profile.currency || '₹'}${amount} expense for ${formatTaskDateLabel(date)}`);
     }
 
     function selectTaskFolderPill(mode, folderKey) {
@@ -4851,7 +5060,7 @@
     }
 
     /* ==========================================================================
-       CLEAN & STREAMLINED EDIT PROFILE MODAL
+       EDIT PROFILE MODAL
        ========================================================================== */
     let draftProfile = null;
 
@@ -5043,7 +5252,6 @@
       pullStateFromSupabase(cfg);
     }
 
-    // Initialize app state immediately
     function initAuraApp() {
       document.documentElement.classList.toggle('dark', state.darkMode);
       applyAccentColor(state.profile.accent);

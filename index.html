@@ -483,7 +483,7 @@
     .translate-x-5 { transform: translateX(1.25rem); }
     .translate-x-0 { transform: translateX(0); }
 
-    /* Responsive App Shell: Full-bleed on phones, sleek floating device frame on desktop */
+    /* Responsive App Shell */
     #app-shell {
       position: relative;
       width: 100%;
@@ -509,9 +509,6 @@
       }
     }
 
-    /* ==========================================================================
-       EXACT REFERENCE TYPOGRAPHY & GLASSMORPHIC BLUR SYSTEM
-       ========================================================================== */
     .splash-title {
       font-family: 'Inter', system-ui, sans-serif;
       font-weight: 300;
@@ -559,7 +556,6 @@
       border-color: rgba(42, 216, 127, 0.75);
     }
 
-    /* Desktop Helper Panel visibility */
     #desktop-helper {
       display: none;
     }
@@ -585,11 +581,9 @@
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
     }
 
-    /* Hide scrollbars cleanly */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Light mode overrides */
     html:not(.dark) body {
       background: linear-gradient(135deg, #e7f3ec 0%, #d5e8dd 100%);
       color: #0f1f17;
@@ -697,7 +691,6 @@
       animation: waveFlow 4.5s ease-in-out infinite;
     }
 
-    /* Mobile-friendly scrollable modal sheet */
     #form-modal {
       top: auto !important;
       bottom: 0 !important;
@@ -1003,7 +996,7 @@
     const STORAGE_KEY = 'aura_app_state_v2';
     const CLOUD_CFG_KEY = 'aura_supabase_cfg_v1';
     const AI_CFG_KEY = 'aura_ai_cfg_v1';
-    let memoryAiConfig = { provider: 'gemini', apiKey: '' };
+    window._memoryAiConfig = null;
 
     function createEmptyState() {
       return {
@@ -1221,18 +1214,14 @@
 
     function getAiConfig() {
       try {
-        const raw = localStorage.getItem(AI_CFG_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.apiKey) memoryAiConfig = parsed;
-          return parsed;
-        }
+        const stored = JSON.parse(localStorage.getItem(AI_CFG_KEY) || 'null');
+        if (stored && stored.apiKey) return stored;
       } catch (e) {}
-      return memoryAiConfig;
+      return window._memoryAiConfig || { provider: 'gemini', apiKey: '' };
     }
 
-    function setAiConfig(cfg) {
-      memoryAiConfig = cfg;
+    function setAiConfigStorage(cfg) {
+      window._memoryAiConfig = cfg;
       try {
         localStorage.setItem(AI_CFG_KEY, JSON.stringify(cfg));
       } catch (e) {}
@@ -3298,7 +3287,7 @@
     }
 
     /* ==========================================================================
-       AURA AI ASSISTANT (GEMINI CO-PILOT) & NOTION WORKSPACE
+       AURA AI ASSISTANT (GEMINI CO-PILOT WITH LISTMODELS AUTO-DISCOVERY) & NOTION
        ========================================================================== */
     let aiRuntime = { loading: false, testingKey: false };
 
@@ -3430,8 +3419,8 @@
       aiRuntime.loading = true;
       renderScreen();
 
-      const cfg = getAiConfig();
-      const hasKey = Boolean(cfg && (cfg.apiKey || '').trim());
+      const aiCfg = getAiConfig();
+      const hasKey = Boolean(aiCfg && aiCfg.apiKey && aiCfg.apiKey.trim());
       const context = buildAuraLiveContextSummary();
       const fullPrompt = `You are AURA AI, a helpful personal productivity, finance, and study assistant inside the AURA app. Respond concisely and practically in the user's language (English or Malayalam). Live user context: ${context}\n\nUser request: ${userText}`;
       const reply = await callGeminiTextAssistant(fullPrompt);
@@ -3439,11 +3428,11 @@
       if (reply) {
         state.aiChatMessages.push({ id: Date.now() + 1, role: 'assistant', text: reply });
       } else if (hasKey) {
-        const errDetail = window._lastGeminiError || 'Could not reach Gemini API.';
+        const errDetail = window._lastGeminiError || 'Network or API restriction blocked the request.';
         state.aiChatMessages.push({
           id: Date.now() + 1,
           role: 'assistant',
-          text: `⚠️ Gemini API Error:\n${errDetail}\n\nHow to fix:\n1. Open aistudio.google.com/apikey\n2. Ensure "Application restrictions" on your key is set to "None" (so GitHub Pages can call it)\n3. Tap "Gemini Live ✓" top-right and press "Test Key".`
+          text: `Gemini API couldn't respond (${errDetail}).\n\nTip: Make sure your key in Google AI Studio has Application Restrictions set to "None" and you are viewing your hosted GitHub Pages URL.`
         });
       } else {
         const lower = userText.toLowerCase();
@@ -3512,6 +3501,45 @@
       showToast('Added to Today’s Tasks!');
     }
 
+    async function resolveActiveGeminiModel(apiKey) {
+      if (window._verifiedGeminiModel && window._verifiedGeminiKey === apiKey) {
+        return window._verifiedGeminiModel;
+      }
+      try {
+        const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+        if (listRes.ok) {
+          const listData = await listRes.json();
+          const validModels = (listData.models || []).filter(m =>
+            Array.isArray(m.supportedGenerationMethods) &&
+            m.supportedGenerationMethods.includes('generateContent') &&
+            m.name && m.name.includes('gemini')
+          );
+          const preferredOrder = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-pro', 'gemini-1.5-flash-latest'];
+          for (const pref of preferredOrder) {
+            const match = validModels.find(m => m.name.endsWith('/' + pref) || m.name === pref);
+            if (match) {
+              const cleanName = match.name.replace(/^models\//, '');
+              window._verifiedGeminiModel = cleanName;
+              window._verifiedGeminiKey = apiKey;
+              return cleanName;
+            }
+          }
+          if (validModels.length > 0) {
+            const fallbackName = validModels[0].name.replace(/^models\//, '');
+            window._verifiedGeminiModel = fallbackName;
+            window._verifiedGeminiKey = apiKey;
+            return fallbackName;
+          }
+        } else {
+          const errJson = await listRes.json().catch(() => ({}));
+          window._lastGeminiError = errJson?.error?.message || `HTTP ${listRes.status}`;
+        }
+      } catch (e) {
+        window._lastGeminiError = e.message || 'Network error reaching Google AI';
+      }
+      return 'gemini-2.5-flash';
+    }
+
     async function callGeminiTextAssistant(promptText) {
       const cfg = getAiConfig();
       const apiKey = (cfg.apiKey || '').trim();
@@ -3544,8 +3572,11 @@
         }
       }
 
-      const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
-      for (const modelName of models) {
+      const activeModel = await resolveActiveGeminiModel(apiKey);
+      const candidates = Array.from(new Set([activeModel, 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash']));
+      let firstError = window._lastGeminiError || '';
+
+      for (const modelName of candidates) {
         const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
         try {
           const res = await fetch(apiUrl, {
@@ -3557,19 +3588,22 @@
           });
           if (!res.ok) {
             const errData = await res.json().catch(() => ({}));
-            window._lastGeminiError = errData?.error?.message || `HTTP ${res.status}`;
+            if (!firstError) firstError = errData?.error?.message || `HTTP ${res.status}`;
             continue;
           }
           const data = await res.json();
           const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
           if (text) {
+            window._verifiedGeminiModel = modelName;
+            window._verifiedGeminiKey = apiKey;
             window._lastGeminiError = '';
             return text;
           }
         } catch (e) {
-          window._lastGeminiError = e.message || 'Network/CORS error calling Gemini API';
+          if (!firstError) firstError = e.message || 'Network/CORS error calling Gemini API';
         }
       }
+      window._lastGeminiError = firstError || 'Unable to connect to Gemini.';
       return null;
     }
 
@@ -3583,7 +3617,7 @@
         <p class="text-[11px] text-[#849A8E] mb-3 leading-relaxed">
           1. Visit <strong>aistudio.google.com/apikey</strong> (free, no card needed)<br/>
           2. Tap <strong>Create API key</strong> &amp; copy your <code>AIza...</code> key<br/>
-          3. Paste below and tap <strong>Test Key</strong> then <strong>Save &amp; Link</strong>
+          3. Paste below and tap <strong>Save &amp; Link</strong>
         </p>
         <form onsubmit="saveAiConfig(event)" class="space-y-3">
           <div>
@@ -3595,7 +3629,7 @@
           </div>
           <div>
             <label class="text-[10px] text-[#849A8E] block mb-1">API Key (Stored privately on your device)</label>
-            <input id="ai-cfg-key" type="text" value="${cfg.apiKey || ''}" placeholder="Paste AIza... (Gemini) or sk-... (ChatGPT)" class="w-full rounded-xl bg-[#0C1812] border border-white/10 px-3 py-2 text-xs text-white focus:border-[#2AD87F]" />
+            <input id="ai-cfg-key" type="text" autocomplete="off" spellcheck="false" value="${cfg.apiKey || ''}" placeholder="Paste AIza... (Gemini) or sk-... (ChatGPT)" class="w-full rounded-xl bg-[#0C1812] border border-white/10 px-3 py-2 text-xs text-white focus:border-[#2AD87F]" />
           </div>
           <div id="ai-test-status" class="text-[11px] text-[#849A8E] hidden leading-relaxed"></div>
           <div class="flex gap-2 pt-1">
@@ -3619,19 +3653,18 @@
       }
       statusBox.classList.remove('hidden');
       statusBox.className = 'text-[11px] text-[#2AD87F]';
-      statusBox.textContent = 'Testing connection...';
+      statusBox.textContent = 'Discovering model & testing connection...';
 
-      setAiConfig({ provider, apiKey });
-      window._lastGeminiError = '';
+      window._verifiedGeminiModel = null;
+      setAiConfigStorage({ provider, apiKey });
       const testReply = await callGeminiTextAssistant('Reply with exactly: Connected');
       if (testReply) {
         statusBox.className = 'text-[11px] text-[#2AD87F] font-semibold';
-        statusBox.textContent = 'Success! Gemini is live ✓';
+        statusBox.textContent = `Success! Connected to ${window._verifiedGeminiModel || 'Gemini'} ✓`;
       } else {
         statusBox.className = 'text-[11px] text-rose-400';
-        statusBox.textContent = window._lastGeminiError
-          ? `Error: ${window._lastGeminiError}`
-          : 'Could not verify key — check your internet or API key restrictions.';
+        const err = window._lastGeminiError || 'Connection blocked.';
+        statusBox.textContent = `Error: ${err}`;
       }
     }
 
@@ -3639,10 +3672,11 @@
       e.preventDefault();
       const provider = document.getElementById('ai-cfg-provider').value;
       const apiKey = (document.getElementById('ai-cfg-key').value || '').trim();
-      setAiConfig({ provider, apiKey });
+      window._verifiedGeminiModel = null;
+      setAiConfigStorage({ provider, apiKey });
       closeAllModals();
       renderScreen();
-      showToast(apiKey ? `Linked to ${provider === 'openai' ? 'ChatGPT' : 'Google Gemini'}!` : 'Using built-in smart planner');
+      showToast(apiKey ? `Saved ${provider === 'openai' ? 'ChatGPT' : 'Gemini'} key!` : 'Using built-in smart planner');
     }
 
     function renderAiDayPlannerTab() {
@@ -3871,8 +3905,9 @@
         return null;
       }
 
-      const models = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
-      for (const modelName of models) {
+      const activeModel = await resolveActiveGeminiModel(apiKey);
+      const candidates = Array.from(new Set([activeModel, 'gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash']));
+      for (const modelName of candidates) {
         const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
         try {
           const res = await fetch(apiUrl, {

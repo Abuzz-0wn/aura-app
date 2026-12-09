@@ -3519,54 +3519,11 @@
       if (cfg.customModel && cfg.customModel !== 'auto') {
         return cfg.customModel;
       }
+      if (cfg.verifiedModel && cfg.apiKey === apiKey) {
+        return cfg.verifiedModel;
+      }
       if (window._verifiedGeminiModel && window._verifiedGeminiKey === apiKey) {
         return window._verifiedGeminiModel;
-      }
-      try {
-        const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
-        if (listRes.ok) {
-          const listData = await listRes.json();
-          const models = Array.isArray(listData.models) ? listData.models : [];
-          const validModels = models.filter(m =>
-            Array.isArray(m.supportedGenerationMethods) &&
-            m.supportedGenerationMethods.includes('generateContent') &&
-            m.name && m.name.includes('gemini') &&
-            !m.name.includes('embedding') &&
-            !m.name.includes('image') &&
-            !m.name.includes('tts')
-          );
-          window._availableGeminiModels = validModels.map(m => m.name.replace(/^models\//, ''));
-          const preferredOrder = [
-            'gemini-3.5-flash-lite',
-            'gemini-3.5-flash',
-            'gemini-3-flash-preview',
-            'gemini-flash-lite-latest',
-            'gemini-flash-latest',
-            'gemini-2.5-flash-lite',
-            'gemini-2.5-flash'
-          ];
-          for (const pref of preferredOrder) {
-            const match = validModels.find(m => m.name.endsWith('/' + pref) || m.name === pref);
-            if (match) {
-              const cleanName = match.name.replace(/^models\//, '');
-              window._verifiedGeminiModel = cleanName;
-              window._verifiedGeminiKey = apiKey;
-              return cleanName;
-            }
-          }
-          if (validModels.length > 0) {
-            const preferredMatch = validModels.find(m => m.name.includes('flash-lite') || m.name.includes('flash')) || validModels[0];
-            const fallbackName = preferredMatch.name.replace(/^models\//, '');
-            window._verifiedGeminiModel = fallbackName;
-            window._verifiedGeminiKey = apiKey;
-            return fallbackName;
-          }
-        } else {
-          const errJson = await listRes.json().catch(() => ({}));
-          window._lastGeminiError = errJson?.error?.message || `HTTP ${listRes.status}`;
-        }
-      } catch (e) {
-        window._lastGeminiError = e.message || 'Network error reaching Google AI';
       }
       return 'gemini-3.5-flash-lite';
     }
@@ -3587,6 +3544,7 @@
             },
             body: JSON.stringify({
               model: 'gpt-4o-mini',
+              max_tokens: 450,
               messages: [{ role: 'user', content: promptText }]
             })
           });
@@ -3604,12 +3562,11 @@
       }
 
       const activeModel = await resolveActiveGeminiModel(apiKey);
-      const discovered = Array.isArray(window._availableGeminiModels) ? window._availableGeminiModels.slice(0, 4) : [];
       const candidates = cfg.customModel && cfg.customModel !== 'auto'
         ? [cfg.customModel]
-        : Array.from(new Set([activeModel, 'gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-flash-lite-latest', 'gemini-flash-latest', ...discovered]));
+        : Array.from(new Set([activeModel, 'gemini-3.5-flash-lite', 'gemini-flash-lite-latest', 'gemini-3.5-flash']));
 
-      let firstError = window._lastGeminiError || '';
+      let firstError = '';
       for (const modelName of candidates) {
         const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
         try {
@@ -3617,7 +3574,12 @@
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
-              contents: [{ parts: [{ text: promptText }] }]
+              contents: [{ parts: [{ text: promptText }] }],
+              generationConfig: {
+                maxOutputTokens: 450,
+                temperature: 0.6,
+                thinkingConfig: { thinkingBudget: 0 }
+              }
             })
           });
           if (res.ok) {
@@ -3626,6 +3588,9 @@
             if (replyText) {
               window._verifiedGeminiModel = modelName;
               window._verifiedGeminiKey = apiKey;
+              if (cfg.verifiedModel !== modelName) {
+                setAiConfigStorage({ ...cfg, verifiedModel: modelName });
+              }
               return replyText;
             }
           } else {

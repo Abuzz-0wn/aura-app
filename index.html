@@ -4789,6 +4789,15 @@
             `;
           }).join('')}
         </div>
+
+        <div class="rounded-2xl bg-[#132019]/70 border border-white/10 p-3.5 space-y-1.5 text-[11px] text-[#849A8E]">
+          <div class="font-bold text-white flex items-center justify-between">
+            <span>Lock Native Phone Icons Too (Android &amp; iPhone)</span>
+            <span class="text-[9px] uppercase text-[#2AD87F]">OS Sync Tip</span>
+          </div>
+          <div>• <strong class="text-white">Android:</strong> Settings → <em>Digital Wellbeing</em> → Dashboard → set 15m App Timer on Instagram &amp; WhatsApp.</div>
+          <div>• <strong class="text-white">iPhone:</strong> Settings → <em>Screen Time</em> → App Limits → Add Limit (15m) with <em>Block at End of Limit</em>.</div>
+        </div>
       `;
     }
 
@@ -4797,7 +4806,7 @@
       shield.strictFocusLock = !shield.strictFocusLock;
       saveState();
       renderScreen();
-      showToast(shield.strictFocusLock ? 'Strict Focus Lock enabled' : 'Strict Focus Lock off');
+      showToast(shield.strictFocusLock ? 'Strict Focus Lock enabled' : 'Strict Focus Lock disabled');
     }
 
     function toggleSocialPlatformLock(id) {
@@ -4817,11 +4826,7 @@
       p.usedMin = (Number(p.usedMin) || 0) + mins;
       saveState();
       renderScreen();
-      if (p.usedMin >= p.limitMin) {
-        showToast(`⚠️ Daily ${p.limitMin}m limit reached for ${p.name}!`);
-      } else {
-        showToast(`Logged +${mins}m on ${p.name}`);
-      }
+      showToast(`Logged +${mins}m on ${p.name}`);
     }
 
     function resetSocialUsage(id) {
@@ -4831,7 +4836,7 @@
       p.usedMin = 0;
       saveState();
       renderScreen();
-      showToast(`Reset ${p.name} timer`);
+      showToast(`Reset daily usage for ${p.name}`);
     }
 
     function deleteSocialPlatform(id) {
@@ -4839,31 +4844,52 @@
       shield.platforms = (shield.platforms || []).filter(x => x.id !== id);
       saveState();
       renderScreen();
-      showToast('App removed');
+      showToast('App removed from Social Shield');
     }
 
     function openAddSocialPlatformModal() {
       openBackdrop();
       const modal = document.getElementById('form-modal');
       modal.classList.remove('hidden');
+      const presets = [
+        { name: 'Instagram', url: 'https://instagram.com', color: '#FB7185' },
+        { name: 'WhatsApp', url: 'https://web.whatsapp.com', color: '#2AD87F' },
+        { name: 'YouTube', url: 'https://youtube.com', color: '#F43F5E' },
+        { name: 'Telegram', url: 'https://web.telegram.org', color: '#38BDF8' },
+        { name: 'Facebook', url: 'https://facebook.com', color: '#60A5FA' }
+      ];
+      window._socialPresets = presets;
       document.getElementById('form-modal-content').innerHTML = `
-        <h3 class="text-sm font-bold text-white mb-3">Add Social App to Shield</h3>
+        <h3 class="text-sm font-bold text-white mb-2">Link Social Media App</h3>
+        <div class="flex flex-wrap gap-1.5 mb-3">
+          ${presets.map((pr, idx) => `
+            <button type="button" onclick="fillSocialPreset(${idx})" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-semibold text-white">
+              + ${pr.name}
+            </button>
+          `).join('')}
+        </div>
         <form onsubmit="submitSocialPlatform(event)" class="space-y-3">
-          <input id="soc-name" type="text" required placeholder="App name (e.g., Instagram, LinkedIn, TikTok)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:border-[#2AD87F]" />
-          <input id="soc-url" type="url" required placeholder="URL (e.g., https://instagram.com)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:border-[#2AD87F]" />
+          <input id="soc-name" type="text" required placeholder="App Name (e.g., Instagram)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
+          <input id="soc-url" type="url" required placeholder="https://instagram.com" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="text-[10px] text-[#849A8E] block mb-1">Daily Limit (min)</label>
               <input id="soc-limit" type="number" min="1" max="240" value="15" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
             </div>
             <div>
-              <label class="text-[10px] text-[#849A8E] block mb-1">Lock Mode</label>
-              <select id="soc-locked" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white">
-                <option value="1">Locked (10s Pause)</option>
-                <option value="0">Unlocked (Track Only)</option>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Badge Color</label>
+              <select id="soc-color" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white">
+                <option value="#FB7185">Rose Pink</option>
+                <option value="#2AD87F">Emerald Green</option>
+                <option value="#38BDF8">Sky Blue</option>
+                <option value="#FBBF24">Amber Gold</option>
               </select>
             </div>
           </div>
+          <label class="flex items-center gap-2 text-xs text-white/90 cursor-pointer">
+            <input id="soc-locked" type="checkbox" checked class="rounded" />
+            <span>Enable 10-second Mindful Lock Gate</span>
+          </label>
           <div class="flex gap-2 pt-1">
             <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
             <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Add App</button>
@@ -4872,16 +4898,26 @@
       `;
     }
 
+    function fillSocialPreset(idx) {
+      const pr = (window._socialPresets || [])[idx];
+      if (!pr) return;
+      document.getElementById('soc-name').value = pr.name;
+      document.getElementById('soc-url').value = pr.url;
+      document.getElementById('soc-color').value = pr.color;
+    }
+
     function submitSocialPlatform(e) {
       e.preventDefault();
       const name = document.getElementById('soc-name').value.trim();
       const url = document.getElementById('soc-url').value.trim();
-      const limitMin = Number(document.getElementById('soc-limit').value) || 15;
-      const locked = document.getElementById('soc-locked').value === '1';
+      const limitMin = Math.max(1, Number(document.getElementById('soc-limit').value) || 15);
+      const color = document.getElementById('soc-color').value || '#2AD87F';
+      const locked = Boolean(document.getElementById('soc-locked')?.checked);
       if (!name || !url) return;
 
       const shield = getSocialShieldData();
-      shield.platforms.push({ id: Date.now(), name, url, limitMin, usedMin: 0, locked, color: '#2AD87F' });
+      shield.platforms = shield.platforms || [];
+      shield.platforms.push({ id: Date.now(), name, url, limitMin, usedMin: 0, locked, color });
       saveState();
       closeAllModals();
       renderScreen();
@@ -4893,13 +4929,41 @@
       const p = (shield.platforms || []).find(x => x.id === id);
       if (!p) return;
 
-      if (shield.strictFocusLock && focusRuntime.running && p.locked) {
-        showToast(`Blocked! Finish your Focus Timer session first.`);
-        return;
-      }
+      const overLimit = (Number(p.usedMin) || 0) >= (Number(p.limitMin) || 15);
+      const focusBlocked = shield.strictFocusLock && focusRuntime.running;
 
-      if (!p.locked) {
-        window.open(p.url, '_blank', 'noopener');
+      if (p.locked || overLimit || focusBlocked) {
+        openBackdrop();
+        const modal = document.getElementById('form-modal');
+        modal.classList.remove('hidden');
+        const reasonTitle = focusBlocked
+          ? `Blocked During Focus Session`
+          : overLimit
+            ? `Daily Limit Reached (${p.usedMin}m / ${p.limitMin}m)`
+            : `${p.name} is Locked`;
+        const reasonDesc = focusBlocked
+          ? `Your Focus Timer is actively running. Complete or pause your focus session before opening ${p.name}.`
+          : overLimit
+            ? `You have used all ${p.limitMin} minutes allocated for ${p.name} today. Protect your focus and stay off until tomorrow.`
+            : `${p.name} is currently locked in Social Shield. Tap "Unlock" on the card only if you truly need access.`;
+
+        document.getElementById('form-modal-content').innerHTML = `
+          <div class="text-center space-y-3.5 py-1">
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-400 flex items-center justify-center mx-auto font-bold text-lg">
+              🔒
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-white">${reasonTitle}</h3>
+              <p class="text-xs text-[#849A8E] mt-1.5 leading-relaxed">${reasonDesc}</p>
+            </div>
+            <div class="rounded-2xl bg-[#0C1812] border border-white/10 p-3 text-[11px] text-emerald-200/90">
+              “Discipline is choosing between what you want now and what you want most.”
+            </div>
+            <button type="button" onclick="closeAllModals()" class="w-full py-2.5 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold shadow-glow">
+              Back to Focus ✓
+            </button>
+          </div>
+        `;
         return;
       }
 
@@ -4907,28 +4971,25 @@
       const modal = document.getElementById('form-modal');
       modal.classList.remove('hidden');
       let secondsLeft = 10;
-      const overLimit = p.usedMin >= p.limitMin;
 
       document.getElementById('form-modal-content').innerHTML = `
         <div class="text-center space-y-3">
           <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/35 text-amber-300 flex items-center justify-center mx-auto font-bold text-lg">
             🛡
           </div>
-          <h3 class="text-sm font-bold text-white">Mindful Pause — ${p.name}</h3>
-          <p class="text-xs text-[#849A8E] leading-relaxed">
-            ${overLimit
-              ? `You have already used <strong class="text-rose-400">${p.usedMin}m / ${p.limitMin}m</strong> today. Are you sure you need to open ${p.name}?`
-              : `Take a deep breath. You have used <strong class="text-white">${p.usedMin}m</strong> of your <strong class="text-[#2AD87F]">${p.limitMin}m</strong> daily budget.`}
-          </p>
-          <input id="gate-intention-input" type="text" placeholder="What is your intention? (e.g., Reply to 1 message)" class="w-full rounded-xl bg-[#0C1812] border border-white/10 px-3 py-2 text-xs text-white text-center focus:border-[#2AD87F]" />
-          <div id="gate-countdown-box" class="text-xs font-bold text-[#2AD87F]">
-            Wait ${secondsLeft}s to unlock intentionally...
+          <div>
+            <h3 class="text-base font-bold text-white">Mindful Check: ${p.name}</h3>
+            <p class="text-[11px] text-[#849A8E] mt-1">
+              ${p.usedMin}m used of your ${p.limitMin}m daily budget.
+            </p>
           </div>
+          <input id="gate-intention" type="text" placeholder="Why are you opening ${p.name} right now?" class="w-full rounded-xl bg-[#0C1812] border border-white/10 px-3 py-2 text-xs text-white focus:border-[#2AD87F]" />
+          <div class="text-xs font-semibold text-[#2AD87F]" id="gate-countdown">Pause &amp; breathe... ${secondsLeft}s</div>
           <div class="flex gap-2 pt-1">
             <button type="button" onclick="clearInterval(socialGateTimer); closeAllModals();" class="flex-1 py-2.5 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">
-              Stay Focused (Close)
+              Stay Focused
             </button>
-            <button id="gate-proceed-btn" type="button" disabled onclick="proceedToSocialApp(${p.id})" class="flex-1 py-2.5 rounded-xl bg-white/10 text-xs font-semibold text-zinc-500">
+            <button id="gate-proceed-btn" type="button" disabled onclick="proceedToSocialApp(${p.id})" class="flex-1 py-2.5 rounded-xl bg-white/10 text-xs font-semibold text-white opacity-40">
               Wait (${secondsLeft}s)
             </button>
           </div>
@@ -4938,21 +4999,21 @@
       clearInterval(socialGateTimer);
       socialGateTimer = setInterval(() => {
         secondsLeft -= 1;
+        const cd = document.getElementById('gate-countdown');
         const btn = document.getElementById('gate-proceed-btn');
-        const box = document.getElementById('gate-countdown-box');
-        if (!btn || !box) {
+        if (!cd || !btn) {
           clearInterval(socialGateTimer);
           return;
         }
         if (secondsLeft > 0) {
-          box.textContent = `Wait ${secondsLeft}s to unlock intentionally...`;
+          cd.textContent = `Pause & breathe... ${secondsLeft}s`;
           btn.textContent = `Wait (${secondsLeft}s)`;
         } else {
           clearInterval(socialGateTimer);
-          box.textContent = 'Ready — enter mindfully';
+          cd.textContent = 'Ready if you still intend to open:';
           btn.disabled = false;
-          btn.className = 'flex-1 py-2.5 rounded-xl bg-white/15 hover:bg-white/20 text-xs font-semibold text-white';
-          btn.textContent = `Continue to ${p.name}`;
+          btn.classList.remove('opacity-40');
+          btn.textContent = `Open ${p.name} →`;
         }
       }, 1000);
     }
@@ -4962,11 +5023,16 @@
       const shield = getSocialShieldData();
       const p = (shield.platforms || []).find(x => x.id === id);
       closeAllModals();
-      if (p) {
-        window.open(p.url, '_blank', 'noopener');
-      }
+      if (!p) return;
+      p.usedMin = (Number(p.usedMin) || 0) + 5;
+      saveState();
+      renderScreen();
+      window.open(p.url, '_blank', 'noopener');
     }
 
+    /* ==========================================================================
+       TRASH, GLOBAL SEARCH, ITEM EDITING & PIN LOCK
+       ========================================================================== */
     function renderTrashScreen() {
       const trash = state.trash || [];
       return `
@@ -5034,9 +5100,6 @@
       showToast('Trash emptied');
     }
 
-    /* ==========================================================================
-       GLOBAL SEARCH MODAL
-       ========================================================================== */
     function openSearchModal() {
       const modal = document.getElementById('search-modal');
       modal.classList.remove('hidden');
@@ -5294,9 +5357,6 @@
       showToast('Updated!');
     }
 
-    /* ==========================================================================
-       PIN LOCK & 30-SECOND INACTIVITY AUTO-LOCK
-       ========================================================================== */
     let pinEntryBuffer = '';
     let lastHiddenAt = 0;
 
@@ -5822,8 +5882,8 @@
             <div><div class="text-xs font-bold text-white">Gemini AI &amp; Notion Docs</div><div class="text-[10px] text-emerald-200/80">Co-Pilot chat, Day Planner, Budget &amp; Pages</div></div>
           </button>
           <button onclick="navigate('social')" class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 hover:bg-amber-500/15 flex items-center gap-2.5 text-left col-span-2">
-            <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0 font-bold text-xs">🛡</span>
-            <div><div class="text-xs font-bold text-white">Social Media Shield</div><div class="text-[10px] text-[#849A8E]">Screen-time limits &amp; 10-second mindful lock</div></div>
+            <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0 font-bold text-sm">🛡</span>
+            <div><div class="text-xs font-bold text-white">Social Media Shield</div><div class="text-[10px] text-amber-200/80">Link Instagram &amp; WhatsApp with 10s awareness lock</div></div>
           </button>
           <button onclick="navigate('insights')" class="p-3 rounded-2xl bg-white/5 hover:bg-white/10 flex items-center gap-2.5 text-left">
             <span class="w-8 h-8 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg></span>
@@ -6082,20 +6142,32 @@
           <form onsubmit="submitGoal(event)" class="space-y-3">
             <input id="goal-title" type="text" required placeholder="Goal name (e.g., Emergency Fund, New Bike)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
             <div class="grid grid-cols-2 gap-2">
-              <input id="goal-saved" type="number" min="0" value="0" placeholder="Already saved (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
-              <input id="goal-target" type="number" min="1" required placeholder="Target budget (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+              <div>
+                <label class="text-[10px] text-[#849A8E] block mb-1">Initial Saved (${cur})</label>
+                <input id="goal-saved" type="number" min="0" value="0" placeholder="0" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none" />
+              </div>
+              <div>
+                <label class="text-[10px] text-[#849A8E] block mb-1">Target Budget (${cur})</label>
+                <input id="goal-target" type="number" min="1" required placeholder="50000" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none" />
+              </div>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <select id="goal-cat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
-                <option value="Savings">Savings</option>
-                <option value="Tech & Gear">Tech &amp; Gear</option>
-                <option value="Emergency">Emergency</option>
-                <option value="Travel">Travel</option>
-                <option value="Business">Business</option>
-                <option value="Home">Home</option>
-                <option value="Education">Education</option>
-              </select>
-              <input id="goal-deadline" type="date" value="${defaultTargetDate}" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+              <div>
+                <label class="text-[10px] text-[#849A8E] block mb-1">Category</label>
+                <select id="goal-cat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
+                  <option value="Tech & Gear">Tech &amp; Gear</option>
+                  <option value="Emergency">Emergency Fund</option>
+                  <option value="Travel">Travel</option>
+                  <option value="Business">Business</option>
+                  <option value="Home">Home</option>
+                  <option value="Education">Education</option>
+                  <option value="Savings" selected>General Savings</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] text-[#849A8E] block mb-1">Target Date</label>
+                <input id="goal-deadline" type="date" value="${defaultTargetDate}" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none" />
+              </div>
             </div>
             <div class="flex gap-2 pt-1">
               <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
@@ -6349,7 +6421,7 @@
       e.preventDefault();
       const title = document.getElementById('goal-title').value.trim();
       const saved = Number(document.getElementById('goal-saved').value) || 0;
-      const target = Number(document.getElementById('goal-target').value) || 1000;
+      const target = Math.max(1, Number(document.getElementById('goal-target').value) || 1000);
       const category = document.getElementById('goal-cat')?.value || 'Savings';
       const targetDate = document.getElementById('goal-deadline')?.value || '';
       const deadline = targetDate ? formatTaskDateLabel(targetDate) : 'Flexible';

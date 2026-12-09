@@ -4223,6 +4223,10 @@
     function renderGoalsScreen() {
       const cur = state.profile.currency || '₹';
       const goals = state.goals || [];
+      const totalSavedAll = goals.reduce((s, g) => s + (Number(g.saved) || 0), 0);
+      const totalTargetAll = goals.reduce((s, g) => s + (Number(g.target) || 0), 0);
+      const overallPct = totalTargetAll > 0 ? Math.min(100, Math.round((totalSavedAll / totalTargetAll) * 100)) : 0;
+
       return `
         <header class="flex items-center justify-between pt-1">
           <button onclick="navigate('home')" class="w-8 h-8 rounded-full flex items-center justify-center text-white/90 hover:bg-white/10">
@@ -4232,42 +4236,121 @@
           <button onclick="openFormModal('goal')" class="px-3 py-1 rounded-full bg-[#2AD87F] text-[#05120B] text-xs font-bold">+ Goal</button>
         </header>
 
+        <!-- Total Savings Hero Card -->
+        <div class="rounded-3xl p-4 bg-gradient-to-br from-[#16422B] via-[#0F2C1D] to-[#0A1E13] border border-[#2AD87F]/35 shadow-lg space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-[#2AD87F]">Total Goal Savings</span>
+              <div class="text-2xl font-extrabold text-white mt-0.5">${cur}${totalSavedAll.toLocaleString()}</div>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] text-[#849A8E]">Combined Target</span>
+              <div class="text-sm font-bold text-white/90 mt-0.5">${cur}${totalTargetAll.toLocaleString()} (${overallPct}%)</div>
+            </div>
+          </div>
+          <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+            <div class="progress-shimmer h-full rounded-full bg-[#2AD87F] transition-all duration-300" style="width:${overallPct}%"></div>
+          </div>
+        </div>
+
         ${goals.length === 0 ? `
           <div class="rounded-2xl bg-[#132019] border border-white/5 p-8 text-center">
-            <p class="text-xs text-[#849A8E]">No savings goals yet.</p>
+            <p class="text-xs text-[#849A8E]">No savings goals yet. Set a target for your next big milestone!</p>
             <button onclick="openFormModal('goal')" class="mt-3 px-4 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-semibold">+ Create First Goal</button>
           </div>
         ` : `
           <div class="space-y-3">
             ${goals.map(g => {
-              const pct = g.target > 0 ? Math.min(100, Math.round((g.saved / g.target) * 100)) : 0;
+              const saved = Number(g.saved) || 0;
+              const target = Math.max(1, Number(g.target) || 1000);
+              const remaining = Math.max(0, target - saved);
+              const pct = Math.min(100, Math.round((saved / target) * 100));
+              const isCompleted = saved >= target;
+              const catLabel = g.category || 'Savings';
+              const logs = Array.isArray(g.logs) ? g.logs : [];
+
+              // Calculate smart monthly & daily saving pace if targetDate ISO exists
+              let paceHint = '';
+              if (!isCompleted && g.targetDate) {
+                const daysLeft = Math.ceil((new Date(g.targetDate + 'T00:00:00') - new Date()) / (1000 * 60 * 60 * 24));
+                if (daysLeft > 0) {
+                  const perDay = Math.ceil(remaining / daysLeft);
+                  const monthsLeft = Math.max(1, Math.round(daysLeft / 30));
+                  const perMonth = Math.ceil(remaining / monthsLeft);
+                  paceHint = `Save ~${cur}${perDay.toLocaleString()}/day or ${cur}${perMonth.toLocaleString()}/mo (${daysLeft}d left)`;
+                }
+              }
+
               return `
-                <div class="rounded-3xl bg-[#132019] border border-white/10 p-4 space-y-3">
+                <div class="rounded-3xl bg-[#132019] border ${isCompleted ? 'border-[#2AD87F]/50' : 'border-white/10'} p-4 space-y-3">
                   <div class="flex items-start justify-between gap-2">
-                    <div class="flex items-center gap-2.5">
-                      <span class="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-9 h-9 rounded-xl ${isCompleted ? 'bg-[#2AD87F] text-[#05120B]' : 'bg-amber-500/15 text-amber-400'} flex items-center justify-center shrink-0 font-bold text-xs">
+                        ${isCompleted ? '✓' : '◎'}
                       </span>
-                      <div>
-                        <div class="text-sm font-semibold text-white">${g.title}</div>
-                        <div class="text-[11px] text-[#849A8E] mt-0.5">Target: ${g.deadline || 'Flexible'}</div>
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="text-sm font-bold text-white truncate">${g.title}</span>
+                          <span class="px-1.5 py-0.5 rounded bg-white/5 text-[9px] font-semibold text-emerald-300">${catLabel}</span>
+                        </div>
+                        <div class="text-[11px] text-[#849A8E] mt-0.5">
+                          ${isCompleted ? 'Goal Achieved! 🎉' : `Remaining: ${cur}${remaining.toLocaleString()} • ${g.targetDate ? formatTaskDateLabel(g.targetDate) : (g.deadline || 'Flexible')}`}
+                        </div>
                       </div>
                     </div>
-                    <button onclick="deleteItem('goal', ${g.id})" class="text-xs text-rose-400">Delete</button>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button onclick="openEditGoalModal(${g.id})" class="px-2 py-1 rounded-lg bg-white/5 text-[10px] font-semibold text-[#849A8E] hover:text-white">Edit</button>
+                      <button onclick="deleteItem('goal', ${g.id})" aria-label="Delete Goal" class="p-1 text-zinc-500 hover:text-rose-400 text-xs">✕</button>
+                    </div>
                   </div>
+
+                  <!-- Progress Bar + Milestone Markers -->
                   <div>
                     <div class="flex justify-between text-xs mb-1.5">
-                      <span class="font-bold text-[#2AD87F]">${cur}${g.saved.toLocaleString()}</span>
-                      <span class="text-[#849A8E]">of ${cur}${g.target.toLocaleString()} (${pct}%)</span>
+                      <span class="font-bold text-[#2AD87F]">${cur}${saved.toLocaleString()}</span>
+                      <span class="text-[#849A8E]">of ${cur}${target.toLocaleString()} (${pct}%)</span>
                     </div>
-                    <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
-                      <div class="h-full rounded-full bg-[#2AD87F] transition-all duration-300" style="width:${pct}%"></div>
+                    <div class="relative w-full h-3 rounded-full bg-white/10 overflow-hidden">
+                      <div class="h-full rounded-full bg-gradient-to-r from-[#2AD87F] to-[#4ADE80] transition-all duration-300" style="width:${pct}%"></div>
+                    </div>
+                    <div class="flex justify-between text-[9px] text-[#849A8E] mt-1 px-0.5">
+                      <span class="${pct >= 25 ? 'text-[#2AD87F] font-bold' : ''}">25%</span>
+                      <span class="${pct >= 50 ? 'text-[#2AD87F] font-bold' : ''}">50%</span>
+                      <span class="${pct >= 75 ? 'text-[#2AD87F] font-bold' : ''}">75%</span>
+                      <span class="${pct >= 100 ? 'text-[#2AD87F] font-bold' : ''}">100%</span>
                     </div>
                   </div>
-                  <div class="flex gap-2 pt-1">
-                    <button onclick="addGoalDeposit(${g.id}, 500)" class="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-white">+ ${cur}500</button>
-                    <button onclick="addGoalDeposit(${g.id}, 2000)" class="flex-1 py-2 rounded-xl bg-[#2AD87F]/15 text-[#2AD87F] text-xs font-semibold">+ ${cur}2,000</button>
+
+                  ${paceHint ? `
+                    <div class="rounded-xl bg-[#0C1812] border border-white/5 px-3 py-1.5 text-[10px] text-emerald-200/90 flex items-center justify-between">
+                      <span>${paceHint}</span>
+                    </div>
+                  ` : ''}
+
+                  <!-- Custom Amount + Quick Deposit Controls -->
+                  <div class="grid grid-cols-3 gap-2 pt-1">
+                    <button onclick="openCustomGoalTransactionModal(${g.id}, 'add')" class="py-2 px-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold shadow-glow active:scale-95 transition">
+                      + Custom
+                    </button>
+                    <button onclick="addGoalDeposit(${g.id}, 500)" class="py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-white active:scale-95 transition">
+                      + ${cur}500
+                    </button>
+                    <button onclick="openCustomGoalTransactionModal(${g.id}, 'withdraw')" class="py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/20 text-xs font-semibold text-rose-400 active:scale-95 transition">
+                      - Withdraw
+                    </button>
                   </div>
+
+                  ${logs.length > 0 ? `
+                    <div class="pt-2 border-t border-white/5 space-y-1">
+                      <div class="text-[10px] font-semibold text-[#849A8E]">Recent Activity</div>
+                      ${logs.slice(0, 2).map(lg => `
+                        <div class="flex items-center justify-between text-[10px]">
+                          <span class="text-white/80 truncate">${lg.note || (lg.type === 'withdraw' ? 'Withdrawal' : 'Deposit')} • ${lg.date}</span>
+                          <span class="font-bold ${lg.type === 'withdraw' ? 'text-rose-400' : 'text-[#2AD87F]'}">${lg.type === 'withdraw' ? '-' : '+'}${cur}${lg.amount.toLocaleString()}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  ` : ''}
                 </div>
               `;
             }).join('')}
@@ -4276,10 +4359,153 @@
       `;
     }
 
+    function openCustomGoalTransactionModal(goalId, mode = 'add') {
+      const g = (state.goals || []).find(item => item.id === goalId);
+      if (!g) return;
+      const cur = state.profile.currency || '₹';
+      const remaining = Math.max(0, (Number(g.target) || 0) - (Number(g.saved) || 0));
+      const isWithdraw = mode === 'withdraw';
+
+      openBackdrop();
+      const modal = document.getElementById('form-modal');
+      modal.classList.remove('hidden');
+      document.getElementById('form-modal-content').innerHTML = `
+        <h3 class="text-sm font-bold text-white mb-1">${isWithdraw ? 'Withdraw from Goal' : 'Add Custom Savings'}</h3>
+        <p class="text-[11px] text-[#849A8E] mb-3">${g.title} • Saved: <strong class="text-white">${cur}${(g.saved || 0).toLocaleString()}</strong> / ${cur}${(g.target || 0).toLocaleString()}</p>
+        <form onsubmit="submitCustomGoalTransaction(event, ${g.id}, '${mode}')" class="space-y-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[10px] text-[#849A8E]">Amount (${cur})</label>
+              ${!isWithdraw && remaining > 0 ? `<button type="button" onclick="document.getElementById('goal-custom-amt').value=${remaining}" class="text-[10px] font-semibold text-[#2AD87F]">Fill Remaining (${cur}${remaining.toLocaleString()})</button>` : ''}
+            </div>
+            <input id="goal-custom-amt" type="number" required min="1" step="any" placeholder="Enter custom amount..." class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2.5 text-sm font-bold text-white focus:border-[#2AD87F]" />
+          </div>
+          <input id="goal-custom-note" type="text" placeholder="${isWithdraw ? 'Reason for withdrawal (optional)' : 'Note (e.g., Freelance bonus, Monthly save)'}" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:border-[#2AD87F]" />
+          <label class="flex items-center gap-2 text-xs text-white/90 cursor-pointer pt-0.5">
+            <input id="goal-sync-balance" type="checkbox" class="rounded" />
+            <span>${isWithdraw ? 'Add withdrawn money back to Main Balance' : 'Deduct this amount from Main Balance'}</span>
+          </label>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
+            <button type="submit" class="flex-1 py-2 rounded-xl ${isWithdraw ? 'bg-rose-500 text-white' : 'bg-[#2AD87F] text-[#05120B]'} text-xs font-bold">
+              ${isWithdraw ? 'Withdraw' : 'Add Money'}
+            </button>
+          </div>
+        </form>
+      `;
+      setTimeout(() => document.getElementById('goal-custom-amt')?.focus(), 50);
+    }
+
+    function submitCustomGoalTransaction(e, goalId, mode) {
+      e.preventDefault();
+      const g = (state.goals || []).find(item => item.id === goalId);
+      if (!g) return;
+      const amt = Number(document.getElementById('goal-custom-amt').value);
+      const note = (document.getElementById('goal-custom-note')?.value || '').trim();
+      const syncBal = Boolean(document.getElementById('goal-sync-balance')?.checked);
+      if (!amt || amt <= 0) return;
+
+      const cur = state.profile.currency || '₹';
+      g.logs = Array.isArray(g.logs) ? g.logs : [];
+
+      if (mode === 'withdraw') {
+        const actualWithdraw = Math.min(g.saved || 0, amt);
+        g.saved = Math.max(0, (g.saved || 0) - actualWithdraw);
+        g.logs.unshift({ id: Date.now(), type: 'withdraw', amount: actualWithdraw, note: note || 'Withdrawal', date: 'Today' });
+        if (syncBal) {
+          state.balance += actualWithdraw;
+        }
+        showToast(`Withdrew ${cur}${actualWithdraw.toLocaleString()} from ${g.title}`);
+      } else {
+        g.saved = (g.saved || 0) + amt;
+        g.logs.unshift({ id: Date.now(), type: 'add', amount: amt, note: note || 'Custom deposit', date: 'Today' });
+        if (syncBal) {
+          state.balance = Math.max(0, state.balance - amt);
+          state.transactions.unshift({
+            id: Date.now(),
+            type: 'expense',
+            title: `Saved for ${g.title}`,
+            category: 'Others',
+            amount: amt,
+            date: getTodayISO(),
+            time: 'Today',
+            repeat: 'none'
+          });
+        }
+        showToast(g.saved >= g.target ? `🎉 Goal "${g.title}" completed!` : `Added +${cur}${amt.toLocaleString()} to ${g.title}!`);
+      }
+
+      saveState();
+      closeAllModals();
+      renderScreen();
+    }
+
+    function openEditGoalModal(goalId) {
+      const g = (state.goals || []).find(item => item.id === goalId);
+      if (!g) return;
+      const cur = state.profile.currency || '₹';
+      openBackdrop();
+      const modal = document.getElementById('form-modal');
+      modal.classList.remove('hidden');
+      document.getElementById('form-modal-content').innerHTML = `
+        <h3 class="text-sm font-bold text-white mb-3">Edit Savings Goal</h3>
+        <form onsubmit="saveEditedGoal(event, ${g.id})" class="space-y-3">
+          <div>
+            <label class="text-[10px] text-[#849A8E] block mb-1">Goal Name</label>
+            <input id="eg-title" type="text" required value="${(g.title || '').replace(/"/g, '&quot;')}" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Saved So Far (${cur})</label>
+              <input id="eg-saved" type="number" min="0" value="${g.saved || 0}" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Target Budget (${cur})</label>
+              <input id="eg-target" type="number" min="1" required value="${g.target || 1000}" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Category</label>
+              <select id="eg-cat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white">
+                ${['Tech & Gear', 'Emergency', 'Travel', 'Business', 'Home', 'Education', 'Savings'].map(c => `<option value="${c}" ${(g.category || 'Savings') === c ? 'selected' : ''}>${c}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Target Date</label>
+              <input id="eg-date" type="date" value="${g.targetDate || ''}" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white" />
+            </div>
+          </div>
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
+            <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Save Changes</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function saveEditedGoal(e, goalId) {
+      e.preventDefault();
+      const g = (state.goals || []).find(item => item.id === goalId);
+      if (!g) return;
+      g.title = document.getElementById('eg-title').value.trim();
+      g.saved = Number(document.getElementById('eg-saved').value) || 0;
+      g.target = Math.max(1, Number(document.getElementById('eg-target').value) || 1000);
+      g.category = document.getElementById('eg-cat').value;
+      g.targetDate = document.getElementById('eg-date').value || '';
+      g.deadline = g.targetDate ? formatTaskDateLabel(g.targetDate) : (g.deadline || 'Flexible');
+      saveState();
+      closeAllModals();
+      renderScreen();
+      showToast('Goal updated!');
+    }
+
     function addGoalDeposit(goalId, amount) {
       const g = (state.goals || []).find(item => item.id === goalId);
       if (!g) return;
-      g.saved += amount;
+      g.saved = (g.saved || 0) + amount;
+      g.logs = Array.isArray(g.logs) ? g.logs : [];
+      g.logs.unshift({ id: Date.now(), type: 'add', amount, note: 'Quick deposit', date: 'Today' });
       saveState();
       renderScreen();
       showToast(`Added ${state.profile.currency || '₹'}${amount} toward ${g.title}!`);
@@ -5536,15 +5762,27 @@
           </form>
         `;
       } else if (type === 'goal') {
+        const defaultTargetDate = getOffsetDateISO(90);
         box.innerHTML = `
           <h3 class="text-sm font-bold text-white mb-3">New Savings Goal</h3>
           <form onsubmit="submitGoal(event)" class="space-y-3">
-            <input id="goal-title" type="text" required placeholder="Goal name (e.g., Emergency Fund)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none" />
+            <input id="goal-title" type="text" required placeholder="Goal name (e.g., Emergency Fund, New Bike)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
             <div class="grid grid-cols-2 gap-2">
-              <input id="goal-saved" type="number" min="0" value="0" placeholder="Already saved (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none" />
-              <input id="goal-target" type="number" min="1" required placeholder="Target (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none" />
+              <input id="goal-saved" type="number" min="0" value="0" placeholder="Already saved (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+              <input id="goal-target" type="number" min="1" required placeholder="Target budget (${cur})" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
             </div>
-            <input id="goal-deadline" type="text" placeholder="Target date (e.g., Dec 2027)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white focus:outline-none" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="goal-cat" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none">
+                <option value="Savings">Savings</option>
+                <option value="Tech & Gear">Tech &amp; Gear</option>
+                <option value="Emergency">Emergency</option>
+                <option value="Travel">Travel</option>
+                <option value="Business">Business</option>
+                <option value="Home">Home</option>
+                <option value="Education">Education</option>
+              </select>
+              <input id="goal-deadline" type="date" value="${defaultTargetDate}" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white focus:outline-none focus:border-[#2AD87F]" />
+            </div>
             <div class="flex gap-2 pt-1">
               <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
               <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Save Goal</button>
@@ -5798,11 +6036,22 @@
       const title = document.getElementById('goal-title').value.trim();
       const saved = Number(document.getElementById('goal-saved').value) || 0;
       const target = Number(document.getElementById('goal-target').value) || 1000;
-      const deadline = document.getElementById('goal-deadline').value.trim() || 'Flexible';
+      const category = document.getElementById('goal-cat')?.value || 'Savings';
+      const targetDate = document.getElementById('goal-deadline')?.value || '';
+      const deadline = targetDate ? formatTaskDateLabel(targetDate) : 'Flexible';
       if (!title) return;
 
       state.goals = state.goals || [];
-      state.goals.push({ id: Date.now(), title, saved, target, deadline });
+      state.goals.push({
+        id: Date.now(),
+        title,
+        saved,
+        target,
+        category,
+        targetDate,
+        deadline,
+        logs: saved > 0 ? [{ id: Date.now() + 1, type: 'add', amount: saved, note: 'Initial savings', date: 'Today' }] : []
+      });
       saveState();
       closeAllModals();
       navigate('goals');

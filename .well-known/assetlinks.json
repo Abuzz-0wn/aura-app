@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.abuzz_0wn.twa",
+        "sha256_cert_fingerprints": ["F6:3A:4B:C6:25:DC:4C:08:8C:81:38:17:8E:1E:7E:45:79:10:40:0D:8A:01:60:EF:9A:5B:AA:88:2E:64:67:38"]
+      }
+    }]

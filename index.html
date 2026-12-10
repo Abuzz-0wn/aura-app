@@ -6,7 +6,17 @@
   <meta name="theme-color" content="#070D0A" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="AURA — Plan, Focus, Grow. Personal finance, daily tasks, habits, notes, goals, and Gemini AI co-pilot." />
+  <link id="aura-pwa-manifest" rel="manifest" href="manifest.json" />
   <title>AURA — Plan • Focus • Grow</title>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1092,6 +1102,8 @@
         socialShield: {
           strictFocusLock: true,
           dailyCapMinutes: 45,
+          notificationsEnabled: false,
+          reminderIntervalMin: 30,
           platforms: [
             { id: 1, name: 'Instagram', url: 'https://instagram.com', limitMin: 15, usedMin: 10, locked: true, color: '#FB7185' },
             { id: 2, name: 'YouTube', url: 'https://youtube.com', limitMin: 20, usedMin: 12, locked: true, color: '#F43F5E' },
@@ -4684,12 +4696,93 @@
        SOCIAL MEDIA AWARENESS & MINDFUL LOCK SHIELD
        ========================================================================== */
     let socialGateTimer = null;
+    let socialReminderIntervalId = null;
 
     function getSocialShieldData() {
       if (!state.socialShield) {
         state.socialShield = createEmptyState().socialShield;
       }
       return state.socialShield;
+    }
+
+    function triggerAuraPushNotification(title, body) {
+      if (!('Notification' in window)) {
+        showToast(`${title}: ${body}`);
+        return;
+      }
+      if (Notification.permission === 'granted') {
+        try {
+          new Notification(title, {
+            body,
+            tag: 'aura-social-shield',
+            renotify: true
+          });
+        } catch (e) {
+          showToast(`${title}: ${body}`);
+        }
+      } else {
+        showToast(`${title}: ${body}`);
+      }
+    }
+
+    async function toggleSocialNotifications() {
+      const shield = getSocialShieldData();
+      if (!('Notification' in window)) {
+        showToast('Push notifications not supported in this preview frame; works in Chrome/Safari!');
+        return;
+      }
+      if (shield.notificationsEnabled) {
+        shield.notificationsEnabled = false;
+        clearInterval(socialReminderIntervalId);
+        saveState();
+        renderScreen();
+        showToast('Mindful reminders turned off');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === 'granted') {
+        shield.notificationsEnabled = true;
+        saveState();
+        startSocialReminderScheduler();
+        renderScreen();
+        triggerAuraPushNotification('AURA Social Shield Active 🛡', 'You will receive mindful reminders & daily screen-time alerts.');
+      } else {
+        showToast('Please allow notifications in your browser settings');
+      }
+    }
+
+    function setSocialReminderInterval(mins) {
+      const shield = getSocialShieldData();
+      shield.reminderIntervalMin = Number(mins) || 30;
+      saveState();
+      if (shield.notificationsEnabled) {
+        startSocialReminderScheduler();
+      }
+      renderScreen();
+      showToast(`Reminder interval set to every ${shield.reminderIntervalMin} min`);
+    }
+
+    function startSocialReminderScheduler() {
+      clearInterval(socialReminderIntervalId);
+      const shield = getSocialShieldData();
+      if (!shield.notificationsEnabled) return;
+      const intervalMs = Math.max(5, Number(shield.reminderIntervalMin) || 30) * 60 * 1000;
+      socialReminderIntervalId = setInterval(() => {
+        const pendingCount = (state.tasks || []).filter(t => !t.done).length;
+        const msg = pendingCount > 0
+          ? `Pause & check in: you still have ${pendingCount} pending task${pendingCount === 1 ? '' : 's'} today!`
+          : 'Stay intentional with your screen time. Protect your focus!';
+        triggerAuraPushNotification('AURA Mindful Reminder 🌿', msg);
+      }, intervalMs);
+    }
+
+    function sendTestSocialReminder() {
+      const pendingCount = (state.tasks || []).filter(t => !t.done).length;
+      const msg = pendingCount > 0
+        ? `Mindful check: you have ${pendingCount} task${pendingCount === 1 ? '' : 's'} waiting today. Stay focused!`
+        : 'Mindful check: stay intentional before opening social media!';
+      triggerAuraPushNotification('AURA Mindful Reminder 🛡', msg);
+      showToast('Reminder notification sent!');
     }
 
     function renderSocialShieldScreen() {
@@ -4699,6 +4792,8 @@
       const totalLimit = platforms.reduce((s, p) => s + (Number(p.limitMin) || 15), 0);
       const overallPct = totalLimit > 0 ? Math.min(100, Math.round((totalUsed / totalLimit) * 100)) : 0;
       const lockedCount = platforms.filter(p => p.locked).length;
+      const notifGranted = ('Notification' in window) && Notification.permission === 'granted' && shield.notificationsEnabled;
+      const remMin = Number(shield.reminderIntervalMin) || 30;
 
       return `
         <header class="flex items-center justify-between pt-1">
@@ -4730,6 +4825,37 @@
             </div>
             <button onclick="toggleStrictFocusLock()" class="w-11 h-6 rounded-full p-0.5 transition ${shield.strictFocusLock ? 'bg-[#2AD87F]' : 'bg-zinc-600'}">
               <div class="w-5 h-5 rounded-full bg-white transition-transform ${shield.strictFocusLock ? 'translate-x-5' : 'translate-x-0'}"></div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Push Notification Reminders Card -->
+        <div class="rounded-2xl bg-[#132019] border border-sky-500/25 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </span>
+              <div>
+                <div class="text-xs font-bold text-white">Push Notification Reminders</div>
+                <div class="text-[10px] text-[#849A8E]">${notifGranted ? 'Active • Limit alerts & check-ins ON' : 'Enable phone/browser awareness alerts'}</div>
+              </div>
+            </div>
+            <button onclick="toggleSocialNotifications()" class="w-11 h-6 rounded-full p-0.5 transition shrink-0 ${notifGranted ? 'bg-[#2AD87F]' : 'bg-zinc-600'}">
+              <div class="w-5 h-5 rounded-full bg-white transition-transform ${notifGranted ? 'translate-x-5' : 'translate-x-0'}"></div>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1 border-t border-white/5">
+            <div class="flex items-center gap-1">
+              ${[15, 30, 45, 60].map(m => `
+                <button type="button" onclick="setSocialReminderInterval(${m})" class="px-2 py-1 rounded-lg text-[10px] font-semibold ${remMin === m ? 'bg-sky-500/20 text-sky-400 border border-sky-500/40' : 'bg-white/5 text-[#849A8E]'}">
+                  ${m}m
+                </button>
+              `).join('')}
+            </div>
+            <button type="button" onclick="sendTestSocialReminder()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[10px] font-semibold text-white">
+              Test Alert 🔔
             </button>
           </div>
         </div>
@@ -4777,12 +4903,12 @@
                   <div class="h-full rounded-full transition-all" style="width:${pct}%; background:${overLimit ? '#FB7185' : p.color}"></div>
                 </div>
 
-                <div class="flex items-center justify-between text-[10px] text-[#849A8E]">
-                  <span>Log screen time:</span>
-                  <div class="flex items-center gap-1.5">
-                    <button onclick="logSocialUsage(${p.id}, 5)" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 text-white">+5m</button>
-                    <button onclick="logSocialUsage(${p.id}, 15)" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 text-white">+15m</button>
-                    <button onclick="resetSocialUsage(${p.id})" class="px-2 py-0.5 rounded bg-white/5 hover:bg-white/10 text-[#2AD87F]">Reset</button>
+                <div class="flex items-center justify-between text-[10px] text-[#849A8E] pt-0.5">
+                  <span>Daily Limit: ${p.limitMin} min</span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="logSocialUsage(${p.id}, 5)" class="text-white/80 hover:text-white">+5m used</button>
+                    <span>•</span>
+                    <button onclick="resetSocialUsage(${p.id})" class="text-[#2AD87F] hover:underline">Reset</button>
                   </div>
                 </div>
               </div>
@@ -4790,15 +4916,28 @@
           }).join('')}
         </div>
 
-        <div class="rounded-2xl bg-[#132019]/70 border border-white/10 p-3.5 space-y-1.5 text-[11px] text-[#849A8E]">
+        <div class="rounded-2xl bg-[#132019]/70 border border-white/10 p-3.5 space-y-2 text-[11px] text-[#849A8E]">
           <div class="font-bold text-white flex items-center justify-between">
-            <span>Lock Native Phone Icons Too (Android &amp; iPhone)</span>
-            <span class="text-[9px] uppercase text-[#2AD87F]">OS Sync Tip</span>
+            <span>2-Sided Auto-Lock Setup (Native App Icon)</span>
+            <button type="button" onclick="copyShieldRedirectUrl('Instagram')" class="px-2 py-0.5 rounded bg-[#2AD87F]/20 text-[#2AD87F] text-[9px] font-bold">Copy Lock URL</button>
           </div>
-          <div>• <strong class="text-white">Android:</strong> Settings → <em>Digital Wellbeing</em> → Dashboard → set 15m App Timer on Instagram &amp; WhatsApp.</div>
-          <div>• <strong class="text-white">iPhone:</strong> Settings → <em>Screen Time</em> → App Limits → Add Limit (15m) with <em>Block at End of Limit</em>.</div>
+          <p class="text-[10px] leading-relaxed">Websites cannot block native phone icons alone. Link your phone's built-in automation to AURA's Lock URL so tapping Instagram on your home screen bounces straight into AURA:</p>
+          <div>• <strong class="text-white">Android (Samsung Routines / MacroDroid):</strong> Trigger: <em>App Opened (Instagram)</em> → Action: <em>Open Website</em> → paste your AURA Lock URL (or set 15m timer in <em>Digital Wellbeing</em>).</div>
+          <div>• <strong class="text-white">iPhone (Shortcuts App):</strong> Automation → <em>When "Instagram" is Opened</em> → <em>Open URLs</em> → paste your AURA Lock URL (set to <em>Run Immediately</em>).</div>
         </div>
       `;
+    }
+
+    function copyShieldRedirectUrl(appName = 'Instagram') {
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      const lockUrl = `${baseUrl}?shield=${encodeURIComponent(appName)}`;
+      const ta = document.createElement('textarea');
+      ta.value = lockUrl;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(`Copied Lock URL for ${appName}!`);
     }
 
     function toggleStrictFocusLock() {
@@ -4826,7 +4965,16 @@
       p.usedMin = (Number(p.usedMin) || 0) + mins;
       saveState();
       renderScreen();
-      showToast(`Logged +${mins}m on ${p.name}`);
+
+      if (p.usedMin >= p.limitMin) {
+        p.locked = true;
+        saveState();
+        triggerAuraPushNotification(`${p.name} Daily Limit Reached 🔒`, `You hit ${p.usedMin}m / ${p.limitMin}m. ${p.name} is now locked!`);
+      } else if (p.usedMin >= Math.floor(p.limitMin * 0.8)) {
+        triggerAuraPushNotification(`${p.name} 80% Limit Warning ⚠️`, `${p.usedMin}m of ${p.limitMin}m used today.`);
+      } else {
+        showToast(`Logged +${mins}m on ${p.name}`);
+      }
     }
 
     function resetSocialUsage(id) {
@@ -4844,7 +4992,7 @@
       shield.platforms = (shield.platforms || []).filter(x => x.id !== id);
       saveState();
       renderScreen();
-      showToast('App removed from Social Shield');
+      showToast('App removed from Shield');
     }
 
     function openAddSocialPlatformModal() {
@@ -4856,40 +5004,34 @@
         { name: 'WhatsApp', url: 'https://web.whatsapp.com', color: '#2AD87F' },
         { name: 'YouTube', url: 'https://youtube.com', color: '#F43F5E' },
         { name: 'Telegram', url: 'https://web.telegram.org', color: '#38BDF8' },
+        { name: 'X / Twitter', url: 'https://x.com', color: '#A855F7' },
         { name: 'Facebook', url: 'https://facebook.com', color: '#60A5FA' }
       ];
-      window._socialPresets = presets;
       document.getElementById('form-modal-content').innerHTML = `
-        <h3 class="text-sm font-bold text-white mb-2">Link Social Media App</h3>
+        <h3 class="text-sm font-bold text-white mb-2">Link Social App to Shield</h3>
         <div class="flex flex-wrap gap-1.5 mb-3">
-          ${presets.map((pr, idx) => `
-            <button type="button" onclick="fillSocialPreset(${idx})" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-semibold text-white">
+          ${presets.map(pr => `
+            <button type="button" onclick="document.getElementById('soc-name').value='${pr.name}'; document.getElementById('soc-url').value='${pr.url}';" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-semibold text-emerald-200">
               + ${pr.name}
             </button>
           `).join('')}
         </div>
         <form onsubmit="submitSocialPlatform(event)" class="space-y-3">
-          <input id="soc-name" type="text" required placeholder="App Name (e.g., Instagram)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
+          <input id="soc-name" type="text" required placeholder="App Name (e.g., Instagram, WhatsApp)" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
           <input id="soc-url" type="url" required placeholder="https://instagram.com" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
           <div class="grid grid-cols-2 gap-2">
             <div>
               <label class="text-[10px] text-[#849A8E] block mb-1">Daily Limit (min)</label>
-              <input id="soc-limit" type="number" min="1" max="240" value="15" class="w-full rounded-xl bg-white/5 border border-white/10 px-3 py-2 text-xs text-white" />
+              <input id="soc-limit" type="number" min="1" max="240" value="15" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white" />
             </div>
             <div>
-              <label class="text-[10px] text-[#849A8E] block mb-1">Badge Color</label>
-              <select id="soc-color" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white">
-                <option value="#FB7185">Rose Pink</option>
-                <option value="#2AD87F">Emerald Green</option>
-                <option value="#38BDF8">Sky Blue</option>
-                <option value="#FBBF24">Amber Gold</option>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Initial Lock State</label>
+              <select id="soc-locked" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-3 py-2 text-xs text-white">
+                <option value="1" selected>Locked 🛡</option>
+                <option value="0">Unlocked (10s Pause)</option>
               </select>
             </div>
           </div>
-          <label class="flex items-center gap-2 text-xs text-white/90 cursor-pointer">
-            <input id="soc-locked" type="checkbox" checked class="rounded" />
-            <span>Enable 10-second Mindful Lock Gate</span>
-          </label>
           <div class="flex gap-2 pt-1">
             <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
             <button type="submit" class="flex-1 py-2 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">Add App</button>
@@ -4898,26 +5040,25 @@
       `;
     }
 
-    function fillSocialPreset(idx) {
-      const pr = (window._socialPresets || [])[idx];
-      if (!pr) return;
-      document.getElementById('soc-name').value = pr.name;
-      document.getElementById('soc-url').value = pr.url;
-      document.getElementById('soc-color').value = pr.color;
-    }
-
     function submitSocialPlatform(e) {
       e.preventDefault();
       const name = document.getElementById('soc-name').value.trim();
       const url = document.getElementById('soc-url').value.trim();
       const limitMin = Math.max(1, Number(document.getElementById('soc-limit').value) || 15);
-      const color = document.getElementById('soc-color').value || '#2AD87F';
-      const locked = Boolean(document.getElementById('soc-locked')?.checked);
+      const locked = document.getElementById('soc-locked').value === '1';
       if (!name || !url) return;
 
       const shield = getSocialShieldData();
       shield.platforms = shield.platforms || [];
-      shield.platforms.push({ id: Date.now(), name, url, limitMin, usedMin: 0, locked, color });
+      shield.platforms.push({
+        id: Date.now(),
+        name,
+        url,
+        limitMin,
+        usedMin: 0,
+        locked,
+        color: '#2AD87F'
+      });
       saveState();
       closeAllModals();
       renderScreen();
@@ -4930,66 +5071,62 @@
       if (!p) return;
 
       const overLimit = (Number(p.usedMin) || 0) >= (Number(p.limitMin) || 15);
-      const focusBlocked = shield.strictFocusLock && focusRuntime.running;
+      const blockedByFocus = Boolean(shield.strictFocusLock && focusRuntime.running);
+      const isHardLocked = Boolean(p.locked || overLimit || blockedByFocus);
 
-      if (p.locked || overLimit || focusBlocked) {
-        openBackdrop();
-        const modal = document.getElementById('form-modal');
-        modal.classList.remove('hidden');
-        const reasonTitle = focusBlocked
-          ? `Blocked During Focus Session`
-          : overLimit
-            ? `Daily Limit Reached (${p.usedMin}m / ${p.limitMin}m)`
-            : `${p.name} is Locked`;
-        const reasonDesc = focusBlocked
-          ? `Your Focus Timer is actively running. Complete or pause your focus session before opening ${p.name}.`
-          : overLimit
-            ? `You have used all ${p.limitMin} minutes allocated for ${p.name} today. Protect your focus and stay off until tomorrow.`
-            : `${p.name} is currently locked in Social Shield. Tap "Unlock" on the card only if you truly need access.`;
+      openBackdrop();
+      const modal = document.getElementById('form-modal');
+      modal.classList.remove('hidden');
+      const box = document.getElementById('form-modal-content');
+      const pendingTasks = state.tasks.filter(t => !t.done).slice(0, 2);
 
-        document.getElementById('form-modal-content').innerHTML = `
-          <div class="text-center space-y-3.5 py-1">
-            <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-400 flex items-center justify-center mx-auto font-bold text-lg">
-              🔒
-            </div>
+      if (isHardLocked) {
+        const reason = blockedByFocus
+          ? 'Your Focus Timer is currently running with Strict Focus Lock enabled.'
+          : overLimit
+            ? `You already reached your ${p.limitMin}-minute daily limit (${p.usedMin}m used today).`
+            : `${p.name} is currently LOCKED by your Social Media Shield.`;
+        box.innerHTML = `
+          <div class="text-center space-y-3 py-1">
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/40 text-rose-400 flex items-center justify-center mx-auto text-lg font-bold">🔒</div>
             <div>
-              <h3 class="text-base font-bold text-white">${reasonTitle}</h3>
-              <p class="text-xs text-[#849A8E] mt-1.5 leading-relaxed">${reasonDesc}</p>
+              <h3 class="text-base font-bold text-white">${p.name} is Locked</h3>
+              <p class="text-[11px] text-[#849A8E] mt-1 leading-relaxed">${reason}</p>
             </div>
-            <div class="rounded-2xl bg-[#0C1812] border border-white/10 p-3 text-[11px] text-emerald-200/90">
-              “Discipline is choosing between what you want now and what you want most.”
+            ${pendingTasks.length > 0 ? `
+              <div class="rounded-2xl bg-[#0C1812] border border-white/10 p-3 text-left space-y-1.5">
+                <div class="text-[10px] font-bold uppercase text-[#2AD87F]">Pending Tasks Waiting For You</div>
+                ${pendingTasks.map(t => `<div class="text-xs text-white/90 truncate">• ${t.title}</div>`).join('')}
+              </div>
+            ` : ''}
+            <div class="flex flex-col gap-2 pt-1">
+              <button type="button" onclick="closeAllModals(); navigate('tasks');" class="w-full py-2.5 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">
+                Stay Focused &amp; Do Tasks ✓
+              </button>
+              <button type="button" onclick="closeAllModals()" class="w-full py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">
+                Close
+              </button>
             </div>
-            <button type="button" onclick="closeAllModals()" class="w-full py-2.5 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold shadow-glow">
-              Back to Focus ✓
-            </button>
           </div>
         `;
         return;
       }
 
-      openBackdrop();
-      const modal = document.getElementById('form-modal');
-      modal.classList.remove('hidden');
       let secondsLeft = 10;
-
-      document.getElementById('form-modal-content').innerHTML = `
-        <div class="text-center space-y-3">
-          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/35 text-amber-300 flex items-center justify-center mx-auto font-bold text-lg">
-            🛡
-          </div>
+      box.innerHTML = `
+        <div class="text-center space-y-3 py-1">
+          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/40 text-amber-300 flex items-center justify-center mx-auto text-lg font-bold">🛡</div>
           <div>
-            <h3 class="text-base font-bold text-white">Mindful Check: ${p.name}</h3>
-            <p class="text-[11px] text-[#849A8E] mt-1">
-              ${p.usedMin}m used of your ${p.limitMin}m daily budget.
-            </p>
+            <h3 class="text-base font-bold text-white">Mindful Pause: ${p.name}</h3>
+            <p class="text-[11px] text-[#849A8E] mt-1">Take a deep breath. Why are you opening ${p.name} right now?</p>
           </div>
-          <input id="gate-intention" type="text" placeholder="Why are you opening ${p.name} right now?" class="w-full rounded-xl bg-[#0C1812] border border-white/10 px-3 py-2 text-xs text-white focus:border-[#2AD87F]" />
-          <div class="text-xs font-semibold text-[#2AD87F]" id="gate-countdown">Pause &amp; breathe... ${secondsLeft}s</div>
+          <input id="gate-intention" type="text" placeholder="e.g., Reply to client message (2 mins)..." class="w-full rounded-xl bg-[#0C1812] border border-white/10 px-3 py-2 text-xs text-white text-center" />
+          <div id="gate-countdown-text" class="text-xs font-bold text-[#2AD87F]">Wait ${secondsLeft}s before opening...</div>
           <div class="flex gap-2 pt-1">
-            <button type="button" onclick="clearInterval(socialGateTimer); closeAllModals();" class="flex-1 py-2.5 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">
-              Stay Focused
+            <button type="button" onclick="clearInterval(socialGateTimer); closeAllModals(); navigate('tasks');" class="flex-1 py-2.5 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold">
+              Back to Tasks
             </button>
-            <button id="gate-proceed-btn" type="button" disabled onclick="proceedToSocialApp(${p.id})" class="flex-1 py-2.5 rounded-xl bg-white/10 text-xs font-semibold text-white opacity-40">
+            <button id="gate-proceed-btn" type="button" disabled onclick="proceedToSocialApp(${p.id})" class="flex-1 py-2.5 rounded-xl bg-white/10 text-xs font-semibold text-[#849A8E] opacity-50">
               Wait (${secondsLeft}s)
             </button>
           </div>
@@ -4999,20 +5136,20 @@
       clearInterval(socialGateTimer);
       socialGateTimer = setInterval(() => {
         secondsLeft -= 1;
-        const cd = document.getElementById('gate-countdown');
         const btn = document.getElementById('gate-proceed-btn');
-        if (!cd || !btn) {
+        const lbl = document.getElementById('gate-countdown-text');
+        if (!btn || !lbl) {
           clearInterval(socialGateTimer);
           return;
         }
         if (secondsLeft > 0) {
-          cd.textContent = `Pause & breathe... ${secondsLeft}s`;
+          lbl.textContent = `Wait ${secondsLeft}s before opening...`;
           btn.textContent = `Wait (${secondsLeft}s)`;
         } else {
           clearInterval(socialGateTimer);
-          cd.textContent = 'Ready if you still intend to open:';
+          lbl.textContent = 'Ready — stay intentional!';
           btn.disabled = false;
-          btn.classList.remove('opacity-40');
+          btn.className = 'flex-1 py-2.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-xs font-bold text-amber-200';
           btn.textContent = `Open ${p.name} →`;
         }
       }, 1000);
@@ -5025,14 +5162,17 @@
       closeAllModals();
       if (!p) return;
       p.usedMin = (Number(p.usedMin) || 0) + 5;
+      if (p.usedMin >= p.limitMin) {
+        p.locked = true;
+        triggerAuraPushNotification(`${p.name} Limit Reached 🔒`, `${p.usedMin}m / ${p.limitMin}m used. Auto-locked after this session.`);
+      } else if (p.usedMin >= Math.floor(p.limitMin * 0.8)) {
+        triggerAuraPushNotification(`${p.name} Screen-Time Alert ⚠️`, `${p.usedMin}m of ${p.limitMin}m daily budget used.`);
+      }
       saveState();
       renderScreen();
       window.open(p.url, '_blank', 'noopener');
     }
 
-    /* ==========================================================================
-       TRASH, GLOBAL SEARCH, ITEM EDITING & PIN LOCK
-       ========================================================================== */
     function renderTrashScreen() {
       const trash = state.trash || [];
       return `
@@ -6685,13 +6825,31 @@
     function initAuraApp() {
       document.documentElement.classList.toggle('dark', state.darkMode);
       applyAccentColor(state.profile.accent);
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const shieldTarget = urlParams.get('shield');
+      if (shieldTarget) {
+        const splash = document.getElementById('splash-screen');
+        if (splash) splash.classList.add('hidden');
+        state.currentScreen = 'social';
+      }
+
       renderScreen();
       const cfg = getCloudConfig();
       if (cfg && cfg.url && cfg.key) {
         updateSyncBadge('Cloud Connected');
       }
+      if (state.socialShield && state.socialShield.notificationsEnabled) {
+        startSocialReminderScheduler();
+      }
       if (state.pinCode) {
         lockAppIfPinEnabled();
+      } else if (shieldTarget) {
+        const shield = getSocialShieldData();
+        const match = (shield.platforms || []).find(p => p.name.toLowerCase().includes(shieldTarget.toLowerCase())) || (shield.platforms || [])[0];
+        if (match) {
+          setTimeout(() => launchSocialWithGate(match.id), 150);
+        }
       }
     }
 

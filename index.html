@@ -2672,6 +2672,10 @@
           </button>
           <h1 class="text-base font-bold text-white">Notes</h1>
           <div class="flex items-center gap-1.5">
+            <button onclick="openPhotoToNoteModal()" class="px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-500/35 hover:bg-sky-500/25 text-[11px] font-semibold text-sky-400 flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+              <span>Scan Photo</span>
+            </button>
             <button onclick="openNoteTemplatesModal()" class="px-2.5 py-1 rounded-full bg-white/5 hover:bg-white/10 text-[11px] font-medium text-emerald-200">Templates</button>
             <button onclick="openFormModal('note')" class="px-2.5 py-1 rounded-full bg-[#2AD87F] text-[#05120B] text-[11px] font-bold">+ Note</button>
           </div>
@@ -3041,6 +3045,233 @@
         checklist: tpl.checklist
       };
       openFormModal('note');
+    }
+
+    /* ==========================================================================
+       SMART PHOTO-TO-NOTE AI SCANNER (CAMERA / GALLERY -> GEMINI VISION OCR)
+       ========================================================================== */
+    let photoScanBuffer = { base64: '', mimeType: 'image/jpeg', previewUrl: '' };
+
+    function openPhotoToNoteModal() {
+      openBackdrop();
+      const modal = document.getElementById('form-modal');
+      modal.classList.remove('hidden');
+      photoScanBuffer = { base64: '', mimeType: 'image/jpeg', previewUrl: '' };
+
+      document.getElementById('form-modal-content').innerHTML = `
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
+            <span class="text-sky-400">📷</span> Scan Photo to Note
+          </h3>
+          <button type="button" onclick="closeAllModals()" class="w-7 h-7 rounded-full bg-white/5 text-xs text-[#849A8E]">✕</button>
+        </div>
+        <p class="text-[11px] text-[#849A8E] mb-3 leading-relaxed">
+          Snap a book page, whiteboard, handwritten note, or receipt. AI will extract the text and organize it into a clean note.
+        </p>
+
+        <div class="space-y-3">
+          <div id="photo-scan-preview-box" class="rounded-2xl bg-[#0C1812] border border-dashed border-white/15 p-4 text-center space-y-2.5">
+            <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-400 flex items-center justify-center mx-auto">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </div>
+            <div class="text-xs font-semibold text-white">Capture or Upload Image</div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <label for="scan-camera-input" class="cursor-pointer py-2 px-3 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition">
+                <span>Take Photo</span>
+              </label>
+              <label for="scan-gallery-input" class="cursor-pointer py-2 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition">
+                <span>Choose File</span>
+              </label>
+            </div>
+            <input id="scan-camera-input" type="file" accept="image/*" capture="environment" onchange="handlePhotoScanSelect(event)" class="hidden" />
+            <input id="scan-gallery-input" type="file" accept="image/*" onchange="handlePhotoScanSelect(event)" class="hidden" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Note Style</label>
+              <select id="scan-note-mode" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-2.5 py-2 text-xs text-white">
+                <option value="structured">Structured Study / Work Note</option>
+                <option value="exact">Exact OCR Text Extraction</option>
+                <option value="action">Summary + Action Checklist</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-[#849A8E] block mb-1">Target Folder</label>
+              <select id="scan-note-folder" class="w-full rounded-xl bg-[#0D1A13] border border-white/10 px-2.5 py-2 text-xs text-white">
+                <option value="Study">Study</option>
+                <option value="Business">Business</option>
+                <option value="Personal" selected>Personal</option>
+                <option value="Content">Content</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="photo-scan-status" class="hidden rounded-xl bg-sky-500/10 border border-sky-500/25 px-3 py-2 text-[11px] text-sky-300 text-center"></div>
+
+          <div class="flex gap-2 pt-1">
+            <button type="button" onclick="closeAllModals()" class="flex-1 py-2 rounded-xl bg-white/5 text-xs text-[#849A8E]">Cancel</button>
+            <button id="photo-scan-submit-btn" type="button" disabled onclick="convertPhotoToNote()" class="flex-1 py-2.5 rounded-xl bg-[#2AD87F] text-[#05120B] text-xs font-bold opacity-45">
+              Generate Note ✨
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function handlePhotoScanSelect(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          // Compress & resize image to max 1280px so Gemini Vision API stays fast on mobile
+          const maxDim = 1280;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          photoScanBuffer = {
+            base64: dataUrl.split(',')[1],
+            mimeType: 'image/jpeg',
+            previewUrl: dataUrl
+          };
+
+          const previewBox = document.getElementById('photo-scan-preview-box');
+          if (previewBox) {
+            previewBox.innerHTML = `
+              <div class="relative rounded-xl overflow-hidden border border-white/10 bg-black">
+                <img src="${dataUrl}" alt="Captured preview" class="w-full max-h-32 object-cover" />
+                <button type="button" onclick="openPhotoToNoteModal()" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-black/75 text-white text-[10px] font-semibold">Retake</button>
+              </div>
+              <div class="text-[10px] text-[#2AD87F] font-semibold">Image ready (${w}×${h}px) — tap Generate Note</div>
+            `;
+          }
+          const btn = document.getElementById('photo-scan-submit-btn');
+          if (btn) {
+            btn.disabled = false;
+            btn.classList.remove('opacity-45');
+          }
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function callGeminiVisionNote(base64Data, mimeType, mode, folder) {
+      const cfg = getAiConfig();
+      const apiKey = (cfg.apiKey || '').trim();
+      const modeInstruction = mode === 'exact'
+        ? 'Transcribe all visible text from the image accurately, preserving bullet points and paragraphs.'
+        : mode === 'action'
+          ? 'Summarize the key points from this image and extract clear actionable checklist items.'
+          : 'Analyze this image (book page, notes, whiteboard, receipt, or object) and organize it into a clean, well-structured note with key takeaways.';
+
+      const prompt = `${modeInstruction} Preserve English, Malayalam, or Arabic text accurately if present. Return strictly valid JSON with keys: {"title":"Concise Note Title","body":"Well-formatted note content with bullet points","tag":"Study|Business|Content|Dua|Ideas|Journal","checklist":["optional action item 1","optional action item 2"]}`;
+
+      // 1) Try user's linked Gemini key first, or fallback to runtime Canvas Gemini endpoint
+      const modelCandidates = apiKey
+        ? Array.from(new Set([await resolveActiveGeminiModel(apiKey), 'gemini-3.5-flash-lite', 'gemini-3.5-flash']))
+        : ['gemini-3-flash-preview'];
+
+      for (const modelName of modelCandidates) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              contents: [{
+                role: 'user',
+                parts: [
+                  { text: prompt },
+                  { inlineData: { mimeType, data: base64Data } }
+                ]
+              }],
+              generationConfig: {
+                responseMimeType: 'application/json',
+                temperature: 0.4
+              }
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              return {
+                title: parsed.title || `${folder} Photo Note`,
+                body: parsed.body || '',
+                tag: parsed.tag || 'Ideas',
+                checklist: Array.isArray(parsed.checklist) ? parsed.checklist : []
+              };
+            }
+          }
+        } catch (err) {
+          // Try next candidate
+        }
+      }
+      return null;
+    }
+
+    async function convertPhotoToNote() {
+      if (!photoScanBuffer.base64) return;
+      const mode = document.getElementById('scan-note-mode')?.value || 'structured';
+      const folder = document.getElementById('scan-note-folder')?.value || 'Personal';
+      const statusEl = document.getElementById('photo-scan-status');
+      const btn = document.getElementById('photo-scan-submit-btn');
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Scanning...';
+      }
+      if (statusEl) {
+        statusEl.classList.remove('hidden');
+        statusEl.className = 'rounded-xl bg-sky-500/10 border border-sky-500/25 px-3 py-2 text-[11px] text-sky-300 text-center';
+        statusEl.textContent = 'Reading image & generating structured note with Gemini AI...';
+      }
+
+      const result = await callGeminiVisionNote(photoScanBuffer.base64, photoScanBuffer.mimeType, mode, folder);
+
+      if (result && (result.body || result.title)) {
+        state.noteDraft = {
+          title: result.title,
+          body: result.body,
+          folder,
+          tag: result.tag,
+          checklist: result.checklist
+        };
+        saveState();
+        openFormModal('note');
+        showToast('Photo converted to note! Review & save.');
+      } else {
+        const cfg = getAiConfig();
+        if (statusEl) {
+          statusEl.className = 'rounded-xl bg-amber-500/15 border border-amber-500/35 px-3 py-2 text-[11px] text-amber-200 text-center leading-relaxed';
+          statusEl.innerHTML = !cfg.apiKey
+            ? 'Link your free Google Gemini API key in <strong>Ask AI → Link Gemini</strong> to enable photo-to-text scanning!'
+            : 'Could not read image right now. Check your internet/Gemini key and try again.';
+        }
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Retry Scan';
+        }
+      }
     }
 
     function copySingleNote(id) {
@@ -4705,13 +4936,25 @@
       return state.socialShield;
     }
 
-    function triggerAuraPushNotification(title, body) {
+    async function triggerAuraPushNotification(title, body) {
       if (!('Notification' in window)) {
         showToast(`${title}: ${body}`);
         return;
       }
       if (Notification.permission === 'granted') {
         try {
+          if ('serviceWorker' in navigator) {
+            const reg = await navigator.serviceWorker.getRegistration();
+            if (reg && reg.showNotification) {
+              await reg.showNotification(title, {
+                body,
+                tag: 'aura-social-shield',
+                renotify: true,
+                vibrate: [200, 100, 200]
+              });
+              return;
+            }
+          }
           new Notification(title, {
             body,
             tag: 'aura-social-shield',
